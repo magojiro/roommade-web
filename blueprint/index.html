@@ -491,6 +491,11 @@ const {roles,flows,fields,hubs,lookup}={
    "供应商",
    "订单管理",
    3
+  ],
+  "联销":[
+   "采购方",
+   "联系销售",
+   0
   ]
  },
  "flows":[
@@ -4310,12 +4315,12 @@ const {roles,flows,fields,hubs,lookup}={
    "id":"input",
    "title":"给料与 AI 匹配",
    "group":"采购方",
-   "sub":"采购方上传清单、现场图或输入文字，逐组核验匹配结果。",
+   "sub":"采购方给料，AI 匹配候选商品。选材后进入 26 生成物料书，采购须联系销售线下洽谈。",
    "links":[
-    "assisted",
     "quote",
     "missing",
-    "sales"
+    "sales",
+    "assisted"
    ],
    "num":25,
    "steps":[
@@ -4369,8 +4374,8 @@ const {roles,flows,fields,hubs,lookup}={
     ],
     [
      "定量",
-     "进入定量",
-     "保留未匹配组及需要补充的数量",
+     "进入定量与出单",
+     "转 26 核对用量，生成询价材料",
      "H"
     ]
    ],
@@ -4446,17 +4451,17 @@ const {roles,flows,fields,hubs,lookup}={
     "选择记录",
     "定量清单"
    ],
-   "review":"打开详情仅供查看，采购方确认候选后才写入选材结果。未匹配项不自动计价。"
+   "review":"AI 匹配和选材只生成候选清单。确认商品后继续定量和出单，不创建订单或发起支付。"
   },
   {
    "id":"quote",
-   "title":"定量、报价与出单",
+   "title":"定量、出单与联系销售",
    "group":"采购方",
-   "sub":"从已选物料生成可核对的物料书，零售价与集采价分开呈现。",
+   "sub":"物料书用于询价，不能直接购买。继续采购须联系销售线下沟通。清单发出后，接 29 第 04 步。",
    "links":[
-    "input",
     "sales",
-    "history"
+    "history",
+    "input"
    ],
    "num":26,
    "steps":[
@@ -4498,21 +4503,21 @@ const {roles,flows,fields,hubs,lookup}={
     ],
     [
      "出单",
-     "查看零售价与集采入口",
-     "集采价显示联系销售，不覆盖零售价",
+     "查看物料书与集采入口",
+     "显示参考零售价，集采价联系销售",
      "H"
     ],
     [
      "出单",
-     "确认保存历史报价",
-     "保存本版物料书与时间快照",
+     "整理询价清单",
+     "选择单款或整单，附上项目与交期",
      "H"
     ],
     [
-     "记录",
-     "显示已保存版本",
-     "按保存记录展示，报价不等于订单",
-     "A"
+     "联销",
+     "联系销售线下沟通",
+     "扫码或电话联系，主动发送清单",
+     "H"
     ]
    ],
    "alts":[
@@ -4548,33 +4553,33 @@ const {roles,flows,fields,hubs,lookup}={
     },
     {
      "a":7,
-     "t":"需要集采报价",
+     "t":"仅保存历史报价",
      "steps":[
       [
        "出单",
-       "核对物料并复制询价内容",
+       "填写报价名称",
        "",
        "H"
       ],
       [
-       "微信",
-       "主动把询价发给销售",
+       "报价",
+       "保存物料书快照",
        "",
-       "H"
+       "A"
       ],
       [
-       "销售",
-       "实际收到后登记询价",
+       "记录",
+       "显示已保存版本",
        "",
-       "H"
+       "A"
       ]
      ],
      "b":0,
      "handoffs":[
-      "询价内容",
-      "微信消息"
+      "报价名称",
+      "历史快照"
      ],
-     "note":"衔接 29 核价；原物料书仍按零售价计算。"
+     "note":"后续采购需联系销售。"
     },
     {
      "a":7,
@@ -4605,6 +4610,36 @@ const {roles,flows,fields,hubs,lookup}={
       "导出文件"
      ],
      "note":"不新建历史报价，也不生成采购订单。"
+    },
+    {
+     "a":9,
+     "t":"扫码但未发送",
+     "steps":[
+      [
+       "出单",
+       "保留当前物料书",
+       "",
+       "A"
+      ],
+      [
+       "采办",
+       "保留选材记录",
+       "",
+       "A"
+      ],
+      [
+       "出单",
+       "稍后联系销售",
+       "",
+       "H"
+      ]
+     ],
+     "b":0,
+     "handoffs":[
+      "清单快照",
+      "原任务"
+     ],
+     "note":"未实际联系不创建销售跟进。"
     }
    ],
    "labels":[
@@ -4614,20 +4649,20 @@ const {roles,flows,fields,hubs,lookup}={
     "清单小计",
     "核对结果",
     "物料书",
-    "确认版本",
-    "历史快照"
+    "参考清单",
+    "询价资料"
    ],
-   "review":"联系销售需要用户主动发出询价。保存历史与仅导出分开，未保存不生成历史记录。"
+   "review":"按零售价计算参考总额。集采价需联系销售确认，客户主动发出询价后才进入销售跟进。仅保存或导出均不创建订单。"
   },
   {
    "id":"history",
    "title":"历史报价与重新报价",
    "group":"采购方",
-   "sub":"保留历史快照，修改时从副本开始并检查价格变化。",
+   "sub":"历史报价仅供参考。继续采购须将选定版本发给销售，线下重新核价，不能直接复购或付款。",
    "links":[
+    "sales",
     "quote",
-    "input",
-    "sales"
+    "input"
    ],
    "num":27,
    "steps":[
@@ -4684,8 +4719,8 @@ const {roles,flows,fields,hubs,lookup}={
     ],
     [
      "记录",
-     "对照不同版本",
-     "查看新旧明细并按需要导出",
+     "选定版本并联系销售",
+     "转 29，线下核实价格和交期",
      "H"
     ]
    ],
@@ -4719,6 +4754,36 @@ const {roles,flows,fields,hubs,lookup}={
       "导出选项",
       "历史文件"
      ]
+    },
+    {
+     "a":9,
+     "t":"仅对比或归档",
+     "steps":[
+      [
+       "记录",
+       "核对新旧明细",
+       "",
+       "H"
+      ],
+      [
+       "记录",
+       "选择保留版本",
+       "",
+       "H"
+      ],
+      [
+       "报价",
+       "保留历史记录",
+       "",
+       "A"
+      ]
+     ],
+     "b":0,
+     "handoffs":[
+      "明细差异",
+      "版本选择"
+     ],
+     "note":"不创建采购单。"
     }
    ],
    "labels":[
@@ -4730,17 +4795,18 @@ const {roles,flows,fields,hubs,lookup}={
     "价格差异",
     "修订结果",
     "新版快照"
-   ]
+   ],
+   "review":"保留原快照，重算结果另存。历史物料书不能作为订购凭证，继续采购请联系销售。"
   },
   {
    "id":"missing",
    "title":"库内缺货与物料需求",
    "group":"采购方",
-   "sub":"从选材分组预填缺失物料，也可在物料需求页从空白开始。",
+   "sub":"未找到物料可发布需求。采纳供应商回复后回到选材，继续采购仍须通过销售线下洽谈。",
    "links":[
+    "quote",
     "respond",
-    "input",
-    "quote"
+    "input"
    ],
    "num":28,
    "steps":[
@@ -4794,8 +4860,8 @@ const {roles,flows,fields,hubs,lookup}={
     ],
     [
      "选材",
-     "确认采用的物料",
-     "人工确认后继续定量，缺价待询",
+     "确认物料并返回定量",
+     "接 26 出单，联系销售核价",
      "H"
     ]
    ],
@@ -4905,69 +4971,69 @@ const {roles,flows,fields,hubs,lookup}={
   },
   {
    "id":"sales",
-   "title":"扫码联系销售与集采询价",
+   "title":"联系销售与线下询价",
    "group":"采购方",
-   "sub":"用户主动发送询价，销售收到微信后登记跟进。扫码本身不会自动提交。",
+   "sub":"采购方通过微信、电话或面谈联系销售。第 26 场景已发出清单时从第 04 步接续，销售与客户线下确认商务条件。",
    "links":[
-    "assisted",
+    "deal",
     "quote",
     "history",
-    "deal"
+    "assisted"
    ],
    "num":29,
    "steps":[
     [
-     "出单",
+     "联销",
      "打开联系销售",
-     "可从顶部、某条集采价或物料书进入",
+     "从物料书、历史报价或顶部进入",
      "H"
     ],
     [
      "出单",
-     "复制询价内容",
-     "选择单款或整单，核实型号和数量",
+     "整理询价资料",
+     "选择单款或整单，附物料书编号",
      "H"
     ],
     [
-     "微信",
-     "扫码并主动发送",
-     "添加销售后手动粘贴询价信息",
+     "联销",
+     "主动联系并发送清单",
+     "扫码加微信、致电或预约面谈",
      "H"
     ],
     [
      "销售",
-     "接收客户询价",
-     "核实收货城市、用量、交期与项目范围",
+     "接收清单并线下沟通",
+     "与客户核实项目、规格和收货地",
      "H"
     ],
     [
      "商务",
      "登记销售跟进",
-     "关联联系人、询价范围和可用报价编号",
+     "关联清单版本、联系人和需求",
      "H"
     ],
     [
      "采购",
      "匹配供应商并核价",
-     "根据询价清单联系对应供应商",
+     "核实货源、交期和供货条件",
      "H"
     ],
     [
      "询价",
      "回复供货条件",
-     "仅报供货条件、数量门槛和有效期",
+     "本次报价不代表已确认正式子单",
      "H"
     ],
     [
-     "销售",
-     "向客户反馈集采价",
-     "明确适用规格、税运口径和有效期",
+     "核价",
+     "向客户发送集采报价",
+     "线下说明价格、税运和有效期",
      "H"
     ],
     [
-     "微信",
-     "确认或继续协商",
-     "接受后另行下单，未确认不产生订单",
+     "联销",
+     "与销售商定采购条件",
+     "有订购意向转 30，尚未建单",
      "H"
     ]
    ],
@@ -5000,26 +5066,86 @@ const {roles,flows,fields,hubs,lookup}={
       "联系入口",
       "原任务"
      ],
-     "note":"不创建销售跟进记录；用户实际发送后再从第 04 步接续。"
+     "note":"未实际沟通不登记询价。"
+    },
+    {
+     "a":9,
+     "t":"继续议价或换款",
+     "steps":[
+      [
+       "联销",
+       "提出调整要求",
+       "",
+       "H"
+      ],
+      [
+       "销售",
+       "记录变更",
+       "",
+       "H"
+      ],
+      [
+       "采购",
+       "复查供货范围",
+       "",
+       "H"
+      ]
+     ],
+     "b":6,
+     "handoffs":[
+      "新要求",
+      "变更明细"
+     ],
+     "note":"重新核价，旧版不用于建单。"
+    },
+    {
+     "a":9,
+     "t":"只询价或暂缓",
+     "steps":[
+      [
+       "销售",
+       "登记沟通结果",
+       "",
+       "H"
+      ],
+      [
+       "报价",
+       "保留报价版本",
+       "",
+       "A"
+      ],
+      [
+       "销售",
+       "记录暂缓状态",
+       "",
+       "A"
+      ]
+     ],
+     "b":0,
+     "handoffs":[
+      "报价记录",
+      "跟进状态"
+     ],
+     "note":"不建单、不收款。"
     }
    ],
    "labels":[
     "联系入口",
     "询价内容",
-    "微信消息",
+    "客户询价",
     "沟通结果",
     "跟进记录",
     "核价请求",
     "供货报价",
     "集采条件"
    ],
-   "review":"采购方主动发消息后才有销售跟进。供应商在询价环节给出供货条件，报价阶段没有履约订单。"
+   "review":"物料书是沟通依据。采购方与销售线下商定型号、数量、集采价、税运及交期，正式订购须回签合同或发出采购单。"
   },
   {
    "id":"deal",
-   "title":"集采报价转履约",
+   "title":"线下签约、销售代建单与履约",
    "group":"采购方",
-   "sub":"按供应商和交付批次确认履约，逐单付款。销售代建单从第 05 步开始，无需客户重新下单。",
+   "sub":"第 29 场景线下洽谈后，采购方书面确认，销售核验后代建单。第 37 场景已建单则从第 05 步付款，避免重复建单。",
    "links":[
     "assisted",
     "sales",
@@ -5029,34 +5155,31 @@ const {roles,flows,fields,hubs,lookup}={
    "num":30,
    "steps":[
     [
-     "微信",
-     "确认集采意向",
-     "确认物料范围、配送计划与抬头",
+     "销售",
+     "核对线下洽谈结果",
+     "核对清单、集采价、税运和交期",
      "H"
     ],
     [
      "采购",
-     "匹配并联系供应商",
-     "复核报价、库存、交期与交付批次",
+     "复核供货条件",
+     "复查价格有效期、库存与交付批次",
      "H"
     ],
     [
-     "商务",
-     "确认并锁定商务版本",
-     "人工复核后系统保存确认凭据",
-     "C",
-     "销售人员",
-     "销售人员核验双方确认的商务条款",
-     "销售跟进模块归档固定版本及确认依据，待正式下单"
+     "线下",
+     "书面确认订购",
+     "回签合同或向销售发正式采购单",
+     "H"
     ],
     [
-     "采签",
-     "正式提交并生成订单",
-     "采购方确认商务版本后系统建单",
+     "代单",
+     "销售核验并代建订单",
+     "核验授权后系统查重建待付款单",
      "C",
-     "采购方",
-     "采购方确认条款和交货要求，正式提交订购",
-     "平台按确认的报价和订购凭证创建待付款订单，关联供应商与交付批次，询价不构成订购"
+     "销售人员",
+     "销售核对采购方授权、回签合同或正式采购单、有效报价版本、交付条件。单凭物料书或口头意向不得建单",
+     "订单中心按企业、合同或采购单及批次查重，关联销售经办人和订购凭证，仅创建一笔待支付订单，后续以平台实收为准"
     ],
     [
      "客款",
@@ -5137,14 +5260,14 @@ const {roles,flows,fields,hubs,lookup}={
        "H"
       ],
       [
-       "微信",
-       "采购方再次确认",
+       "联销",
+       "线下核对新报价",
        "",
        "H"
       ]
      ],
      "b":3,
-     "note":"",
+     "note":"确认新版后再签约。",
      "handoffs":[
       "新报价",
       "更新条件"
@@ -5329,13 +5452,43 @@ const {roles,flows,fields,hubs,lookup}={
       "应退金额"
      ],
      "note":"保留其他子单。"
+    },
+    {
+     "a":4,
+     "t":"缺少有效订购凭证",
+     "steps":[
+      [
+       "销售",
+       "暂停代建单",
+       "",
+       "H"
+      ],
+      [
+       "销售",
+       "告知客户补件要求",
+       "",
+       "H"
+      ],
+      [
+       "线下",
+       "补交有效凭证",
+       "",
+       "H"
+      ]
+     ],
+     "b":4,
+     "handoffs":[
+      "缺项",
+      "补件要求"
+     ],
+     "note":"未补齐不建单。"
     }
    ],
    "labels":[
-    "采购清单",
-    "供货条件",
-    "成交依据",
-    "采购订单",
+    "洽谈记录",
+    "有效报价",
+    "订购凭证",
+    "待付款单",
     "实收凭证",
     "待确认单",
     "确认可供",
@@ -5344,7 +5497,7 @@ const {roles,flows,fields,hubs,lookup}={
     "物流进度",
     "验收单"
    ],
-   "review":"前期询价不代表接单。供应商须逐张确认当前版本子单的数量、交付地和交期。未回复、拒单或仅部分可供，均暂停该子单付款。调整后重新确认，其他已确认子单可独立处理。"
+   "review":"采购方不能从 AI 匹配、物料书或历史报价直接下单。书面授权后由销售核验代建单。平台收款拆单，供应商逐单确认履约后财务才可付款。"
   },
   {
    "id":"respond",
@@ -6551,7 +6704,7 @@ const {roles,flows,fields,hubs,lookup}={
      ]
     }
    ],
-   "review":"销售代录和客户签约均不能替供应商接单。平台收款、拆单、取得供应商履约确认后逐单付款。销售向客户同步发货与物流。"
+   "review":"直接委托销售的客户无需先完成 AI 匹配。销售收到有效订购凭证后代建单，接第 30 场景付款和拆单。供应商逐单确认后平台才可付款。"
   }
  ],
  "fields":{
@@ -6561,7 +6714,7 @@ const {roles,flows,fields,hubs,lookup}={
   ],
   "交易订单":[
    "主单号、子单号与版本、供应商、明细、客户实收、履约状态、确认人、确认时间、承诺数量和交期、拒单原因、付款状态、代办人、客户采购单号及凭证",
-   "客户款到账后拆单。供应商逐单确认能履约，系统校验通过后，财务才可向该供应商付款。未确认的子单暂停付款。"
+   "B 端采购须先联系销售线下签约，由销售代建单。平台收款拆单后，供应商逐单确认能履约，系统校验通过后财务才可付款。"
   ],
   "商品档案":[
    "商品编码、供应商、规格、计价单位、可售库存、素材版本",
@@ -6581,7 +6734,7 @@ const {roles,flows,fields,hubs,lookup}={
   ],
   "销售跟进":[
    "客户意向、询价范围、跟进人、有效期、报价版本、企业与项目、委托范围、原始清单",
-   "跟进集采询价，记录双方确认的条件"
+   "接收采购方实际发来的询价，线下沟通并记录确认条件。凭有效订购文件核验代建单。"
   ],
   "收款与退款":[
    "客户付款单、订单号、平台实收、退款金额、渠道回执",
@@ -6608,8 +6761,8 @@ const {roles,flows,fields,hubs,lookup}={
    "分派设计需求并记录接取归属"
   ],
   "报价管理":[
-   "报价编号、版本、来源清单、计价范围、价格快照",
-   "负责清单核算、报价版本与导出"
+   "报价编号、物料书版本、来源清单、参考零售价、集采询价记录、销售经办人",
+   "生成参考物料书及历史快照。采购须转销售线下沟通，物料书不能直接结算。"
   ],
   "AI任务":[
    "任务编号、素材引用、输入参数、任务状态、结果版本",
@@ -6643,7 +6796,7 @@ const {roles,flows,fields,hubs,lookup}={
    }
   ],
   "采购中心":[
-   "匹配供应商，预核货源与报价。供应链人员跟进接单与交期，履约承诺由供应商本人提交。",
+   "AI 选材出单后转销售线下沟通。供应链人员负责核价，供应商对正式子单确认履约。",
    {
     "采购中心":"寻源与采购",
     "报价中心":"报价管理"
@@ -6783,7 +6936,7 @@ function priorityContent(){
  <div class="prExternal"><b>外部项目优先</b><span>RoomMade 等项目资金落实后，优先按约定节点交付。</span></div>
  <div class="prHeading"><h2>自主业务双线并行</h2><span>按实际订单和交付能力拓展海外及国内市场。</span></div>
  <div class="prRoutes">
- <div><b>B 端采购</b><span>询价下单 → 客户付款 → 供应商确认子单 → 平台付款</span></div>
+ <div><b>B 端采购</b><span>AI 出单 → 联系销售 → 线下签约 → 销售代建单</span></div>
  <div><b>软装商城</b><span>选购付款 → 供应商确认子单 → 平台付款 → 直发</span></div>
  </div>
  <div class="prHeading prSchedule"><h2>场景排期</h2><span>${flows.length} 个场景<span class="prHint">　·　点击场景查看流程</span></span></div>`+
@@ -6852,7 +7005,23 @@ function openDealStep(i){
  if(dlg.open)dlg.close();
  go('deal');step=i;updateTalk();detail(i)
 }
+const handoff21={
+ input:['quote',0,'核对数量并生成物料书'],
+ missing:['quote',0,'从选材进入定量与出单'],
+ quote:['sales',3,'销售接收清单，线下沟通'],
+ history:['sales',0,'联系销售重新询价'],
+ sales:['deal',0,'线下确认订购，销售核验代建单']
+};
+function openHandoff21(id){
+ const [next,i]=handoff21[id];
+ if(dlg.open)dlg.close();go(next);step=i;updateTalk();detail(i)
+}
+function next21(f){
+ const [id,i,text]=handoff21[f.id];
+ return '<button class="chip" onclick="openHandoff21(\''+f.id+'\')">接 '+pad(get(id).num)+' · '+pad(i+1)+'　'+text+' →</button>'
+}
 function offlineDelivery(f){
+ if(branch===-1&&handoff21[f.id])return '<div class="related"><b>继续采购</b>'+next21(f)+'</div>';
  if(f.id!=='assisted'||branch!==-1)return '';
  const deal=get('deal');
  return '<div class="brief"><h3>建单后接第 30 场景　·　客户可全程线下办理</h3><div class="related">'+deal.steps.slice(4).map((n,i)=>'<button class="chip" onclick="openDealStep('+(i+4)+')">'+pad(i+5)+'　'+actor(n)[0]+' · '+n[1]+' ↗</button>').join('')+'</div><p>平台收款后拆单，供应商逐单确认履约。财务仅支付已确认子单，供应商收款后直发并回传运单。销售向客户同步物流。客户现场验收后，销售回传签收单，发现差异时联系客户和客服处理。</p></div>'
@@ -6862,7 +7031,7 @@ function flowReview(f){
 }
 function hubPage(){
  reset('后台目录');mode=1;$('#q').value='';buildNav();route('centers');
- layout.innerHTML='<div class="title"><h1>后台目录</h1><span class="serial">7 个中心</span></div><p class="sub">37 张场景图共用 7 个一级入口。选择中心可按二级模块查看处理岗位和相关流程。</p>'+hubsPanel()+'<div class="brief"><h3>岗位与处理权限</h3><p>中心是功能入口。合并菜单后，审批、付款、供货与售后仍按岗位授权。</p><p>平台承接客户需求并匹配供应商，供应链人员预核货源。平台收到客户款项后拆单，供应商逐单确认履约，系统校验通过后财务才可付款。供应商负责备货、配送和回传运单，平台展示物流并处理售后。</p></div>'+note;
+ layout.innerHTML='<div class="title"><h1>后台目录</h1><span class="serial">7 个中心</span></div><p class="sub">37 张场景图共用 7 个一级入口。选择中心可按二级模块查看处理岗位和相关流程。</p>'+hubsPanel()+'<div class="brief"><h3>岗位与处理权限</h3><p>中心是功能入口。合并菜单后，审批、付款、供货与售后仍按岗位授权。</p><p>采购方出单后通过销售线下确认，销售代建单。平台匹配供应商，供应链人员预核货源。平台收到客户款项后拆单，供应商逐单确认履约，系统校验通过后财务才可付款。供应商负责备货、配送和回传运单，平台展示物流并处理售后。</p></div>'+note;
 }
 function indexView(k){
  const parent=lookup[k]||(hubs[k]?k:''),is=!!parent;
@@ -6922,7 +7091,7 @@ function go(id,b=-1,k=''){
  const a=f.alts[branch];[sceneNodes,edges]=data(f,branch);
  const jump=i=>'go(\''+f.id+'\','+i+',\''+scope+'\')';
  layout.innerHTML='<div class="title"><span class="serial">'+pad(f.num)+' / '+flows.length+'</span><h1>'+f.title+'</h1>'+back15(f)+(scope?indexLink(scope):'')+'</div><p class="sub">'+f.sub+'</p>'+
- '<div id="help33"></div><div class="bar"><div id="kindbar33"></div><div class="tools"><button class="ico" title="缩小" onclick="scale(-.15)">−</button><div class="percent"></div><button class="ico" title="放大" onclick="scale(.15)">＋</button><button onclick="zoom=0;fit()">'+icon('fit',14)+' 适应画布</button></div></div><div id="viewport"></div><div id="mobile"></div><div class="forkbox"><strong>'+icon('fork',17)+'条件分支</strong>'+(a?'<button onclick="'+jump(-1)+'">← 返回主流程</button>':'')+f.alts.map((v,i)=>'<button class="'+(i===branch?'on':'')+'" onclick="'+jump(i)+'">'+pad(v.a)+'　'+v.t+icon('right',13)+'</button>').join('')+(a&&a.note?'<p>'+a.note+'</p>':'')+'</div><div id="talk" hidden></div>'+offlineDelivery(f)+flowReview(f)+'<div class="related"><b>关联流程</b>'+f.links.map(x=>link(get(x))).join('')+'</div><p class="tiny">点击节点查看负责人、上下游和交接资料。金色菱形表示有条件分支。</p>'+note;
+ '<div id="help33"></div><div class="bar"><div id="kindbar33"></div><div class="tools"><button class="ico" title="缩小" onclick="scale(-.15)">−</button><div class="percent"></div><button class="ico" title="放大" onclick="scale(.15)">＋</button><button onclick="zoom=0;fit()">'+icon('fit',14)+' 适应画布</button></div></div><div id="viewport"></div><div id="mobile"></div><div class="forkbox"><strong>'+icon('fork',17)+'条件分支</strong>'+(a?'<button onclick="'+jump(-1)+'">← 返回主流程</button>':'')+f.alts.map((v,i)=>'<button class="'+(i===branch?'on':'')+'" onclick="'+jump(i)+'">'+pad(v.a)+'　'+v.t+icon('right',13)+'</button>').join('')+(a&&a.note?'<p>'+a.note+'</p>':'')+'</div><div id="talk" hidden></div>'+offlineDelivery(f)+flowReview(f)+'<div class="related"><b>关联流程</b>'+f.links.filter(x=>branch>=0||x!==handoff21[f.id]?.[0]).map(x=>link(get(x))).join('')+'</div><p class="tiny">点击节点查看负责人、上下游和交接资料。金色菱形表示有条件分支。</p>'+note;
  draw();const vp=$('#viewport');let drag=null;
  vp.onpointerdown=e=>{if(e.pointerType!=='mouse'||e.target.closest('.step'))return;drag=[e.clientX+vp.scrollLeft,e.clientY+vp.scrollTop];vp.setPointerCapture(e.pointerId)};
  vp.onpointermove=e=>{if(drag){vp.scrollLeft=drag[0]-e.clientX;vp.scrollTop=drag[1]-e.clientY}};
@@ -6952,7 +7121,7 @@ function detail(i){
  const n=sceneNodes[i],[p,c]=actor(n),prev=sceneNodes[i-1],next=sceneNodes[i+1],a=cur.alts[branch];
  const mid=back(n),who=p==='系统'?(c==='Transfusion'?'外部系统':'系统自动处理'):p;
  const entry=prev?full(prev)+'　→　'+edges[i-1]:a?'主流程第 '+pad(a.a)+' 步发生「'+a.t+'」':cur.group+'发起此场景';
- const exit=next?edges[i]+'　→　'+full(next)+' · '+next[1]:a?(a.b?'返回第 '+pad(a.b)+' 步继续主流程':'分支结束'):cur.id==='assisted'?'<button class="chip" onclick="openDealStep(4)">接第 30 场景 · 05 采购方向平台付款 ↗</button>':'本场景结束，可查看下方关联流程。';
+ const exit=next?edges[i]+'　→　'+full(next)+' · '+next[1]:a?(a.b?'返回第 '+pad(a.b)+' 步继续主流程':'分支结束'):handoff21[cur.id]?next21(cur):cur.id==='assisted'?'<button class="chip" onclick="openDealStep(4)">接第 30 场景 · 05 采购方向平台付款 ↗</button>':'本场景结束，可查看下方关联流程。';
  let forks=branch<0?cur.alts.map((alt,j)=>alt.a===i+1?'<button class="chip" onclick="go(\''+cur.id+'\','+j+')">'+alt.t+' ↗</button>':'').join(''):'';
  pop(cur.title+'　/　'+pad(i+1),'<h2>'+badge(n)+n[1]+'</h2><p>'+n[2]+'</p><div class="kindtext33">'+explain(n)+'</div><div class="hand"><b>'+who+(n[3]==='C'&&hubFor(n)&&!internal(n)?' → ':'　·　')+nodePlace(n)+'</b><p>'+(mid?'建议后台处理　'+fields[c][1]:'参与端　'+c)+'</p></div><h3>上游输入</h3><p>'+entry+'</p><h3>下游交接</h3><p>'+exit+'</p>'+(mid?'<h3>建议核对的业务字段</h3><p>'+fields[c][0]+'</p>':'')+(forks?'<h3>条件分支</h3>'+forks:'')+(mid||people.includes(p)?'<h3>反查参与场景</h3>':'')+(mid?indexLink(hubFor(n))+indexLink(c):'')+(people.includes(p)?indexLink(p):'')+'<div class="row stepnav"><button class="btn" onclick="detail('+(i-1)+')" '+(!prev?'disabled':'')+'>← 上一步</button><button class="btn solid" onclick="'+(next?'detail('+(i+1)+')':'dlg.close()')+'">'+(next?'下一步 →':'完成')+'</button></div>');
 }
@@ -6971,7 +7140,7 @@ function saveSvg(){if(onArch){archExport();return}
  let a=document.createElement('a'),url=URL.createObjectURL(new Blob([svg(cur,branch,-1,'',true)],{type:'image/svg+xml;charset=utf-8'}));a.href=url;a.download='RoomMade-'+pad(cur.num)+'-'+cur.title+(branch>=0?'-'+cur.alts[branch].t:'')+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
 }
 function about(){
- pop('流程说明与待确认事项','<h2>业务评审稿 V1.5</h2><p>根据 RoomMade V2.8.3 原型和《IDEAFUSION 多角色网站产品方案》整理。前台页面能演示操作，后台中心、岗位归属与业务状态按建议方案绘制，不能据此认定已接入真实系统。</p><h3>执行方式</h3><p>'+guide33+'</p><p>'+ref33+'</p><p>当前图按屏幕展示的处理节点统计。分支图包含引用的主流程步骤，结束标记不计入。自动流转表示建议按规则执行，缺资料、规则冲突和处理失败仍可能转人工。</p><h3>如何读图</h3><p>按节点序号沿箭头查看。箭头旁标明下一方收到的单据或结果。可选条件分支看改道与返回位置。讲解模式可用键盘左右键推进。</p><h3>系统边界</h3><p>物料房以商品编码关联设计、采购与订单。设计需求、材料需求和商品线索是三类不同记录。平台供应链人员匹配并联系供应商。客户向平台付款后，订单中心按供应商拆单。供应商逐单确认履约，财务核验后付款，供应商收到货款后发货并回传物流。后台共 7 个一级中心和 19 个二级模块。模块合并不改变审批权限。</p><h3>待业务确认</h3><p>① 供应商分批付款、缺货取消和退款权限。<br>② 租期起算、押金、验收损耗和争议标准。<br>③ 设计接单保护、资料可见范围与分佣结算口径。<br>④ 询价转正式订单的授权、合同、税运与付款条件。<br>⑤ AI 识别、实景出图、建模、跨产品素材传递与海外服务的真实交付能力。</p><h3>演示边界</h3><p>原型中的支付、物流、部分 AI 任务和售后为模拟操作。工作台的户型和报价历史包含本地记录。微信沟通由用户主动发起，不默认同步聊天内容。</p>');
+ pop('流程说明与待确认事项','<h2>业务评审稿 V1.5</h2><p>根据 RoomMade V2.8.3 原型和《IDEAFUSION 多角色网站产品方案》整理。前台页面能演示操作，后台中心、岗位归属与业务状态按建议方案绘制，不能据此认定已接入真实系统。</p><h3>执行方式</h3><p>'+guide33+'</p><p>'+ref33+'</p><p>当前图按屏幕展示的处理节点统计。分支图包含引用的主流程步骤，结束标记不计入。自动流转表示建议按规则执行，缺资料、规则冲突和处理失败仍可能转人工。</p><h3>如何读图</h3><p>按节点序号沿箭头查看。箭头旁标明下一方收到的单据或结果。可选条件分支看改道与返回位置。讲解模式可用键盘左右键推进。</p><h3>系统边界</h3><p>物料房以商品编码关联设计、采购与订单。设计需求、材料需求和商品线索是三类不同记录。采购方的 AI 物料书仅供询价，须转销售线下沟通并凭正式订购文件代建单。平台供应链人员匹配并联系供应商。客户向平台付款后，订单中心按供应商拆单。供应商逐单确认履约，财务核验后付款，供应商收到货款后发货并回传物流。后台共 7 个一级中心和 19 个二级模块。模块合并不改变审批权限。</p><h3>待业务确认</h3><p>① 供应商分批付款、缺货取消和退款权限。<br>② 租期起算、押金、验收损耗和争议标准。<br>③ 设计接单保护、资料可见范围与分佣结算口径。<br>④ 询价转正式订单的授权、合同、税运与付款条件。<br>⑤ AI 识别、实景出图、建模、跨产品素材传递与海外服务的真实交付能力。</p><h3>演示边界</h3><p>原型中的支付、物流、部分 AI 任务和售后为模拟操作。工作台的户型和报价历史包含本地记录。微信沟通由用户主动发起，不默认同步聊天内容。</p>');
 }
 let archZoom=1;
 function architectureGraphic(live=false){
@@ -7018,7 +7187,7 @@ function architectureGraphic(live=false){
  ['AI 与素材处理','识图、建模、生成任务']
  ];
  services.forEach(([title,desc],i)=>{const x=left+i*252;s+=rect(x,541,242,83,'#f3f7fd','#d8e3f3')+center(x+121,574,title,20,'#284f7c',650)+center(x+121,604,desc,16,'#516983')});
- s+=rect(left,633,wide,47,'#fbfcff','#c0d1e7',9,'stroke-dasharray="6 4"')+text(199,663,'外部协作',17,'#335f8a',700)+text(321,663,'支付渠道　 /　 供应商确认履约、收款直发与物流回传　 /　 Transfusion 在线画布　 /　 电话、微信、邮件或面谈联系销售',17,'#415e7b');
+ s+=rect(left,633,wide,47,'#fbfcff','#c0d1e7',9,'stroke-dasharray="6 4"')+text(199,663,'外部协作',17,'#335f8a',700)+text(321,663,'支付渠道　 /　 供应商确认履约、收款直发与物流回传　 /　 Transfusion 在线画布　 /　 B 端出单后联系销售线下洽谈',17,'#415e7b');
  transition(699,'业务编号关联与读写');
  layer('04','数据层','共享业务数据',718,122,'#efecfa','#624890');
  const data=[
@@ -7046,6 +7215,7 @@ function architecture(){
  ['buy','个人购买软装','客户付款 → 拆单 → 供应商确认履约 → 平台付款 → 直发'],
  ['ship','平台收付与供应商直发','供应商确认子单 → 平台付款 → 直发 → 物流回传'],
  ['renew','在租沙发续租','实物档期 → 平台确认 → 支付核账 → 原租约更新'],
+ ['input','采购方 AI 选材与询价','AI 匹配 → 物料书 → 线下联系销售 → 签约代建单'],
  ['assisted','大客户委托销售代办采购','线下委托 → 销售代办 → 客户回签 → 建单履约'],
  ['missing','采购方找不到材料','分组预填 → 供应商报价 → 采购方采纳 → 候选回填'],
  ['lead','设计师接取客户线索','目标需求 → 接取归属 → 设计项目 → 授权沟通']
