@@ -45,34 +45,31 @@
 .examples35 button span{flex:1;color:#526e64}.examples35 strong{min-width:150px}
 @media(max-width:710px){#archview svg{min-width:990px}.archbar.bar{margin:0}.examples35 button{display:grid;grid-template-columns:1fr 22px;gap:3px}.examples35 button span{grid-row:2;grid-column:1}}
 @media print{.sheet.archSheet svg{width:100%;max-height:182mm;margin:2mm auto}}
-</style><style>.prTabs,.prTop,.prLine,.prActions,.prPath,.prShared,.prFoot,.prBandTitle,.prRule,.prRow,.prFund{display:flex;align-items:center;gap:12px}
-.prTabs,.prActions{margin:0 0 20px;gap:6px}.prTabs button,.prBack{padding:6px 13px;border-radius:7px;background:#e5eeea;font-size:13px;color:#285845;font-weight:600}.prTabs button[aria-pressed=true]{background:#165844;color:white}.prTabs span{color:#63776f;font-size:12px;margin-left:auto}.prActions{justify-content:flex-end;margin:20px 0 0}
-.prPage{--t:#174e40;--g:#526b61;--ed:#d6e3de;--light:#e9f3ed;font-size:14px;color:#223a32;line-height:1.55}
-.prPage h1,.prPage h2,.prPage h3,.prPage p{margin:0}.prPage h1{font-size:2em;color:#163c32}.prPage h2{font-size:1.34em;line-height:1.35}.prPage h3{font-size:1.22em;color:var(--t);display:flex;align-items:center;gap:9px}.prPage p{font-size:1em;color:var(--g)}
-.prTop,.prLine{justify-content:space-between}.prTop{margin-bottom:16px}.prEyebrow,.prTop span{font-size:.84em;letter-spacing:1px;color:var(--g);font-weight:600}.prEyebrow{margin-bottom:4px}.prTop span{white-space:nowrap}
-.prFund{background:#144f40;color:white;border-radius:12px;padding:18px 22px;gap:24px}.prFund div:first-child{flex:0 0 43%}.prFund small{display:block;color:#c4e8d5;letter-spacing:1px;margin-bottom:4px;font-size:.9em}.prFund div+div{border-left:1px solid #78a294;padding-left:24px;color:#e7f4ee}
-.prLine{margin:19px 0 10px;flex-wrap:wrap}.prLine span,.prBandTitle span{font-size:.92em;color:var(--g)}
-.prPair,.prNotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.prPair section,.prBand{border:1px solid var(--ed);border-radius:11px;background:white;padding:14px 18px}.prLane h3{margin-bottom:10px}.prLane em{font:600 .85em/1.85 Consolas,monospace;color:white;background:var(--t);width:1.85em;text-align:center;border-radius:6px}.prShop,.b1{--t:#305d81;--light:#eaf2fa}.prPath{gap:6px;flex-wrap:wrap;margin:5px 0}.prPath b{color:var(--t);min-width:4.6em}.prEnd{padding:7px 0;margin-top:7px;border-top:1px solid var(--ed);font-weight:600;color:var(--t)}
-.prLink{font-size:.95em;border-radius:5px;padding:.2em .55em;display:inline-flex;gap:.45em;align-items:baseline;background:var(--light);color:var(--t);text-align:left}.prLink i{font:600 .96em Consolas,monospace;opacity:.8}.prLink:hover,.prBack:hover{background:#184f40;color:white}
-.prShared,.prFoot,.prRule{background:#e6f0eb;padding:10px 16px;margin-top:10px;border-radius:8px;color:var(--t)}.prShared b,.prFoot b,.prRule b{white-space:nowrap}.prShared .prLink{background:white}.prCheck section{background:#f7faf8;color:#205745}.prMarket section{background:#f0f5f9;--t:#355a77;border-color:#d9e4ee}.prMarket p{margin-top:4px;color:#41576b}.prFoot{background:#f8f1e4;color:#694716}
-.prBand{margin-top:13px;padding:12px 18px}.prBandTitle{margin-bottom:5px;flex-wrap:wrap;gap:10px}.prBandTitle h2{font-size:1.19em;color:var(--t)}.prBandTitle b{background:var(--t);color:white;padding:2px 10px;border-radius:6px}.prBandTitle p{font-size:.94em;margin-left:auto}.b2{--t:#71542e;--light:#f7f1e6}.prRow{border-top:1px solid #e6ede9;padding:6px 0}.prRow strong{min-width:7em;color:var(--t)}.prRow div{display:flex;gap:5px;flex-wrap:wrap}.prNotes{margin-top:14px;color:var(--g)}.prNotes b{display:block;color:var(--t);margin-bottom:4px}
-@media screen and (max-width:1100px){.prPair,.prNotes{grid-template-columns:1fr}.prLine,.prBandTitle{gap:6px}.prBandTitle p{width:100%}.prFund,.prShared,.prRule,.prFoot{align-items:flex-start;flex-direction:column;gap:8px}.prFund div+div{padding:0;border:none}.prRow{align-items:flex-start}}
-@media screen and (max-width:620px){.prPage{font-size:13px}.prPage h1{font-size:1.65em}.prTabs span,.prTop span{display:none}.prFund,.prBand,.prPair section{padding:12px}.prRow{flex-direction:column;gap:6px}.prPath{gap:4px}.prActions{flex-wrap:wrap}.prLink{padding:5px}.prNotes{gap:8px}}
-@media print{.prPage.sheet{font-size:13px;line-height:1.46}.prPage.sheet p,.prPage.sheet p:last-child{font-size:1em;margin:0}.prTop{margin-bottom:10px}.prPage.sheet h2{font-size:1.32em}.prFund{padding:13px 18px}.prLine{margin:14px 0 7px}.prPair section{padding:11px 15px}.prLane h3{margin-bottom:5px}.prBand{margin-top:9px;padding:8px 13px}.prRow{padding:4px 0}.prRow strong{min-width:6.6em}.prBandTitle{gap:8px}.prPage.sheet .prBandTitle h2{font-size:1.2em}.prPage.sheet .prBandTitle p{margin-left:auto;font-size:.94em}.prNotes{margin-top:10px}.prLink{padding:.14em .45em}.prShared,.prFoot,.prRule{margin-top:8px;padding:9px 13px}}
-.prPlan{display:grid;gap:22px;font-size:16px}
-.prPlan .prFirst,.prPlan .prNext{display:flex;align-items:center;gap:32px;padding:24px 26px;border-radius:12px}
-.prPlan h2{font-size:1.25em;white-space:nowrap}
-.prPlan .prFirst{background:#144f40;color:white}
-.prPlan .prNext{background:#e3efe9;color:#194e41}
-.prPlan .prMain h2{margin-bottom:12px}
-.prPlan .prPair section{padding:20px 22px;border-top:3px solid var(--t)}
-.prPlan .prPair p{margin:8px 0 18px;color:#344c44}
-.prPlan .prPair section>div{display:flex;gap:7px;flex-wrap:wrap}
-.prPlan .prLink{font-size:13px;padding:5px 9px}
-@media screen and (min-width:761px){.prPlan .prPair{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media screen and (max-width:760px){.prPlan{font-size:14px;gap:14px}.prPlan .prFirst,.prPlan .prNext{flex-direction:column;align-items:start;gap:6px;padding:15px}.prPlan .prPair section{padding:14px}.prPlan .prPair p{margin:6px 0 10px}.prPlan .prLink{font-size:12px;padding:4px 6px}}
-@media print{.prPlan{gap:30px;font-size:18px;margin-top:28px}.prPlan .prFirst,.prPlan .prNext{padding:30px}.prPlan .prPair section{padding:26px}.prPage.sheet .prPlan .prPair p{margin:12px 0 20px}.prPlan .prLink{font-size:15px}.prPage.sheet .prBand{padding:12px 16px;margin-top:14px}.prPage.sheet .prRow{padding:5px 0}}
-</style></head>
+</style><style>.prPage{font-size:14px;line-height:1.5;color:#19372f;--muted:#566f65;--border:#dce6e0}
+.prPage h1,.prPage h2,.prPage h3,.prPage p{margin:0;line-height:1.4}
+.prTop,.prHeading,.prExternal,.prRoutes>div,.prBandTitle>div,.prRow,.prRow>div{display:flex;align-items:center;gap:12px}
+.prTop,.prHeading{justify-content:space-between;flex-wrap:wrap}
+.prTop{margin-bottom:14px}.prTop h1{font-size:1.9em}.prTop>span,.prHeading>span{font-size:.93em;color:var(--muted)}
+.prExternal{background:#144f40;color:white;padding:13px 17px;border-radius:10px;gap:20px}
+.prExternal b,.prRoutes b{font-size:1.09em;white-space:nowrap}
+.prExternal span{color:#effaf4;border-left:1px solid #77aa98;padding-left:20px}
+.prHeading{margin:16px 0 9px;scroll-margin-top:80px}.prPage .prHeading h2{font-size:1.25em}
+.prRoutes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prRoutes>div{background:#e3f0e9;color:#1b5641;border-radius:9px;padding:11px 15px;flex-wrap:wrap;gap:5px 16px}
+.prRoutes>div+div{background:#e6eff7;color:#275374}
+.prBand{--ink:#175841;--tint:#e7f2ec;display:grid;grid-template-columns:12.3em minmax(0,1fr);border-radius:11px;overflow:hidden;background:white;border:1px solid var(--border);margin-top:10px}
+.prBand.b1{--ink:#29577e;--tint:#eaf2fb}.prBand.b2{--ink:#795427;--tint:#f7f1e7}
+.prBandTitle{padding:14px 16px;color:var(--ink);background:var(--tint);display:flex;flex-direction:column;justify-content:center}
+.prBandTitle b{background:var(--ink);color:#fff;border-radius:5px;padding:1px 9px}.prBandTitle span{font-size:.92em}
+.prBandTitle h3{font-size:1.19em;margin:6px 0 3px}.prPage .prBandTitle p{font-size:.91em;color:var(--ink);margin:0}
+.prRows{padding:4px 15px;display:flex;flex-direction:column;justify-content:center}
+.prRow{padding:6px 0;gap:10px}.prRow+.prRow{border-top:1px solid #e8eeeb}.prRow strong{flex:0 0 6.3em}
+.prRow>div{flex-wrap:wrap;gap:5px;min-width:0}
+.prLink,.prBack{font-size:13px;color:var(--ink,#155441);background:var(--tint,#e7f2ec);border-radius:5px;text-align:left;padding:4px 8px}
+.prLink i{font:600 .95em Consolas,monospace;margin-right:.5em;opacity:.8}.prLink:hover,.prLink:focus-visible,.prBack:hover{background:var(--ink,#155441);color:white}
+@media screen and (max-width:1100px){.prBand{grid-template-columns:10.8em minmax(0,1fr)}.prRows{padding:4px 10px}.prRow strong{flex-basis:5.4em}.prLink{padding:4px 6px}}
+@media screen and (max-width:760px){.prPage{font-size:13px}.prTop h1{font-size:1.66em}.prTop,.prExternal,.prHeading,.prRow{align-items:flex-start;flex-direction:column;gap:5px}.prExternal{padding:12px}.prExternal span{border:none;padding:0}.prRoutes,.prBand{grid-template-columns:1fr;gap:6px}.prRoutes>div{padding:9px 12px}.prBand{gap:0}.prBandTitle{padding:10px 12px;flex-direction:row;align-items:center;justify-content:start;gap:5px 12px;flex-wrap:wrap}.prBandTitle h3{margin:0}.prBandTitle p{width:100%}.prRow strong{flex-basis:auto}.prRow>div{gap:5px}.prLink{font-size:12px;padding:6px 8px}.prHeading{flex-direction:row;align-items:baseline}.prTop{margin-bottom:10px}}
+@media print{.sheet.prPage{font-size:13px;line-height:1.4}.prPage .prHint{display:none}.prTop{margin-bottom:8px}.prExternal{padding:9px 15px}.prRoutes>div{padding:8px 14px}.prHeading{margin:11px 0 6px}.prBand{margin-top:7px;grid-template-columns:12em minmax(0,1fr)}.prBandTitle{padding:9px 13px}.prPage .prBandTitle p:last-child{font-size:.92em}.prRows{padding:3px 12px}.prRow{padding:4px 0}.prRow>div{gap:4px}.prLink{font-size:12px;padding:3px 6px}.prRow strong{flex-basis:5.8em}}</style></head>
 <body><div id="shell"><aside><button id="brand" onclick="overview()"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M1 8 14.8 1v15.6L1 23.5ZM17.2 1 31 8v15.5l-5.3-2.7V11l-3.4-1.7v9.8l-5.1-2.5ZM2.8 25.3 16 18.7l13.2 6.6L16 32Z"/></svg>RoomMade <small>业务图谱</small></button>
 <div id="left"><div class="search"><span data-icon="search"></span><input type="search" id="q" placeholder="搜场景、岗位、后台中心" aria-label="搜索场景或节点"></div>
 <div class="modes"><button onclick="indexMode(0)">场景</button><button onclick="indexMode(1)">后台中心</button><button onclick="indexMode(2)">岗位</button></div></div><div id="nav"></div>
@@ -5864,37 +5861,33 @@ function flow15(n,t){
  const f=flows[n-1];
  return '<button class="prLink" data-n="'+n+'" onclick="go(\''+f.id+'\')" title="'+f.title+'"><i>'+pad(n)+'</i>'+(t||f.title)+'</button>'
 }
-function top15(page){
- return '<div class="prTop"><div><div class="prEyebrow">IDEAFUSION　 /　 公司业务规划　 ·　 内部讨论稿</div><h1>'+(page===1?'业务优先级':'自主业务场景排期')+'</h1></div><span>V1.5　 /　 0'+page+'</span></div>'
+function priorityContent(){
+ return `<div class="prTop"><h1>业务优先级与场景排期</h1><span>IDEAFUSION　·　内部讨论稿　 /　 V1.5</span></div>
+ <div class="prExternal"><b>外部项目优先</b><span>RoomMade 等项目资金落实后，优先按约定节点交付。</span></div>
+ <div class="prHeading"><h2>自主业务双线并行</h2><span>按实际订单和交付能力拓展海外及国内市场。</span></div>
+ <div class="prRoutes">
+ <div><b>B 端采购</b><span>询价 → 报价 → 确认下单 → 交付回款</span></div>
+ <div><b>软装商城</b><span>选购 → 支付 → 发货签收 → 售后</span></div>
+ </div>
+ <div class="prHeading prSchedule"><h2>场景排期</h2><span>${flows.length} 个场景<span class="prHint">　·　点击场景查看流程</span></span></div>`+
+ bands15.map(([code,name,desc,rows],i)=>`<section class="prBand b${i}">
+ <div class="prBandTitle"><div><b>${code}</b><span>${rows.flatMap(r=>r[1]).length} 个场景</span></div><h3>${name}</h3><p>${desc}</p></div>
+ <div class="prRows">${rows.map(([label,ids])=>`<div class="prRow"><strong>${label}</strong><div>${ids.map(n=>flow15(n)).join('')}</div></div>`).join('')}</div></section>`).join('')
 }
-function strategy15(){
- return top15(1)+`
- <div class="prPlan">
- <section class="prFirst"><h2>外部项目优先</h2><div>RoomMade 等项目资金落实后，优先按约定节点交付。</div></section>
- <div class="prMain"><h2>自主业务先做两条交易线</h2>
- <div class="prPair">
- <section><h3>B 端采购</h3><p>询价 → 报价 → 确认下单 → 交付回款</p>
- <div>${flow15(37,'销售代办')}${flow15(25,'自助选材')}${flow15(30,'集采履约')}</div></section>
- <section class="prShop"><h3>软装商城</h3><p>选购 → 支付 → 发货签收 → 售后</p>
- <div>${flow15(1,'购买软装')}${flow15(33,'供应商发货')}${flow15(7,'退货退款')}</div></section>
- </div></div>
- <section class="prNext"><h2>海外与国内市场</h2><div>根据实际订单和交付能力选择市场，再逐步扩展品类和服务。</div></section>
- </div>`
-}
-function scope15(){
- return top15(2)+
- bands15.map(([code,t,desc,rows],i)=>'<section class="prBand b'+i+'"><div class="prBandTitle"><b>'+code+'</b><h2>'+t+'</h2><span>'+rows.flatMap(r=>r[1]).length+' 个场景</span><p>'+desc+'</p></div><div>'+rows.map(([k,ids])=>'<div class="prRow"><strong>'+k+'</strong><div>'+ids.map(n=>flow15(n)).join('')+'</div></div>').join('')+'</div></section>').join('')
-}
-function prioritySheets(){return [strategy15(),scope15()].map(v=>'<section class="sheet prPage">'+v+'</section>').join('')}
-function priority(page=1){
- reset('业务优先级');prView=page;mode=0;$('#q').value='';buildNav();nav.scrollTop=0;route(page===1?'priority':'ranking');
- layout.innerHTML='<div class="prTabs"><button aria-pressed="'+(page===1)+'" onclick="priority(1)">推进节奏</button><button aria-pressed="'+(page===2)+'" onclick="priority(2)">37 个场景排期</button><span>点击编号查看流程</span></div><div class="prPage">'+(page===1?strategy15():scope15())+'</div><div class="prActions"><button class="btn" onclick="architecture()">整体产品架构图</button><button class="btn solid" onclick="priority('+(page===1?2:1)+')">'+(page===1?'查看场景排期 →':'返回推进节奏')+'</button></div>'
+function prioritySheets(){return '<section class="sheet prPage">'+priorityContent()+'</section>'}
+function priority(page=1,n=0){
+ reset('业务优先级与场景排期');prView=1;mode=0;$('#q').value='';buildNav();nav.scrollTop=0;route(page===2?'ranking':'priority');
+ layout.innerHTML='<div class="prPage">'+priorityContent()+'</div>';
+ if(page===2){
+ const target=n?layout.querySelector('.prLink[data-n="'+n+'"]'):layout.querySelector('.prSchedule');
+ target.scrollIntoView({block:n?'center':'start'});
+ if(n)target.focus({preventScroll:true})
+ }
 }
 function back15(f){
  const r=bandOf15(f.num);
- return '<button class="prBack" onclick="priority(2)" title="查看公司自主排期">自主排期　'+r[0]+' · '+r[1]+' ↗</button>'
+ return '<button class="prBack" onclick="priority(2,'+f.num+')" title="返回场景排期">自主排期　'+r[0]+' · '+r[1]+' ↗</button>'
 }
-
 function buildNav(){
  const q=$('#q').value.trim().toLowerCase();
  document.querySelectorAll('.modes button').forEach((b,i)=>b.classList.toggle('on',i===mode));
@@ -6146,7 +6139,7 @@ function architecture(){
 }
 function architectureSheet(){return '<section class="sheet archSheet">'+architectureGraphic(false)+'</section>'}
 function archExport(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([architectureGraphic(false)],{type:'image/svg+xml;charset=utf-8'}));a.download='RoomMade-整体产品架构图-V1.5.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-function printMenu(){pop('打印与保存 PDF','<h2>选择打印范围</h2><p>保留原场景页码 01–37。第 38 页为产品架构图，最后两页为内部优先级与场景排期。</p><div class="related">'+(cur?'<button class="chip" onclick="printing(false)">当前流程</button>':'')+'<button class="chip" onclick="printing(3)">业务优先级与排期 · 2 页</button><button class="chip" onclick="printing(2)">产品架构图</button><button class="chip" onclick="printing(true)">内部整册 40 页</button></div>')}
+function printMenu(){pop('打印与保存 PDF','<h2>选择打印范围</h2><p>保留原场景页码 01–37。第 38 页为产品架构图，第 39 页为业务优先级与场景排期。</p><div class="related">'+(cur?'<button class="chip" onclick="printing(false)">当前流程</button>':'')+'<button class="chip" onclick="printing(3)">业务优先级与排期 · 1 页</button><button class="chip" onclick="printing(2)">产品架构图</button><button class="chip" onclick="printing(true)">内部整册 39 页</button></div>')}
 function sheets(list){
  $('#paper').innerHTML=list.map(f=>{let b=list.length===1?branch:-1;return '<section class="sheet"><h2>RoomMade　 /　'+pad(f.num)+'　'+f.group+' · '+f.title+'</h2><p>'+f.sub+'</p>'+countRow(data(f,b)[0])+svg(f,b,-1,'',false).replaceAll('ar'+f.id,'paperar'+f.id)+f.alts.map(a=>'<p class="branch">'+pad(a.a)+' '+a.t+'　→　'+a.steps.map(n=>'<span style="color:'+kinds[n[3]][1]+';font-weight:600">〔'+modeLabel(n)+'〕</span>'+(n[3]==='A'?actor(n)[1]:actor(n)[0])+' · '+n[1]).join('　→　')+'　→　'+(a.b?'返回 '+pad(a.b):'结束')+(a.note?'。'+a.note:'')+'</p>').join('')+'<p>V1.5　·　需人工包含人工操作和确认后自动。平台人工仅统计内部岗位。执行方式及后台分工为建议方案，依据 RoomMade V2.8.3。</p></section>'}).join('')
  if(list.length===flows.length)$('#paper').insertAdjacentHTML('beforeend',architectureSheet()+prioritySheets());
