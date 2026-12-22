@@ -72,7 +72,10 @@
 @media screen and (min-width:761px){.prPlan .prPair{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media screen and (max-width:760px){.prPlan{font-size:14px;gap:14px}.prPlan .prFirst,.prPlan .prNext{flex-direction:column;align-items:start;gap:6px;padding:15px}.prPlan .prPair section{padding:14px}.prPlan .prPair p{margin:6px 0 10px}.prPlan .prLink{font-size:12px;padding:4px 6px}}
 @media print{.prPlan{gap:30px;font-size:18px;margin-top:28px}.prPlan .prFirst,.prPlan .prNext{padding:30px}.prPlan .prPair section{padding:26px}.prPage.sheet .prPlan .prPair p{margin:12px 0 20px}.prPlan .prLink{font-size:15px}.prPage.sheet .prBand{padding:12px 16px;margin-top:14px}.prPage.sheet .prRow{padding:5px 0}}
-</style></head>
+.view16{border:1px solid #b9d0c6;border-radius:7px;color:#14503f;background:white;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap}.view16:hover{background:#e4f1e9}.title .view16{margin-left:auto}.bar.light16{margin-top:15px}.bar.light16 .mode33:nth-child(2),.bar.light16 .mode33:nth-child(3){display:none}#viewport.board16{background:#f5f8f6}.steps16 .mini{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:9px 13px;margin:5px 0;border-radius:9px}.steps16 .mini strong{grid-column:1;margin:0;font-size:14px}.steps16 .kind33{grid-column:2;grid-row:1/3}.steps16 h3{font-size:15px;margin:14px 0 4px}.steps16 small{color:#597468}.levels16{display:none}.levels16 section{background:#fff;border-radius:10px;margin:10px 0;border:1px solid #dce7e1;padding:13px}.levels16 section h3{font-size:16px;color:var(--pine);margin:0 0 6px}.levels16 section div{display:flex;gap:7px;flex-wrap:wrap}.levels16 section span{font-size:13px}.levels16 section .chip{margin:3px 0 0}.levels16 section:nth-child(2) .chip{background:#155740;color:white}#archview.brief16 svg{min-width:0}.archbar .view16{margin-right:8px}.flowpage16 .foot16{border-top:1px solid #d7e2dc;padding-top:12px;color:#775020}.flowpage16 .foot16 span{display:inline-block;padding:5px 12px;border-radius:5px;margin:0 8px 6px 0;background:#faf1e3}
+@media screen and (max-width:760px){#archview.brief16,.shortArch16 .tools{display:none}.levels16{display:block}.title .view16{margin-left:0}.bar.light16{padding:7px}.bar.light16 .mode33{font-size:12px;padding:4px}.shortArch16>span{font-size:12px}.archbar.shortArch16{border-radius:10px}}
+@media print{.sheet.flowpage16 h2{font-size:20pt;margin:6mm 0 4mm}.sheet.flowpage16 svg{width:100%;max-height:114mm;margin:2mm auto 4mm}.flowpage16 .foot16{font-size:11pt}.flowpage16 .fLine{font-size:10pt;color:#59746b}.sheet.flowpage16 p{font-size:11pt}.sheet.flowpage16 .foot16 b{margin-right:10px}}
+@media screen and (max-width:710px){.light16 #kindbar33{display:grid;width:100%;grid-template-columns:.72fr 1fr 1.17fr 1fr}.light16 #kindbar33 .mode33{padding:5px 0;gap:2px;min-width:0;white-space:nowrap;font-size:clamp(10px,3vw,12px)}.steps16 .mini{padding:7px 12px}.steps16 h3{margin:10px 0 2px}.levels16 section div:first-of-type span:not(:last-child):after{content:"·";margin-left:7px;color:#81938b}}</style></head>
 <body><div id="shell"><aside><button id="brand" onclick="overview()"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M1 8 14.8 1v15.6L1 23.5ZM17.2 1 31 8v15.5l-5.3-2.7V11l-3.4-1.7v9.8l-5.1-2.5ZM2.8 25.3 16 18.7l13.2 6.6L16 32Z"/></svg>RoomMade <small>业务图谱</small></button>
 <div id="left"><div class="search"><span data-icon="search"></span><input type="search" id="q" placeholder="搜场景、岗位、后台中心" aria-label="搜索场景或节点"></div>
 <div class="modes"><button onclick="indexMode(0)">场景</button><button onclick="indexMode(1)">后台中心</button><button onclick="indexMode(2)">岗位</button></div></div><div id="nav"></div>
@@ -5927,7 +5930,7 @@ function reset(crumb){onArch=false;prView=0;
 function route(str){if(location.hash.slice(1)!==str)history.replaceState(null,'','#'+str)}
 function overview(){
  reset('全局总览');mode=0;isMap=true;$('#q').value='';buildNav();route('all');
- layout.innerHTML='<div class="title"><h1>从用户操作到后台处理</h1><span class="serial">V1.5</span></div><p class="sub">5 类入口　/　'+flows.length+' 张主流程图　/　'+flows.reduce((s,f)=>s+f.alts.length,0)+' 条分支　/　'+names.length+' 个后台中心　/　19 个模块</p>'+overviewSummary()+'<button class="btn solid" onclick="go(\'buy\')">'+icon('play')+' 从个人用户购买软装开始</button><div class="tree">'+groups.map(g=>'<div class="brief"><h3>'+g+'</h3><div class="chips">'+flows.filter(f=>f.group===g).map(f=>link(f)).join('')+'</div></div>').join('')+'</div><div class="brief"><h3>共用后台中心</h3>'+hubsPanel()+'</div><div class="brief"><h3>按岗位查看交接</h3><div class="chips">'+people.map(k=>indexLink(k)).join('')+'</div></div>'+note;
+ layout.innerHTML='<div class="title"><h1>场景总览</h1><span class="serial">'+flows.length+' 个场景</span></div><div class="tree">'+groups.map(g=>'<div class="brief"><h3>'+g+'</h3><div class="chips">'+flows.filter(f=>f.group===g).map(f=>link(f)).join('')+'</div></div>').join('')+'</div><details class="brief"><summary>后台中心与岗位</summary>'+hubsPanel()+'<div class="chips">'+people.map(k=>indexLink(k)).join('')+'</div>'+overviewSummary()+'</details>';
 }
 const note='<div class="note">依据 RoomMade V2.8.3 交互原型整理。后台中心、岗位分工及系统回写为建议流程，不代表已上线能力。<button onclick="about()">查看范围与待确认项 ↗</button></div>';
 const link=f=>'<button class="chip" onclick="go(\''+f.id+'\')">'+pad(f.num)+'　'+f.title+' ↗</button>';
@@ -5952,7 +5955,7 @@ function flowReview(f){
 }
 function hubPage(){
  reset('后台目录');mode=1;$('#q').value='';buildNav();route('centers');
- layout.innerHTML='<div class="title"><h1>后台目录</h1><span class="serial">7 个中心</span></div><p class="sub">37 张场景图共用 7 个一级入口。选择中心可按二级模块查看处理岗位和相关流程。</p>'+hubsPanel()+'<div class="brief"><h3>岗位与处理权限</h3><p>中心是功能入口。合并菜单后，审批、付款、供货与售后仍按岗位授权。</p><p>平台供应链人员在订单中心安排租赁实物，在采购中心协调供货。外部供应商只接收自己的询价与履约任务。</p></div>'+note;
+ layout.innerHTML='<div class="title"><h1>后台目录</h1><span class="serial">7 个中心</span></div><p class="sub">选择业务中心查看模块、岗位和流程。</p>'+hubsPanel();
 }
 function indexView(k){
  const parent=lookup[k]||(hubs[k]?k:''),is=!!parent;
@@ -5969,6 +5972,92 @@ function data(f,b){
  if(b<0)return [f.steps,f.labels];let a=f.alts[b];
  return [[f.steps[a.a-1],...a.steps,a.b?f.steps[a.b-1]:[a.steps[2][0],'本分支结束','保留处理结果，不再继续主流程','E']],['触发分支',...a.handoffs,a.b?'回到 '+pad(a.b):'结束']];
 }
+let expanded16=false,archFull16=false;
+const phases16=[["选购下单","支付与备货","发货签收"],["浏览案例","选购与计价","提交并支付"],["选品锁档","下单付款","配送起租"],["确认可续","补交租金","更新租约"],["预约回收","取件验收","结清与整备"],["申请撤单","拦截与库存处理","退款到账"],["申请退货","退回验收","退款确认"],["登记售后","安排换货","收货结案"],["识别户型","生成效果图","选购软装"],["指定改造区域","生成改造图","确认新报价"],["准备空间","摆放与取景","预览保存"],["发布需求","设计师接单","沟通开工"],["查看与接取","建立项目","确认任务"],["查找物料","关联项目","布置与核对"],["导入户型","改造与硬装","软装与保存"],["拍照取景","生成实景图","选图展示"],["准备画布","编辑与提交","导入成果"],["按区域归类","核对用量","汇总定稿"],["核对价格","定价与分成","保存展示版"],["提交方案","客户确认","归档交付"],["发布需求","供应商报价","采纳入项"],["登记线索","核实入库","更新积分"],["选品确认","下单支付","配送签收"],["匹配成交明细","核对收款与售后","结算分佣"],["提交清单","匹配候选","确认选材"],["核对量价","生成物料书","保存报价"],["查找报价","编辑与核验","重新报价"],["发布缺料需求","供应商回复","选定物料"],["发起询价","销售跟进","反馈集采价"],["确认商务条款","下单与放行","交付结算"],["接取线索","提交报价","跟进采纳"],["核验资料","审核与编码","上架同步"],["接收订单","备货发运","签收对账"],["提交建模需求","生成与审核","绑定使用"],["申请出海","制定并执行计划","确认结果"],["选择身份","登录与授权","进入工作区"],["委托销售","选材询价","回签与代建单"]];
+function sections16(f,b){
+ if(b<0)return phases16[f.num-1].map((name,j)=>[name,[3*j,3*j+1,3*j+2]]);
+ const a=f.alts[b];
+ return [['触发条件',[0]],['分支处理',[1,2,3]],[a.b?'返回主流程':'处理结果',[4]]]
+}
+const actions16={
+ '确认支付并自动核账':'支付并核账','确认收货并自动更新':'确认收货','支付租金并自动派单':'支付租金并派单','平台核定可续档期':'核对可续档期','延长原租品占用期':'延长租期','注销已确认取消的明细':'注销已取消明细','按履约结果更新库存':'更新库存','确认购买商品换货方案':'确认换货方案','验收原件并发出换货件':'验收并发出换货件','接收并确认订单':'确认接单','签收并自动留档':'签收留档','核对并确认本次定价':'确认定价','归档用于报价的版本':'归档报价版本','确认并锁定商务版本':'锁定商务版本','正式提交并生成订单':'提交并生成订单','确认供货并分批发货':'确认供货并分批发运','核对并确认服务结果':'确认服务结果','核对并确认建模资料':'确认建模资料','人工核对比例与材质':'核对比例与材质'
+};
+const action16=n=>actions16[n[1]]||n[1];
+function who16(n){return n[3]==='E'?'结束':actor(n)[0]==='系统'?(hubFor(n)||actor(n)[1]):actor(n)[0]}
+function seq16(f,b,i){
+ if(b<0)return pad(i+1);
+ return i===0?pad(f.alts[b].a):i===4?(f.alts[b].b?pad(f.alts[b].b):'✓'):pad(i)
+}
+function briefGraph(f,b=-1,selected=-1,filter='',exported=false,kind=''){
+ const [nodes]=data(f,b),a=f.alts[b],h=exported?540:410;
+ const rect=(x,y,w,t,r,bg,stroke='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${t}" rx="${r}" fill="${bg}" stroke="${stroke}"/>`;
+ const txt=(x,y,s,size,ink='#19382f',weight=500,center=false)=>`<text x="${x}" y="${y}" font-size="${size}" fill="${ink}" font-weight="${weight}" text-anchor="${center?'middle':'start'}">${s}</text>`;
+ let out=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1064 ${h}" font-family="Microsoft YaHei, PingFang SC, sans-serif" role="group" aria-label="${f.title}">`;
+ if(exported)out+=rect(0,0,1064,h,0,'#fff')+txt(18,28,'RoomMade   /   '+f.group+'   /   '+pad(f.num),15,'#457264')+txt(18,65,f.title+(a?'　·　'+a.t:''),25,'#19382f',700);
+ out+='<g transform="translate(0 '+(exported?80:0)+')">';
+ sections16(f,b).forEach(([name,ids],col)=>{
+ const x=14+col*358;
+ if(col)out+='<path d="M'+(x-32)+' 46h21m-7-7 7 7-7 7" stroke="#739989" stroke-width="2.4" stroke-linecap="round" fill="none"/>';
+ out+=rect(x,18,320,56,10,'#154f40')+txt(x+160,53,name,20,'white',650,true);
+ ids.forEach((i,j)=>{
+ const n=nodes[i],y=82+j*104,[mode,c,bg]=kinds[n[3]],id=seq16(f,b,i),person=who16(n);
+ const flag=selected===i||filter&&associatedWith(n,filter),dim=selected>=0?i!==selected:kind&&!accepts(n,kind);
+ out+=`<g class="step" data-i="${i}" tabindex="0" role="button" aria-label="${id} ${person} ${mode} ${n[1]}" opacity="${dim?.35:1}" transform="translate(${x} ${y})">`;
+ out+='<rect class="bg" x="0" y="0" width="320" height="96" rx="10" fill="'+(flag?'#e7f5ee':'white')+'" stroke="'+(flag?'#1b7558':'#d3e3dc')+'" stroke-width="'+(flag?2.5:1.25)+'"/>';
+ out+=txt(16,33,id,15,'#68827a',600)+txt(48,33,person,15,'#3a5b51',550)+rect(211,12,93,29,6,bg)+txt(257.5,32,mode,14,c,600,true);
+ const mark=!a&&f.alts.some(t=>t.a===i+1);
+ out+=txt(16,72,action16(n),Math.min(20,Math.floor((mark?263:288)/action16(n).length)),'#152f27',650);
+ if(mark)out+='<path d="M293 56l7 7-7 7-7-7Z" fill="#eabb67" stroke="#b67826"/>';
+ out+='</g>';
+ });
+ if(a&&col!==1){
+ const title=col===0?a.t:a.b?'继续第 '+pad(a.b)+' 步':'本分支结束';
+ const parts=Array.from(title.match(/.{1,16}/gu)||[]);
+ parts.forEach((t,i)=>out+=txt(x+160,225+i*25,t,16,'#785420',600,true))
+ }
+ });
+ out+='</g>';
+ if(exported)out+=txt(15,h-23,a?(a.b?'返回第 '+pad(a.b)+' 步':'分支结束'):f.alts.map(v=>pad(v.a)+' '+v.t).join('　/　'),14,'#795320');
+ return out+'</svg>'
+}
+function mini16(f,b){
+ return sections16(f,b).map(([title,ids])=>'<h3>'+title+'</h3>'+ids.map(i=>{
+ const n=sceneNodes[i];return '<button class="mini '+(step===i?'focus':!accepts(n,focusKind)?'dim33':'')+'" onclick="detail('+i+')"><small>'+seq16(f,b,i)+'　'+who16(n)+'</small><strong>'+action16(n)+'</strong>'+badge(n)+'</button>'
+ }).join('')).join('')
+}
+function switch16(){
+ expanded16=!expanded16;
+ const keep=step;
+ go(cur.id,branch,scope);
+ if(keep>=0){step=keep;updateTalk()}
+}
+function mode16(){
+ return '<button class="view16" aria-pressed="'+expanded16+'" onclick="switch16()">'+(expanded16?'返回简版':'查看详细流程')+'</button>'
+}
+function compact16(f,a){
+ const body=$('#body');
+ body.querySelector('.title').insertAdjacentHTML('beforeend',mode16());
+ if(expanded16)return;
+ body.querySelector('.sub').remove();
+ const help=body.querySelector('#help33');
+ help.hidden=true;
+ body.querySelector('.bar').classList.add('light16');
+ body.querySelector('#mobile').classList.add('steps16');
+ body.querySelector('#viewport').classList.add('board16');
+ body.querySelector('.review35 p').remove();body.querySelector('.review35 .serial').remove();
+ body.querySelector('.tiny')?.remove();
+ body.querySelector('.note')?.remove();
+ const fork=body.querySelector('.forkbox');
+ const links=[...fork.querySelectorAll('button')].slice(a?1:0);
+ links.sort((x,y)=>parseInt(x.textContent)-parseInt(y.textContent));
+ for(const el of links)fork.insertBefore(el,fork.querySelector('p'));
+ if(a)body.querySelector('.title').insertAdjacentHTML('afterend','<p class="sub">'+a.t+'</p>');
+ if(f.id==='assisted'&&!a){
+ const block=body.querySelector('.brief');
+ if(block)block.outerHTML='<div class="related"><button class="chip" onclick="openDealStep(4)">建单后进入 30 · 财务核款与交付 →</button></div>'
+ }
+}
+
 function svg(f,b=-1,selected=-1,filter='',exported=false,kind=''){
  const [nodes,texts]=data(f,b),alt=b<0?null:f.alts[b],w=1064,h=alt?358:520,off=exported?87:0;
  const pos=i=>{let row=Math.floor(i/3);return [20+(row%2?2-i%3:i%3)*366,22+row*176]};
@@ -6013,7 +6102,7 @@ function go(id,b=-1,k=''){
  const jump=i=>'go(\''+f.id+'\','+i+',\''+scope+'\')';
  layout.innerHTML='<div class="title"><span class="serial">'+pad(f.num)+' / '+flows.length+'</span><h1>'+f.title+'</h1>'+back15(f)+(scope?indexLink(scope):'')+'</div><p class="sub">'+f.sub+'</p>'+
  '<div id="help33"></div><div class="bar"><div id="kindbar33"></div><div class="tools"><button class="ico" title="缩小" onclick="scale(-.15)">−</button><div class="percent"></div><button class="ico" title="放大" onclick="scale(.15)">＋</button><button onclick="zoom=0;fit()">'+icon('fit',14)+' 适应画布</button></div></div><div id="viewport"></div><div id="mobile"></div><div class="forkbox"><strong>'+icon('fork',17)+'条件分支</strong>'+(a?'<button onclick="'+jump(-1)+'">← 返回主流程</button>':'')+f.alts.map((v,i)=>'<button class="'+(i===branch?'on':'')+'" onclick="'+jump(i)+'">'+pad(v.a)+'　'+v.t+icon('right',13)+'</button>').join('')+(a&&a.note?'<p>'+a.note+'</p>':'')+'</div><div id="talk" hidden></div>'+offlineDelivery(f)+flowReview(f)+'<div class="related"><b>关联流程</b>'+f.links.map(x=>link(get(x))).join('')+'</div><p class="tiny">点击节点查看负责人、上下游和交接资料。金色菱形表示有条件分支。</p>'+note;
- draw();const vp=$('#viewport');let drag=null;
+ compact16(f,a);draw();const vp=$('#viewport');let drag=null;
  vp.onpointerdown=e=>{if(e.pointerType!=='mouse'||e.target.closest('.step'))return;drag=[e.clientX+vp.scrollLeft,e.clientY+vp.scrollTop];vp.setPointerCapture(e.pointerId)};
  vp.onpointermove=e=>{if(drag){vp.scrollLeft=drag[0]-e.clientX;vp.scrollTop=drag[1]-e.clientY}};
  vp.onlostpointercapture=vp.onpointerup=()=>drag=null;
@@ -6023,12 +6112,12 @@ function go(id,b=-1,k=''){
 function draw(){
  $('#kindbar33').innerHTML=controls();
  $('#help33').innerHTML=status33()+'<button onclick="about()">执行方式说明</button>';
- $('#viewport').innerHTML=svg(cur,branch,step,scope,false,focusKind);fit();
- $('#mobile').innerHTML=sceneNodes.map((n,i)=>'<button class="mini '+(i===step?'focus':!accepts(n,focusKind)?'dim33':'')+'" onclick="detail('+i+')"><small style="color:'+pal[tag(n)][0]+'">'+badge(n)+pad(i+1)+'　'+full(n)+'</small><strong>'+n[1]+'</strong><p>'+n[2]+'</p></button>'+(edges[i]?'<div class="down">↓　'+edges[i]+'</div>':'')).join('');
+ $('#viewport').innerHTML=(expanded16?svg:briefGraph)(cur,branch,step,scope,false,focusKind);fit();
+ $('#mobile').innerHTML=!expanded16?mini16(cur,branch):sceneNodes.map((n,i)=>'<button class="mini '+(i===step?'focus':!accepts(n,focusKind)?'dim33':'')+'" onclick="detail('+i+')"><small style="color:'+pal[tag(n)][0]+'">'+badge(n)+pad(i+1)+'　'+full(n)+'</small><strong>'+n[1]+'</strong><p>'+n[2]+'</p></button>'+(edges[i]?'<div class="down">↓　'+edges[i]+'</div>':'')).join('');
 }
 function fit(){
  let v=$('#viewport');if(!v)return;let width=v.clientWidth||1064;
- let ratio=zoom||Math.min(width/1064,1.25,Math.max(470,innerHeight*.68)/520);
+ let ratio=zoom||Math.min(width/1064,1.25,Math.max(470,innerHeight*.68)/(expanded16?520:410));
  v.querySelector('svg').style.width=ratio*1064+'px';$('.percent').textContent=Math.round(ratio*100)+'%';
 }
 function scale(n){const v=$('#viewport');zoom=Math.min(2.2,Math.max(.55,(zoom||v.firstChild.getBoundingClientRect().width/1064)+n));fit()}
@@ -6058,13 +6147,51 @@ function updateTalk(){
 }
 window.addEventListener('keydown',e=>{if(dlg.open||e.target.tagName==='INPUT')return;if(e.key==='Escape'){closeNav();if(step>=0)talk()}if(step>=0&&['ArrowLeft','ArrowRight'].includes(e.key)){move(e.key==='ArrowRight'?1:-1);e.preventDefault()}});
 function saveSvg(){if(onArch){archExport();return}
- let a=document.createElement('a'),url=URL.createObjectURL(new Blob([svg(cur,branch,-1,'',true)],{type:'image/svg+xml;charset=utf-8'}));a.href=url;a.download='RoomMade-'+pad(cur.num)+'-'+cur.title+(branch>=0?'-'+cur.alts[branch].t:'')+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+ let a=document.createElement('a'),url=URL.createObjectURL(new Blob([(expanded16?svg:briefGraph)(cur,branch,-1,'',true)],{type:'image/svg+xml;charset=utf-8'}));a.href=url;a.download='RoomMade-'+pad(cur.num)+'-'+cur.title+(branch>=0?'-'+cur.alts[branch].t:'')+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
 }
 function about(){
- pop('流程说明与待确认事项','<h2>业务评审稿 V1.5</h2><p>根据 RoomMade V2.8.3 原型和《IDEAFUSION 多角色网站产品方案》整理。前台页面能演示操作，后台中心、岗位归属与业务状态按建议方案绘制，不能据此认定已接入真实系统。</p><h3>执行方式</h3><p>'+guide33+'</p><p>'+ref33+'</p><p>当前图按屏幕展示的处理节点统计。分支图包含引用的主流程步骤，结束标记不计入。自动流转表示建议按规则执行，缺资料、规则冲突和处理失败仍可能转人工。</p><h3>如何读图</h3><p>按节点序号沿箭头查看。箭头旁标明下一方收到的单据或结果。可选条件分支看改道与返回位置。讲解模式可用键盘左右键推进。</p><h3>系统边界</h3><p>物料房以商品编码关联设计、采购与订单。设计需求、材料需求和商品线索是三类不同记录。供应商属于外部供货方，供应链人员属于平台采购团队。后台共 7 个一级中心和 19 个二级模块。模块合并不改变审批权限。</p><h3>待业务确认</h3><p>① 收款主体、供应商拆单、缺货取消和退款权限。<br>② 租期起算、押金、验收损耗和争议标准。<br>③ 设计接单保护、资料可见范围与分佣结算口径。<br>④ 询价转正式订单的授权、合同、税运与付款条件。<br>⑤ AI 识别、实景出图、建模、跨产品素材传递与海外服务的真实交付能力。</p><h3>演示边界</h3><p>原型中的支付、物流、部分 AI 任务和售后为模拟操作。工作台的户型和报价历史包含本地记录。微信沟通由用户主动发起，不默认同步聊天内容。</p>');
+ pop('流程说明与待确认事项','<h2>业务评审稿 V1.5</h2><p>根据 RoomMade V2.8.3 原型和《IDEAFUSION 多角色网站产品方案》整理。前台页面能演示操作，后台中心、岗位归属与业务状态按建议方案绘制，不能据此认定已接入真实系统。</p><h3>执行方式</h3><p>'+guide33+'</p><p>'+ref33+'</p><p>当前图按屏幕展示的处理节点统计。分支图包含引用的主流程步骤，结束标记不计入。自动流转表示建议按规则执行，缺资料、规则冲突和处理失败仍可能转人工。</p><h3>如何读图</h3><p>简版按阶段从左到右、按序号从上到下阅读。点击节点查看交接资料，详细流程的箭头标明交接内容。可选条件分支看改道与返回位置。讲解模式可用键盘左右键推进。</p><h3>系统边界</h3><p>物料房以商品编码关联设计、采购与订单。设计需求、材料需求和商品线索是三类不同记录。供应商属于外部供货方，供应链人员属于平台采购团队。后台共 7 个一级中心和 19 个二级模块。模块合并不改变审批权限。</p><h3>待业务确认</h3><p>① 收款主体、供应商拆单、缺货取消和退款权限。<br>② 租期起算、押金、验收损耗和争议标准。<br>③ 设计接单保护、资料可见范围与分佣结算口径。<br>④ 询价转正式订单的授权、合同、税运与付款条件。<br>⑤ AI 识别、实景出图、建模、跨产品素材传递与海外服务的真实交付能力。</p><h3>演示边界</h3><p>原型中的支付、物流、部分 AI 任务和售后为模拟操作。工作台的户型和报价历史包含本地记录。微信沟通由用户主动发起，不默认同步聊天内容。</p>');
 }
 let archZoom=1;
-function architectureGraphic(live=false){
+const levels16=[
+ ['应用层',['Web 端','App 端（规划）','管理后台（规划）']],
+ ['功能层',names],
+ ['后端服务层',['身份权限','订单履约','报价与支付','流程通知','AI 服务']],
+ ['数据层',['用户与客户','物料房商品库','设计项目','采购报价','订单租约','资金流水']],
+ ['基础设施层',['数据库','文件存储','搜索与缓存','消息队列','监控与备份']]
+];
+const roles16=[['游客','guest'],['个人用户','buy'],['设计师','studio'],['采购方','input'],['供应商','respond']];
+const core16={'订单中心':'交易与售后','采购中心':'寻源与报价','商品中心':'入库与上架','客户中心':'线索与跟进','设计中心':'项目与 AI','财务中心':'收款与结算','运营中心':'账号与内容'};
+function archMobile16(){
+ return '<div class="levels16">'+levels16.map(([name,cells],j)=>'<section><h3>'+name+'</h3><div>'+cells.map(c=>j===1?indexLink(c):'<span>'+c+'</span>').join('')+'</div>'+(j===0?'<div>'+roles16.map(([r,id])=>'<button class="chip" onclick="go(\''+id+'\')">'+r+' ↗</button>').join('')+'</div>':'')+'</section>').join('')+'</div>'
+}
+function architectureGraphic(live=false,full=archFull16){
+ if(full)return detailArch16(live);
+ const w=1280,h=746;
+ const ink='#153e34',mid='#527068',edge='#d6e4dd';
+ const rect=(x,y,w,h,bg,c='none',r=10)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${bg}" stroke="${c}"/>`;
+ const tx=(x,y,label,size,fg=ink,bold=550,align='middle')=>`<text x="${x}" y="${y}" font-weight="${bold}" fill="${fg}" text-anchor="${align}" font-size="${size}">${label}</text>`;
+ const item=(k,r,content)=>live?`<g class="jump35" data-target="${k}" role="button" tabindex="0" aria-label="${r}">${content}</g>`:content;
+ let out=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" font-family="Microsoft YaHei, PingFang SC, sans-serif" role="group" aria-label="整体产品架构图">`+rect(0,0,w,h,'#fff');
+ out+=tx(27,53,'RoomMade   /   整体产品架构图',30,ink,700,'start')+tx(1252,50,'7 个业务中心　·　19 个模块',18,mid,500,'end');
+ const ys=[86,247,386,498,610],hs=[132,110,83,83,83];
+ levels16.forEach(([label,items],j)=>{
+ const y=ys[j],ht=hs[j],gap=9,cw=(1064-gap*(items.length-1))/items.length;
+ const bg=['#e4f1eb','#d8ebdf','#e7eff9','#f1edf9','#eaf0f1'][j],fg=['#215a48','#124832','#2a5788','#5d448b','#425d64'][j];
+ if(j)out+='<path d="M724 '+(y-24)+'v17m-6-6 6 6 6-6" stroke="#80a498" stroke-width="2.4" stroke-linejoin="round" fill="none"/>';
+ out+=rect(26,y,150,ht,bg)+tx(101,y+ht/2+7,label,21,fg,700);
+ items.forEach((t,i)=>{
+ const x=190+i*(cw+gap),cx=x+cw/2;
+ if(j===1)out+=item(t,t,rect(x,y,cw,ht,'#155740')+tx(cx,y+45,t,22,'#fff',700)+tx(cx,y+78,core16[t],16,'#d3ecde'));
+ else out+=rect(x,y,cw,j===0?67:ht,j===0?'#f6faf8':bg,j===0?edge:'none')+tx(cx,y+(j===0?41:49),t,items.length===6?19:21,fg,600)
+ });
+ if(!j)roles16.forEach(([t,key],i)=>{let x=190+i*214.6;out+=item(key,t,rect(x,y+76,205.6,56,'#e9f4ef')+tx(x+102.8,y+111,t,19,ink,550))})
+ });
+ return out+tx(27,729,'Web 为现有原型，后台与服务为规划方案。',16,mid,450,'start')+'</svg>'
+}
+function toggleArch16(){archFull16=!archFull16;archZoom=1;architecture()}
+
+function detailArch16(live=false){
  const w=1460,h=1010,left=182,wide=1250;
  const ink='#163e35',mid='#49625b',edge='#d3e3dd';
  const rect=(x,y,w,h,bg,c='none',r=12,more='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+bg+'" stroke="'+c+'" stroke-width="1.3" rx="'+r+'" '+more+'/>';
@@ -6132,24 +6259,29 @@ function archSize(r){archZoom=Math.min(2.6,Math.max(1,r));let svg=$('#archview s
 function architecture(){
  reset('产品架构');onArch=true;mode=0;$('#q').value='';buildNav();nav.scrollTop=0;route('architecture');
  $('#saveBtn').hidden=false;
- layout.innerHTML='<div class="bar archbar"><span>点击业务中心或二级模块，查看负责岗位与关联流程。</span><div class="tools"><button onclick="archSize(archZoom-.25)">−</button><span id="pct35"></span><button onclick="archSize(archZoom+.25)">＋</button><button onclick="archSize(1)">适应画布</button><button onclick="toggleNav()">'+icon('fit')+' 切换目录</button></div></div><div id="archview">'+architectureGraphic(true)+'</div><div class="brief examples35"><h3>沿架构查看业务场景</h3>'+[
+ layout.innerHTML='<div class="bar archbar '+(archFull16?'':'shortArch16')+'"><span><button class="view16" onclick="toggleArch16()">'+(archFull16?'返回简版':'查看详细架构')+'</button>点击业务中心查看模块和流程</span><div class="tools"><button onclick="archSize(archZoom-.25)">−</button><span id="pct35"></span><button onclick="archSize(archZoom+.25)">＋</button><button onclick="archSize(1)">适应画布</button><button onclick="toggleNav()">'+icon('fit')+' 切换目录</button></div></div>'+(archFull16?'':archMobile16())+'<div id="archview" class="'+(archFull16?'':'brief16')+'">'+architectureGraphic(true)+'</div><div class="brief examples35"><h3>沿架构查看业务场景</h3>'+[
  ['buy','个人购买软装','商品库存 → 订单与付款 → 供货任务 → 物流签收'],
  ['renew','在租沙发续租','实物档期 → 平台确认 → 支付核账 → 原租约更新'],
  ['assisted','大客户委托销售代办采购','线下委托 → 销售代办 → 客户回签 → 建单履约'],
  ['missing','采购方找不到材料','分组预填 → 供应商报价 → 采购方采纳 → 候选回填'],
  ['lead','设计师接取客户线索','目标需求 → 接取归属 → 设计项目 → 授权沟通']
  ].map(([id,t,r])=>'<button onclick="go(\''+id+'\')"><strong>'+t+'</strong><span>'+r+'</span> ↗</button>').join('')+'</div>';
- const v=$('#archview');
+ if(!archFull16)layout.querySelector('.examples35').remove();const v=$('#archview');
  function activate(e){const target=e.target.closest('[data-target]');if(!target)return;const k=target.dataset.target;if(get(k))go(k);else indexView(k)}
  v.onclick=activate;v.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(e)}};
  archSize(1);
 }
-function architectureSheet(){return '<section class="sheet archSheet">'+architectureGraphic(false)+'</section>'}
+function architectureSheet(full=archFull16){return '<section class="sheet archSheet">'+architectureGraphic(false,full)+'</section>'}
 function archExport(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([architectureGraphic(false)],{type:'image/svg+xml;charset=utf-8'}));a.download='RoomMade-整体产品架构图-V1.5.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-function printMenu(){pop('打印与保存 PDF','<h2>选择打印范围</h2><p>保留原场景页码 01–37。第 38 页为产品架构图，最后两页为内部优先级与场景排期。</p><div class="related">'+(cur?'<button class="chip" onclick="printing(false)">当前流程</button>':'')+'<button class="chip" onclick="printing(3)">业务优先级与排期 · 2 页</button><button class="chip" onclick="printing(2)">产品架构图</button><button class="chip" onclick="printing(true)">内部整册 40 页</button></div>')}
+function printMenu(){pop('打印与保存 PDF','<h2>选择打印范围</h2><p>保留原场景页码 01–37。第 38 页为产品架构图，最后两页为内部优先级与场景排期。</p><div class="related">'+(cur?'<button class="chip" onclick="printing(false)">当前流程</button>':'')+'<button class="chip" onclick="printing(3)">业务优先级与排期 · 2 页</button><button class="chip" onclick="printing(2)">产品架构图</button><button class="chip" onclick="printing(true)">简版整册 40 页</button></div>')}
+function smallSheet16(f,b){
+ const a=f.alts[b];
+ const foot=a?(a.note||a.t):[...f.alts].sort((v,w)=>v.a-w.a).map(v=>'<span>'+pad(v.a)+'　'+v.t+' → '+(v.b?'回到 '+pad(v.b):'结束')+'</span>').join('');
+ return '<section class="sheet flowpage16"><div class="fLine">RoomMade　 /　'+f.group+'　 /　'+pad(f.num)+'　　　　　　　　　业务流程建议稿</div><h2>'+f.title+(a?'　·　'+a.t:'')+'</h2>'+briefGraph(f,b)+'<div class="foot16"><b>'+(a?'分支说明':'条件分支')+'</b>'+foot+'</div>'+(f.id==='assisted'&&!a?'<p>销售代建单后，接第 30 场景第 05 步核款放行。客户可线下验收。</p>':f.id==='deal'&&!a?'<p>销售代建单的客户从第 05 步开始，无需再次下单。</p>':'')+'</section>'
+}
 function sheets(list){
- $('#paper').innerHTML=list.map(f=>{let b=list.length===1?branch:-1;return '<section class="sheet"><h2>RoomMade　 /　'+pad(f.num)+'　'+f.group+' · '+f.title+'</h2><p>'+f.sub+'</p>'+countRow(data(f,b)[0])+svg(f,b,-1,'',false).replaceAll('ar'+f.id,'paperar'+f.id)+f.alts.map(a=>'<p class="branch">'+pad(a.a)+' '+a.t+'　→　'+a.steps.map(n=>'<span style="color:'+kinds[n[3]][1]+';font-weight:600">〔'+modeLabel(n)+'〕</span>'+(n[3]==='A'?actor(n)[1]:actor(n)[0])+' · '+n[1]).join('　→　')+'　→　'+(a.b?'返回 '+pad(a.b):'结束')+(a.note?'。'+a.note:'')+'</p>').join('')+'<p>V1.5　·　需人工包含人工操作和确认后自动。平台人工仅统计内部岗位。执行方式及后台分工为建议方案，依据 RoomMade V2.8.3。</p></section>'}).join('')
- if(list.length===flows.length)$('#paper').insertAdjacentHTML('beforeend',architectureSheet()+prioritySheets());
+ $('#paper').innerHTML=list.map(f=>{let b=list.length===1?branch:-1;if(!expanded16||list.length>1)return smallSheet16(f,b);return '<section class="sheet"><h2>RoomMade　 /　'+pad(f.num)+'　'+f.group+' · '+f.title+'</h2><p>'+f.sub+'</p>'+countRow(data(f,b)[0])+svg(f,b,-1,'',false).replaceAll('ar'+f.id,'paperar'+f.id)+f.alts.map(a=>'<p class="branch">'+pad(a.a)+' '+a.t+'　→　'+a.steps.map(n=>'<span style="color:'+kinds[n[3]][1]+';font-weight:600">〔'+modeLabel(n)+'〕</span>'+(n[3]==='A'?actor(n)[1]:actor(n)[0])+' · '+n[1]).join('　→　')+'　→　'+(a.b?'返回 '+pad(a.b):'结束')+(a.note?'。'+a.note:'')+'</p>').join('')+'<p>V1.5　·　需人工包含人工操作和确认后自动。平台人工仅统计内部岗位。执行方式及后台分工为建议方案，依据 RoomMade V2.8.3。</p></section>'}).join('')
+ if(list.length===flows.length)$('#paper').insertAdjacentHTML('beforeend',architectureSheet(false)+prioritySheets());
 }
 function printing(all){dlg.close();if(all===3)$('#paper').innerHTML=prioritySheets();else if(all===2)$('#paper').innerHTML=architectureSheet();else sheets(all?flows:[cur]);window.print()}
 window.onbeforeprint=()=>{if(!$('#paper').children.length){if(prView)$('#paper').innerHTML=prioritySheets();else if(onArch)$('#paper').innerHTML=architectureSheet();else sheets(cur?[cur]:flows)}};
