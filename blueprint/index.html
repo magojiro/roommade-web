@@ -58,7 +58,21 @@
 .prBand{margin-top:13px;padding:12px 18px}.prBandTitle{margin-bottom:5px;flex-wrap:wrap;gap:10px}.prBandTitle h2{font-size:1.19em;color:var(--t)}.prBandTitle b{background:var(--t);color:white;padding:2px 10px;border-radius:6px}.prBandTitle p{font-size:.94em;margin-left:auto}.b2{--t:#71542e;--light:#f7f1e6}.prRow{border-top:1px solid #e6ede9;padding:6px 0}.prRow strong{min-width:7em;color:var(--t)}.prRow div{display:flex;gap:5px;flex-wrap:wrap}.prNotes{margin-top:14px;color:var(--g)}.prNotes b{display:block;color:var(--t);margin-bottom:4px}
 @media screen and (max-width:1100px){.prPair,.prNotes{grid-template-columns:1fr}.prLine,.prBandTitle{gap:6px}.prBandTitle p{width:100%}.prFund,.prShared,.prRule,.prFoot{align-items:flex-start;flex-direction:column;gap:8px}.prFund div+div{padding:0;border:none}.prRow{align-items:flex-start}}
 @media screen and (max-width:620px){.prPage{font-size:13px}.prPage h1{font-size:1.65em}.prTabs span,.prTop span{display:none}.prFund,.prBand,.prPair section{padding:12px}.prRow{flex-direction:column;gap:6px}.prPath{gap:4px}.prActions{flex-wrap:wrap}.prLink{padding:5px}.prNotes{gap:8px}}
-@media print{.prPage.sheet{font-size:13px;line-height:1.46}.prPage.sheet p,.prPage.sheet p:last-child{font-size:1em;margin:0}.prTop{margin-bottom:10px}.prPage.sheet h2{font-size:1.32em}.prFund{padding:13px 18px}.prLine{margin:14px 0 7px}.prPair section{padding:11px 15px}.prLane h3{margin-bottom:5px}.prBand{margin-top:9px;padding:8px 13px}.prRow{padding:4px 0}.prRow strong{min-width:6.6em}.prBandTitle{gap:8px}.prPage.sheet .prBandTitle h2{font-size:1.2em}.prPage.sheet .prBandTitle p{margin-left:auto;font-size:.94em}.prNotes{margin-top:10px}.prLink{padding:.14em .45em}.prShared,.prFoot,.prRule{margin-top:8px;padding:9px 13px}}</style></head>
+@media print{.prPage.sheet{font-size:13px;line-height:1.46}.prPage.sheet p,.prPage.sheet p:last-child{font-size:1em;margin:0}.prTop{margin-bottom:10px}.prPage.sheet h2{font-size:1.32em}.prFund{padding:13px 18px}.prLine{margin:14px 0 7px}.prPair section{padding:11px 15px}.prLane h3{margin-bottom:5px}.prBand{margin-top:9px;padding:8px 13px}.prRow{padding:4px 0}.prRow strong{min-width:6.6em}.prBandTitle{gap:8px}.prPage.sheet .prBandTitle h2{font-size:1.2em}.prPage.sheet .prBandTitle p{margin-left:auto;font-size:.94em}.prNotes{margin-top:10px}.prLink{padding:.14em .45em}.prShared,.prFoot,.prRule{margin-top:8px;padding:9px 13px}}
+.prPlan{display:grid;gap:22px;font-size:16px}
+.prPlan .prFirst,.prPlan .prNext{display:flex;align-items:center;gap:32px;padding:24px 26px;border-radius:12px}
+.prPlan h2{font-size:1.25em;white-space:nowrap}
+.prPlan .prFirst{background:#144f40;color:white}
+.prPlan .prNext{background:#e3efe9;color:#194e41}
+.prPlan .prMain h2{margin-bottom:12px}
+.prPlan .prPair section{padding:20px 22px;border-top:3px solid var(--t)}
+.prPlan .prPair p{margin:8px 0 18px;color:#344c44}
+.prPlan .prPair section>div{display:flex;gap:7px;flex-wrap:wrap}
+.prPlan .prLink{font-size:13px;padding:5px 9px}
+@media screen and (min-width:761px){.prPlan .prPair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:760px){.prPlan{font-size:14px;gap:14px}.prPlan .prFirst,.prPlan .prNext{flex-direction:column;align-items:start;gap:6px;padding:15px}.prPlan .prPair section{padding:14px}.prPlan .prPair p{margin:6px 0 10px}.prPlan .prLink{font-size:12px;padding:4px 6px}}
+@media print{.prPlan{gap:30px;font-size:18px;margin-top:28px}.prPlan .prFirst,.prPlan .prNext{padding:30px}.prPlan .prPair section{padding:26px}.prPage.sheet .prPlan .prPair p{margin:12px 0 20px}.prPlan .prLink{font-size:15px}.prPage.sheet .prBand{padding:12px 16px;margin-top:14px}.prPage.sheet .prRow{padding:5px 0}}
+</style></head>
 <body><div id="shell"><aside><button id="brand" onclick="overview()"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M1 8 14.8 1v15.6L1 23.5ZM17.2 1 31 8v15.5l-5.3-2.7V11l-3.4-1.7v9.8l-5.1-2.5ZM2.8 25.3 16 18.7l13.2 6.6L16 32Z"/></svg>RoomMade <small>业务图谱</small></button>
 <div id="left"><div class="search"><span data-icon="search"></span><input type="search" id="q" placeholder="搜场景、岗位、后台中心" aria-label="搜索场景或节点"></div>
 <div class="modes"><button onclick="indexMode(0)">场景</button><button onclick="indexMode(1)">后台中心</button><button onclick="indexMode(2)">岗位</button></div></div><div id="nav"></div>
@@ -5838,11 +5852,11 @@ const actor=executor,full=n=>actor(n)[0]+' · '+nodePlace(n),tag=n=>actor(n)[2],
 const title=f=>'<i>'+pad(f.num)+'</i>'+f.title;
 let prView=0;
 const bands15=[
- ['P1','首期交易','先完成真实订单，从收款、交货到售后都有记录。',[
+ ['P1','首期交易','先完成下单、收款、交付和售后。',[
  ['B 端采购',[37,29,25,26,30]],['软装商城',[1]],['商品与交付',[32,33,36]],['售后处理',[6,7,8]]]],
- ['P2','按订单完善','重复询价、缺货或渠道需求出现时，优先补影响成交的环节。',[
+ ['P2','按订单完善','优先解决影响成交的问题。',[
  ['复购与寻源',[27,28,31]],['商城渠道',[2,23]],['供应商服务',[35]]]],
- ['P3','按业务扩展','出现可验证的客户需求、收入机会和交付能力后，再拆分立项。',[
+ ['P3','按业务扩展','需求明确、能交付时再立项。',[
  ['租赁业务',[3,4,5]],['个人设计',[9,10,11,12]],['设计师项目',[13,14,15,16,17,18,19,20]],['供给与分佣',[21,22,24,34]]]]
 ];
 function bandOf15(n){return bands15.find(r=>r[3].some(g=>g[1].includes(n)))}
@@ -5851,35 +5865,25 @@ function flow15(n,t){
  return '<button class="prLink" data-n="'+n+'" onclick="go(\''+f.id+'\')" title="'+f.title+'"><i>'+pad(n)+'</i>'+(t||f.title)+'</button>'
 }
 function top15(page){
- return '<div class="prTop"><div><div class="prEyebrow">IDEAFUSION　 /　 公司业务规划　 ·　 内部讨论稿</div><h1>'+(page===1?'业务优先级与推进节奏':'37 个场景的建议排期')+'</h1></div><span>V1.5　 /　 0'+page+'</span></div>'
+ return '<div class="prTop"><div><div class="prEyebrow">IDEAFUSION　 /　 公司业务规划　 ·　 内部讨论稿</div><h1>'+(page===1?'业务优先级':'自主业务场景排期')+'</h1></div><span>V1.5　 /　 0'+page+'</span></div>'
 }
 function strategy15(){
  return top15(1)+`
- <div class="prFund"><div><small>第一优先　 /　 外部项目</small><h2>资金已落实，按项目里程碑交付</h2></div>
- <div>以 RoomMade 类项目为例，先确认出资、交付范围和验收节点。范围内的功能按项目计划优先安排，范围外的需求回到公司自主排期。</div></div>
- <div class="prLine"><h2>自主业务先跑通两条交易链</h2><span>同等优先　·　共用商品、订单和履约能力</span></div>
- <div class="prPair"><section class="prLane"><h3><em>A</em>B 端采购</h3>
- <div class="prPath"><b>销售代办</b>${flow15(37,'线下委托')}<span>→</span>代录选材 → 报价回签</div>
- <div class="prPath"><b>自助采购</b>${flow15(25,'给料选材')} → ${flow15(26,'出单')} → ${flow15(29,'询价')}</div>
- <div class="prEnd">${flow15(30,'客户确认订购')} → 核款放行 → 分批验收 → 对账</div>
- <p>用一笔采购核对原始清单、报价、订购凭证、交货和回款。销售已代建单时直接进入核款。</p></section>
- <section class="prLane prShop"><h3><em>B</em>软装商城</h3>
- <div class="prPath"><b>下单</b>${flow15(1,'购买软装')} → 校验库存 → 支付核账</div>
- <div class="prPath"><b>履约</b>拆分供货单 → ${flow15(33,'发货')} → 物流签收</div>
- <div class="prEnd">售后　${flow15(6,'撤单')}　${flow15(7,'退货退款')}　${flow15(8,'换修补寄')}</div>
- <p>用一笔订单验证支付、发货、签收和对账，再从原订单发起售后，核对退款结果。</p></section></div>
- <div class="prShared"><b>首期共用</b><div>${flow15(36,'账号与身份')}　${flow15(32,'商品审核入库')}　订单与支付　 /　 供货与物流　 /　 售后与结算</div></div>
- <div class="prLine"><h2>从真实订单切入海外和国内市场</h2><span>两条业务均可进入两个市场，按商机和履约条件选择试点</span></div>
- <div class="prPair prMarket"><section><h3>海外交易</h3><p>选定目标国家和客户，逐单核对币种与收款、税费承担、清关、国际配送和当地售后，再扩展到相似订单。</p></section>
- <section><h3>国内交易</h3><p>围绕已有客户和可交付地区，确认含税报价、收款开票、仓配安装、签收与退换货，再扩展品类和城市。</p></section></div>
- <div class="prLine"><h2>首批订单如何复盘</h2><span>建议从一笔真实采购和一笔商城订单开始</span></div>
- <div class="prPair prCheck"><section><b>采购　 /　 销售与供应链</b><p>记录首次报价用时、客户是否签单、未成交原因、分批交付差异和回款进度。</p></section><section><b>商城　 /　 运营与客服</b><p>核对支付到签收的时长、退换原因和退款进度。两个渠道都要扣除实际物流、税费和售后成本，再评估是否扩量。</p></section></div>
- <div class="prFoot"><b>下一步怎么排</b><span>优先解决影响成交、交付或回款的问题。反复依赖人工处理的环节再做自动化，新增业务按实际需求单独评估。</span></div>`
+ <div class="prPlan">
+ <section class="prFirst"><h2>外部项目优先</h2><div>RoomMade 等项目资金落实后，优先按约定节点交付。</div></section>
+ <div class="prMain"><h2>自主业务先做两条交易线</h2>
+ <div class="prPair">
+ <section><h3>B 端采购</h3><p>询价 → 报价 → 确认下单 → 交付回款</p>
+ <div>${flow15(37,'销售代办')}${flow15(25,'自助选材')}${flow15(30,'集采履约')}</div></section>
+ <section class="prShop"><h3>软装商城</h3><p>选购 → 支付 → 发货签收 → 售后</p>
+ <div>${flow15(1,'购买软装')}${flow15(33,'供应商发货')}${flow15(7,'退货退款')}</div></section>
+ </div></div>
+ <section class="prNext"><h2>海外与国内市场</h2><div>根据实际订单和交付能力选择市场，再逐步扩展品类和服务。</div></section>
+ </div>`
 }
 function scope15(){
- return top15(2)+'<div class="prRule"><b>外部项目优先</b><span>有明确资金且纳入交付范围的场景，按项目节点提前。下表只用于公司自主排期，编号与原流程图一致。</span></div>'+
- bands15.map(([code,t,desc,rows],i)=>'<section class="prBand b'+i+'"><div class="prBandTitle"><b>'+code+'</b><h2>'+t+'</h2><span>'+rows.flatMap(r=>r[1]).length+' 个场景</span><p>'+desc+'</p></div><div>'+rows.map(([k,ids])=>'<div class="prRow"><strong>'+k+'</strong><div>'+ids.map(n=>flow15(n)).join('')+'</div></div>').join('')+'</div></section>').join('')+
- '<div class="prNotes"><div><b>首期先做交易必需环节</b>采购清单可先由销售录入，选材可人工核对。AI 匹配、完整门户和高度自动化可分步完善。</div><div><b>市场选择独立于功能排序</b>海外订单首期即可试点。第 35 场景是供应商申请出海服务，实际跨境交易还需要收款、清关、物流和售后安排。</div></div>'
+ return top15(2)+
+ bands15.map(([code,t,desc,rows],i)=>'<section class="prBand b'+i+'"><div class="prBandTitle"><b>'+code+'</b><h2>'+t+'</h2><span>'+rows.flatMap(r=>r[1]).length+' 个场景</span><p>'+desc+'</p></div><div>'+rows.map(([k,ids])=>'<div class="prRow"><strong>'+k+'</strong><div>'+ids.map(n=>flow15(n)).join('')+'</div></div>').join('')+'</div></section>').join('')
 }
 function prioritySheets(){return [strategy15(),scope15()].map(v=>'<section class="sheet prPage">'+v+'</section>').join('')}
 function priority(page=1){
