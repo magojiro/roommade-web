@@ -2305,9 +2305,9 @@ const {roles,flows,fields,hubs,lookup}={
   },
   {
    "id":"photo",
-   "title":"拍照改造与局部替换",
+   "title":"照片改造与软硬装搭配",
    "group":"个人用户",
-   "sub":"保留用户实拍空间，框选局部换款，效果图和报价同步更新。",
+   "sub":"上传照片或使用示例，增删软硬装，选择风格并输入提示词，在同一空间生成新效果图。",
    "links":[
     "ai",
     "place",
@@ -2317,132 +2317,132 @@ const {roles,flows,fields,hubs,lookup}={
    "steps":[
     [
      "自设",
-     "拍摄或上传空间",
-     "标记房间类型和需要保留的部分",
+     "选择房间照片",
+     "上传实拍照片或打开示例客厅",
      "H"
     ],
     [
      "智能",
-     "校验照片",
-     "检查清晰度与可用范围",
+     "载入照片并保留原图",
+     "保留原视角，供生成后对比",
      "A"
     ],
     [
      "自设",
-     "框选替换区域",
-     "指定旧沙发等需要更换的对象",
+     "选中要改造的位置",
+     "点选示例物品或框选照片区域",
      "H"
     ],
     [
      "商品",
-     "返回适配单品",
-     "按品类、规格与参考风格筛选",
+     "展示软装和硬装选项",
+     "提供家具、灯具、墙面和地板",
      "A"
     ],
     [
      "自设",
-     "选择商品与提示词",
-     "确定目标款式、材质和颜色",
+     "增删或替换软硬装",
+     "调整位置和大小，可撤销修改",
+     "H"
+    ],
+    [
+     "自设",
+     "选风格并输入提示词",
+     "例如现代简约，移除单椅，加暖阳",
      "H"
     ],
     [
      "智能",
-     "生成局部改造图",
-     "保留未选择区域，记录新版本",
+     "生成新效果图",
+     "沿用原图构图，应用布置和风格",
      "A"
     ],
     [
      "自设",
-     "比较并采纳改造图",
-     "确认采用本次选定的新款",
+     "对比原图和新方案",
+     "拖动滑杆对比，保存或继续编辑",
      "H"
     ],
     [
      "报价",
-     "更新商品明细",
-     "移除旧款，替换为本次选中的规格",
-     "A"
-    ],
-    [
-     "自设",
-     "展示新总价",
-     "显示新总价，用户可编辑或下单",
+     "同步搭配清单和报价",
+     "只计入保留且有标价的软装商品",
      "A"
     ]
    ],
    "alts":[
     {
-     "a":4,
-     "t":"没有同款",
+     "a":3,
+     "t":"只想添加新物品",
      "steps":[
       [
-       "商品",
-       "查找同类可售款",
-       "",
-       "A"
-      ],
-      [
        "自设",
-       "查看差异并调整尺寸条件",
+       "直接选择软装或硬装分类",
        "",
        "H"
       ],
       [
        "商品",
-       "返回相似款并标明差异",
+       "加载分类下的款式和材质",
        "",
        "A"
+      ],
+      [
+       "自设",
+       "选中要添加的物品",
+       "",
+       "H"
       ]
      ],
      "b":5,
      "note":"",
      "handoffs":[
-      "备选品",
-      "调整条件"
+      "所选分类",
+      "候选素材"
      ]
     },
     {
-     "a":7,
-     "t":"不采纳改造图",
+     "a":8,
+     "t":"继续调整",
      "steps":[
       [
        "自设",
-       "选择保留原方案",
+       "返回照片编辑器",
        "",
        "H"
       ],
       [
-       "项目",
-       "恢复原布局和商品版本",
+       "智能",
+       "恢复照片和当前布置",
        "",
        "A"
       ],
       [
-       "报价",
-       "保留原清单与价格",
+       "自设",
+       "选择需要调整的内容",
        "",
-       "A"
+       "H"
       ]
      ],
-     "b":0,
+     "b":5,
+     "note":"",
      "handoffs":[
-      "回退请求",
-      "原版本"
-     ],
-     "note":"如需再改，可重新框选。"
+      "编辑请求",
+      "当前布置"
+     ]
     }
    ],
    "labels":[
-    "实拍图片",
-    "可用照片",
-    "替换范围",
-    "候选款",
-    "生成参数",
+    "房间照片",
+    "编辑底图",
+    "选中位置",
+    "可选素材",
+    "布置方案",
+    "生成要求",
     "改造图",
-    "采纳结果",
-    "新清单"
+    "当前方案"
    ],
-   "review":"只有用户采纳的改造版本才更新报价。放弃替换时保留原清单和价格。"
+   "review":"原图始终保留。公开演示使用图层合成、预设风格和关键词，接入本地 AI 服务后可按完整提示词精修。报价只统计搭配清单内有标价的软装，查看报价不会提交订单。"
   },
   {
    "id":"place",
@@ -6992,7 +6992,7 @@ function overview(){
  reset('全局总览');mode=0;isMap=true;$('#q').value='';buildNav();route('all');
  layout.innerHTML='<div class="title"><h1>从用户操作到后台处理</h1><span class="serial">V1.5</span></div><p class="sub">5 类入口　/　'+flows.length+' 张主流程图　/　'+flows.reduce((s,f)=>s+f.alts.length,0)+' 条分支　/　'+names.length+' 个后台中心　/　19 个模块</p>'+overviewSummary()+'<button class="btn solid" onclick="go(\'buy\')">'+icon('play')+' 从个人用户购买软装开始</button><div class="tree">'+groups.map(g=>'<div class="brief"><h3>'+g+'</h3><div class="chips">'+flows.filter(f=>f.group===g).map(f=>link(f)).join('')+'</div></div>').join('')+'</div><div class="brief"><h3>共用后台中心</h3>'+hubsPanel()+'</div><div class="brief"><h3>按岗位查看交接</h3><div class="chips">'+people.map(k=>indexLink(k)).join('')+'</div></div>'+note;
 }
-const note='<div class="note">依据 RoomMade V2.8.3 交互原型整理。后台中心、岗位分工及系统回写为建议流程，不代表已上线能力。<button onclick="about()">查看范围与待确认项 ↗</button></div>';
+const note='<div class="note">依据 RoomMade V2.9 交互原型整理。后台中心、岗位分工及系统回写为建议流程，不代表已上线能力。<button onclick="about()">查看范围与待确认项 ↗</button></div>';
 const link=f=>'<button class="chip" onclick="go(\''+f.id+'\')">'+pad(f.num)+'　'+f.title+' ↗</button>';
 const indexLink=k=>'<button class="chip" onclick="indexView(\''+k+'\')">'+k+' ↗</button>';
 const hubFor=n=>lookup[actor(n)[1]]||'',associatedWith=(n,k)=>actor(n).slice(0,2).includes(k)||hubFor(n)===k||(['交易订单','订单中心'].includes(k)&&['履约确认','付供'].includes(n[0]));
@@ -7080,7 +7080,7 @@ function svg(f,b=-1,selected=-1,filter='',exported=false,kind='',paper=false){
  });
  if(alt)out+=tx(25,229,'分支处理','#a26726',16,600)+tx(25,257,alt.t,'#614726',18,600)+tx(25,287,alt.b?'处理后回到主流程第 '+pad(alt.b)+' 步':'此路径独立结束','#7e6a51',14);
  out+='</g>';
- if(exported)out+=tx(661,32,'需人工 '+num(nodes,'human')+' 步（含平台人工 '+num(nodes,'staff')+' 步）　系统自动 '+num(nodes,'A')+' 步','#32594c',15,600)+tx(22,h+off+17,alt?alt.note||'分支　'+alt.t:'分支　'+f.alts.map(a=>pad(a.a)+' '+a.t).join(' / '),'#925717',15)+tx(22,h+off+54,'需人工包含人工操作和确认后自动。平台人工仅指内部岗位。　·　RoomMade V2.8.3 建议流程','#61716b',13);
+ if(exported)out+=tx(661,32,'需人工 '+num(nodes,'human')+' 步（含平台人工 '+num(nodes,'staff')+' 步）　系统自动 '+num(nodes,'A')+' 步','#32594c',15,600)+tx(22,h+off+17,alt?alt.note||'分支　'+alt.t:'分支　'+f.alts.map(a=>pad(a.a)+' '+a.t).join(' / '),'#925717',15)+tx(22,h+off+54,'需人工包含人工操作和确认后自动。平台人工仅指内部岗位。　·　RoomMade V2.9 建议流程','#61716b',13);
  return out+'</svg>';
 }
 function go(id,b=-1,k=''){
@@ -7140,7 +7140,7 @@ function saveSvg(){if(onArch){archExport();return}
  let a=document.createElement('a'),url=URL.createObjectURL(new Blob([svg(cur,branch,-1,'',true)],{type:'image/svg+xml;charset=utf-8'}));a.href=url;a.download='RoomMade-'+pad(cur.num)+'-'+cur.title+(branch>=0?'-'+cur.alts[branch].t:'')+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
 }
 function about(){
- pop('流程说明与待确认事项','<h2>业务评审稿 V1.5</h2><p>根据 RoomMade V2.8.3 原型和《IDEAFUSION 多角色网站产品方案》整理。前台页面能演示操作，后台中心、岗位归属与业务状态按建议方案绘制，不能据此认定已接入真实系统。</p><h3>执行方式</h3><p>'+guide33+'</p><p>'+ref33+'</p><p>当前图按屏幕展示的处理节点统计。分支图包含引用的主流程步骤，结束标记不计入。自动流转表示建议按规则执行，缺资料、规则冲突和处理失败仍可能转人工。</p><h3>如何读图</h3><p>按节点序号沿箭头查看。箭头旁标明下一方收到的单据或结果。可选条件分支看改道与返回位置。讲解模式可用键盘左右键推进。</p><h3>系统边界</h3><p>物料房以商品编码关联设计、采购与订单。设计需求、材料需求和商品线索是三类不同记录。采购方的 AI 物料书仅供询价，须转销售线下沟通并凭正式订购文件代建单。平台供应链人员匹配并联系供应商。客户向平台付款后，订单中心按供应商拆单。供应商逐单确认履约，财务核验后付款，供应商收到货款后发货并回传物流。后台共 7 个一级中心和 19 个二级模块。模块合并不改变审批权限。</p><h3>待业务确认</h3><p>① 供应商分批付款、缺货取消和退款权限。<br>② 租期起算、押金、验收损耗和争议标准。<br>③ 设计接单保护、资料可见范围与分佣结算口径。<br>④ 询价转正式订单的授权、合同、税运与付款条件。<br>⑤ AI 识别、实景出图、建模、跨产品素材传递与海外服务的真实交付能力。</p><h3>演示边界</h3><p>原型中的支付、物流、部分 AI 任务和售后为模拟操作。工作台的户型和报价历史包含本地记录。微信沟通由用户主动发起，不默认同步聊天内容。</p>');
+ pop('流程说明与待确认事项','<h2>业务评审稿 V1.5</h2><p>根据 RoomMade V2.9 原型和《IDEAFUSION 多角色网站产品方案》整理。前台页面能演示操作，后台中心、岗位归属与业务状态按建议方案绘制，不能据此认定已接入真实系统。</p><h3>执行方式</h3><p>'+guide33+'</p><p>'+ref33+'</p><p>当前图按屏幕展示的处理节点统计。分支图包含引用的主流程步骤，结束标记不计入。自动流转表示建议按规则执行，缺资料、规则冲突和处理失败仍可能转人工。</p><h3>如何读图</h3><p>按节点序号沿箭头查看。箭头旁标明下一方收到的单据或结果。可选条件分支看改道与返回位置。讲解模式可用键盘左右键推进。</p><h3>系统边界</h3><p>物料房以商品编码关联设计、采购与订单。设计需求、材料需求和商品线索是三类不同记录。采购方的 AI 物料书仅供询价，须转销售线下沟通并凭正式订购文件代建单。平台供应链人员匹配并联系供应商。客户向平台付款后，订单中心按供应商拆单。供应商逐单确认履约，财务核验后付款，供应商收到货款后发货并回传物流。后台共 7 个一级中心和 19 个二级模块。模块合并不改变审批权限。</p><h3>待业务确认</h3><p>① 供应商分批付款、缺货取消和退款权限。<br>② 租期起算、押金、验收损耗和争议标准。<br>③ 设计接单保护、资料可见范围与分佣结算口径。<br>④ 询价转正式订单的授权、合同、税运与付款条件。<br>⑤ AI 识别、实景出图、建模、跨产品素材传递与海外服务的真实交付能力。</p><h3>演示边界</h3><p>原型中的支付、物流、部分 AI 任务和售后为模拟操作。工作台的户型和报价历史包含本地记录。微信沟通由用户主动发起，不默认同步聊天内容。</p>');
 }
 let archZoom=1;
 function architectureGraphic(live=false){
@@ -7229,7 +7229,7 @@ function architectureSheet(){return '<section class="sheet archSheet">'+architec
 function archExport(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([architectureGraphic(false)],{type:'image/svg+xml;charset=utf-8'}));a.download='RoomMade-整体产品架构图-V1.5.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 function printMenu(){pop('打印与保存 PDF','<h2>选择打印范围</h2><p>保留原场景页码 01–37。第 38 页为产品架构图，第 39 页为业务优先级与场景排期。</p><div class="related">'+(cur?'<button class="chip" onclick="printing(false)">当前流程</button>':'')+'<button class="chip" onclick="printing(3)">业务优先级与排期 · 1 页</button><button class="chip" onclick="printing(2)">产品架构图</button><button class="chip" onclick="printing(true)">内部整册 39 页</button></div>')}
 function sheets(list){
- $('#paper').innerHTML=list.map(f=>{let b=list.length===1?branch:-1;return '<section class="sheet'+(f.steps.length===12&&b<0?' supplySheet':'')+'"><h2>RoomMade　 /　'+pad(f.num)+'　'+f.group+' · '+f.title+'</h2><p>'+f.sub+'</p>'+countRow(data(f,b)[0])+svg(f,b,-1,'',false,'',true).replaceAll('ar'+f.id,'paperar'+f.id)+[...f.alts].sort((u,v)=>u.a-v.a).map(a=>'<p class="branch">'+pad(a.a)+' '+a.t+'　→　'+a.steps.map(n=>'<span style="color:'+kinds[n[3]][1]+';font-weight:600">〔'+modeLabel(n)+'〕</span>'+(n[3]==='A'?actor(n)[1]:actor(n)[0])+' · '+n[1]).join('　→　')+'　→　'+(a.b?'返回 '+pad(a.b):'结束')+(a.note?'。'+a.note:'')+'</p>').join('')+'<p>V1.5　·　需人工包含人工操作和确认后自动。平台人工仅统计内部岗位。执行方式及后台分工为建议方案，依据 RoomMade V2.8.3。</p></section>'}).join('')
+ $('#paper').innerHTML=list.map(f=>{let b=list.length===1?branch:-1;return '<section class="sheet'+(f.steps.length===12&&b<0?' supplySheet':'')+'"><h2>RoomMade　 /　'+pad(f.num)+'　'+f.group+' · '+f.title+'</h2><p>'+f.sub+'</p>'+countRow(data(f,b)[0])+svg(f,b,-1,'',false,'',true).replaceAll('ar'+f.id,'paperar'+f.id)+[...f.alts].sort((u,v)=>u.a-v.a).map(a=>'<p class="branch">'+pad(a.a)+' '+a.t+'　→　'+a.steps.map(n=>'<span style="color:'+kinds[n[3]][1]+';font-weight:600">〔'+modeLabel(n)+'〕</span>'+(n[3]==='A'?actor(n)[1]:actor(n)[0])+' · '+n[1]).join('　→　')+'　→　'+(a.b?'返回 '+pad(a.b):'结束')+(a.note?'。'+a.note:'')+'</p>').join('')+'<p>V1.5　·　需人工包含人工操作和确认后自动。平台人工仅统计内部岗位。执行方式及后台分工为建议方案，依据 RoomMade V2.9。</p></section>'}).join('')
  if(list.length===flows.length)$('#paper').insertAdjacentHTML('beforeend',architectureSheet()+prioritySheets());
 }
 function printing(all){dlg.close();if(all===3)$('#paper').innerHTML=prioritySheets();else if(all===2)$('#paper').innerHTML=architectureSheet();else sheets(all?flows:[cur]);window.print()}
