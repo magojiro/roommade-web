@@ -1,0 +1,5858 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RoomMade 产品架构与业务流程图谱</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f6;color:#192e29;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;--line:#dfe6e2;--pine:#155a49;--muted:#647771}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none;padding:0}button:disabled{cursor:auto;opacity:.38}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #58a999;outline-offset:1px}button:hover:not(:disabled){color:#126f56}svg{vertical-align:middle}h1,h2,h3,p{margin:0}p{color:var(--muted)}[hidden]{display:none!important}#shell{display:flex;height:100dvh;overflow:hidden}aside{background:white;width:260px;flex:none;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:6}#brand{height:72px;flex:none;font-size:22px;font-weight:700;letter-spacing:-1px;display:flex;gap:8px;align-items:center;padding:0 21px;color:#113e31}#brand small{margin-left:auto;letter-spacing:.4px;font-size:11px;color:#64746e;font-weight:500}#brand svg{width:27px}#left{padding:0 15px}.search{display:flex;gap:8px;align-items:center;background:#f4f6f5;padding:10px 12px;border-radius:9px;color:var(--muted)}input{width:100%;outline:none!important;border:0;background:none;font-size:13px}.search:focus-within{box-shadow:0 0 0 2px #8cb6ac}.modes{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-top:9px}.modes button{flex:1;color:var(--muted);padding:10px 0;font-size:13px;border-bottom:2px solid transparent}.modes .on{border-color:var(--pine);font-weight:650;color:var(--pine)}#nav{padding:10px 13px 22px;overflow:auto;scrollbar-width:thin;flex:1}#nav button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:8px 11px;border-radius:8px;font-size:13px;line-height:1.5;margin:1px 0}#nav button:hover,.entry:hover{background:#f1f6f3}#nav button.active{background:#e3f1e9;color:#12503c;font-weight:650}#nav .fold{font-weight:650;margin-top:7px;font-size:14px;gap:8px}#nav em,.count{font:12px 'Segoe UI',sans-serif;color:#73827d;margin-left:auto}#nav i{font:11px Consolas,monospace;color:#81908a}#nav .active i{color:inherit}#foot{border-top:1px solid var(--line);padding:14px 20px;color:#637570;text-align:left;font-size:12px}#foot svg{margin-right:7px}main{flex:1;min-width:0;overflow-y:auto;scrollbar-width:thin}header,.row,.bar,.bread,.tools,.line,.legend,.chips{display:flex;align-items:center;gap:10px}.row,.bar,header,.line{justify-content:space-between}header{height:62px;background:#fff;border-bottom:1px solid var(--line);padding:0 2.4vw;position:sticky;top:0;z-index:4}header .bread{color:#63746e;font-size:13px}header .bread b{color:#27483c}header button,.btn,.tools button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:8px;padding:8px 12px;border:1px solid var(--line);font-size:13px;background:white;white-space:nowrap}header .solid,.solid{color:white;background:#185441;border-color:#185441}button.solid:hover:not(:disabled){color:white;background:#206f57}.ico{width:32px;height:32px;padding:0!important}#body{max-width:1540px;margin:auto;padding:23px 2.5vw 32px}.title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:clamp(23px,2vw,32px);line-height:1.35;letter-spacing:-.5px}.serial{font:600 12px/1.6 Consolas,monospace;padding:3px 8px;border-radius:6px;color:#16664b;background:#dfede6}.sub{margin:7px 0 16px;font-size:14px}.bar{flex-wrap:wrap;background:white;border:1px solid var(--line);border-radius:14px 14px 0 0;padding:10px 16px;min-height:54px}.legend{gap:16px;flex-wrap:wrap;color:#536860;font-size:12px}.legend span{display:flex;align-items:center;gap:6px}.dot{width:9px;height:9px;border-radius:3px;display:inline-block;flex:none}.tools{gap:5px}.tools button{height:30px;font-size:12px;padding:4px 8px}.tools .percent{min-width:43px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}#viewport{border:1px solid var(--line);border-top:0;background-color:#fafcfb;background-image:radial-gradient(#dfe8e2 .8px,transparent .9px);background-size:15px 15px;overflow:auto;scrollbar-width:thin;max-height:max(475px,70vh);cursor:grab;overscroll-behavior:contain}#viewport>svg{display:block;margin:auto;max-width:none;user-select:none}g.step{cursor:pointer}.step:hover .bg,.step:focus .bg{stroke:#206b55;stroke-width:2.4}.step:focus{outline:none}.forkbox{border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:12px 16px;background:white;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.forkbox strong{font-size:13px;color:#835421;display:flex;align-items:center;gap:7px}.forkbox button{border-radius:7px;padding:7px 11px;color:#87551d;background:#fff6e7;font-size:13px;display:flex;align-items:center;gap:9px}.forkbox button.on{background:#925717;color:white}.forkbox button:hover:not(:disabled){background:#ffe4bb;color:#684116}.forkbox p{font-size:13px}.related{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:17px 0 10px}.related button{font-size:13px;color:var(--pine);display:flex;align-items:center;gap:4px}.note,.tiny{font-size:12px;color:#70827a}.note{border-top:1px solid var(--line);margin-top:12px;padding-top:14px}.stack{display:grid;gap:12px}.entry,.brief{display:block;background:white;padding:18px 20px;border:1px solid var(--line);border-radius:12px;text-align:left;width:100%}.entry strong{font-size:16px}.entry .line{margin-bottom:7px}.chips{flex-wrap:wrap;gap:8px}.chip{font-size:13px;padding:6px 10px;border-radius:7px;background:#edf4ef;color:#285c47;text-align:left}.tree{margin:14px 0 22px 20px;border-left:2px solid #b3ccbf;padding:0 0 0 29px}.tree .brief{position:relative;margin-bottom:16px}.tree .brief:before{content:"";position:absolute;top:30px;left:-31px;width:30px;border-top:2px solid #b3ccbf}.tree h3,.brief h3{margin-bottom:10px;font-size:16px}.tree button:hover{background:#d5e8db}.brief p+p{margin-top:10px}.brief{margin-bottom:16px}dialog{border:1px solid var(--line);padding:23px;width:min(475px,95vw);max-height:90dvh;border-radius:16px;box-shadow:0 15px 70px #16362722;color:inherit}dialog::backdrop{background:#0b261f55;backdrop-filter:blur(2px)}dialog h2{margin:14px 0 6px;font-size:22px}dialog h3{font-size:13px;margin:18px 0 5px}dialog .stepnav{margin-top:22px}dialog .chip{margin:3px 4px 0 0}dialog p{font-size:14px}.hand{background:#eff5f0;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:13px}.hand p{font-size:13px;margin:4px 0}#talk{display:flex;align-items:center;gap:14px;border-radius:12px;margin:12px 0;background:#163f33;color:white;padding:14px 18px}#talk p{color:#c9e3db;font-size:13px}#talk b{font-size:16px}#talk button{color:inherit}#talk div{flex:1}#shade,#mobile,#paper{display:none}.hideNav aside{display:none}.hidden{visibility:hidden}
+@media(max-width:1080px){aside{width:224px}#body{padding:18px}#brand{padding:0 13px}#brand small{display:none}.legend{gap:8px}header .bread span{display:none}.tools{gap:3px}.bar{padding:8px 11px}}
+@media(max-width:940px){aside{display:none;width:min(290px,85vw)}.showNav aside{display:flex;position:fixed;inset:0 auto 0 0}.showNav #shade{display:block;position:fixed;inset:0;background:#13281c60;z-index:5}.bread b{max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header{height:54px}.tools button{padding:5px 7px}}
+@media(max-width:710px){#body{padding:16px 12px}.sub{font-size:13px;margin-bottom:14px}.bread b,.bread span,header button span,.legend,#viewport,.tools{display:none}header{padding:0 12px}header button{padding:8px}.bread:after{content:"RoomMade";font-weight:700;color:#163f33;font-size:17px}.bar{display:none}#mobile{display:block}.mini{display:block;background:#fff;border:1px solid var(--line);padding:13px;width:100%;border-radius:12px;text-align:left}.mini strong{display:block;margin:4px 0}.mini small{font-size:12px}.mini p{font-size:13px}.down{text-align:center;font-size:12px;padding:5px;color:#668574}.forkbox{margin-top:14px;border-radius:12px;border-top:1px solid var(--line)}.forkbox strong{width:100%}.tree{margin-left:6px;padding-left:16px}.tree .brief:before{width:17px;left:-18px}.brief,.entry{padding:14px}.entry .line{align-items:flex-start}.entry .count{display:none}#talk{position:sticky;top:56px;z-index:3}.mini.focus{outline:2px solid #12634a}.related{gap:9px}}
+@page{size:A4 landscape;margin:9mm}
+@media print{body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}#shell,dialog,#shade{display:none!important}#paper{display:block}.sheet{break-inside:avoid;break-after:page}.sheet:last-child{break-after:auto}.sheet svg{width:100%;max-height:129mm;display:block}.sheet h2{font-size:18pt}.sheet p{font-size:10pt;margin:3px 0}.sheet .branch{color:#76491a;font-size:9pt}}
+
+#kindbar33{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.mode33{display:flex;gap:5px;padding:6px 9px;border-radius:7px;align-items:center;color:var(--ink);background:var(--tint);border:1px solid transparent;font-size:12px;white-space:nowrap}
+.mode33[aria-pressed=true],.mode33:hover:not(:disabled){border-color:var(--ink);color:var(--ink)}
+.mode33[aria-pressed=true]{box-shadow:inset 0 0 0 .5px var(--ink);font-weight:650}
+.mode33 b{font-variant-numeric:tabular-nums}
+.kind33{display:inline-block;border-radius:5px;font-size:12px;font-weight:650;line-height:1.55;padding:2px 7px;margin-right:6px;white-space:nowrap}
+#help33{margin-bottom:12px;font-size:12px;color:#546a62}
+#help33 button{margin-left:8px;color:#12634a;text-decoration:underline;text-underline-offset:3px}
+.sub{margin-bottom:6px}
+.summary33{margin-top:16px}
+.kindtext33{background:#f5f7f6;border-radius:10px;padding:12px 14px;line-height:1.85;font-size:13px;margin:12px 0}
+.mini.dim33{opacity:.42}
+.summary33 .sum33{display:inline-flex;gap:10px;flex-wrap:wrap}
+@media(max-width:1210px){.bar{gap:6px;padding:8px 9px}.mode33{padding:5px 6px;font-size:12px}#kindbar33{gap:3px}}
+@media(max-width:710px){.bar{display:flex;border-radius:10px;margin-bottom:10px}.mode33{flex:1 1 30%;justify-content:center}.tools{display:none}.mini small{display:block}.mini .kind33{margin-right:10px}.mini.focus{opacity:1}#help33{line-height:1.6}}
+@media print{.sheet .sum33{display:block;font-size:10pt;color:#30483f;margin-top:6px}.sheet svg{max-height:123mm}.sheet .branch{font-size:9pt;line-height:1.56;margin-top:5px}.sheet .kind33{font-size:8.6pt;padding:1px 5px}}
+
+.hubs35{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:12px;margin:18px 0}
+.hubs35 button{text-align:left;border-radius:13px;border:1px solid #d9e4df;background:white;padding:18px;display:grid;gap:9px;align-content:start}
+.hubs35 b{font-size:17px;color:#155341}.hubs35 span{font-size:13px;color:#4d615b;line-height:1.8}
+.hubs35 button:hover{background:#eef6f0;border-color:#80a795}
+.mod35{margin:14px 0}.sel35{background:#165441;color:#fff}.sel35:hover:not(:disabled){color:#fff}
+.review35{margin-top:12px;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:white;color:var(--pine);font-size:13px}
+.review35 p{margin-top:7px}.review35 b{color:#254c40}
+#nav .reviewlink{font-weight:600;color:#22614e}
+@media print{.sheet svg{max-height:117mm}.sheet .branch{font-size:8.7pt;line-height:1.4;margin:4px 0}.sheet p:last-child{font-size:8.7pt}}
+
+#archview{background:#fff;overflow:auto;max-height:calc(100dvh - 160px);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px}
+#archview svg{display:block;height:auto;min-width:860px}
+.archbar{font-size:13px;color:#4e635c}
+.archbar .tools{display:flex}.archbar.bar{display:flex}
+#pct35{min-width:45px;text-align:center}
+.jump35{cursor:pointer}.jump35:hover rect,.jump35:focus-visible rect{stroke:#c88c35;stroke-width:3px}
+.examples35{margin:16px 0}.examples35 button{display:flex;gap:16px;align-items:center;text-align:left;padding:9px 0;border-top:1px solid #ebf0ec;width:100%}
+.examples35 button span{flex:1;color:#526e64}.examples35 strong{min-width:150px}
+@media(max-width:710px){#archview svg{min-width:990px}.archbar.bar{margin:0}.examples35 button{display:grid;grid-template-columns:1fr 22px;gap:3px}.examples35 button span{grid-row:2;grid-column:1}}
+@media print{.sheet.archSheet svg{width:100%;max-height:182mm;margin:2mm auto}}
+</style></head>
+<body><div id="shell"><aside><button id="brand" onclick="overview()"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M1 8 14.8 1v15.6L1 23.5ZM17.2 1 31 8v15.5l-5.3-2.7V11l-3.4-1.7v9.8l-5.1-2.5ZM2.8 25.3 16 18.7l13.2 6.6L16 32Z"/></svg>RoomMade <small>业务图谱</small></button>
+<div id="left"><div class="search"><span data-icon="search"></span><input type="search" id="q" placeholder="搜场景、岗位、后台中心" aria-label="搜索场景或节点"></div>
+<div class="modes"><button onclick="indexMode(0)">场景</button><button onclick="indexMode(1)">后台中心</button><button onclick="indexMode(2)">岗位</button></div></div><div id="nav"></div>
+<button id="foot" onclick="about()"><span data-icon="info"></span>流程说明与待确认事项</button></aside>
+<div id="shade" onclick="closeNav()"></div><main><header><div class="bread"><button class="ico" title="切换目录" aria-label="切换目录" onclick="toggleNav()" data-icon="menu"></button><span>业务流程图谱　/</span><b id="crumb"></b></div><div class="row">
+<button title="打印或保存 PDF" onclick="printMenu()"><i data-icon="print"></i><span>打印 / PDF</span></button>
+<button id="saveBtn" title="导出当前图" onclick="saveSvg()"><i data-icon="save"></i><span>导出 SVG</span></button>
+<button id="playBtn" class="solid" title="逐步讲解" onclick="talk()"><i data-icon="play"></i><span>逐步讲解</span></button></div></header>
+<div id="body"></div></main></div>
+<dialog id="dlg"></dialog><div id="paper"></div><script>
+const {roles,flows,fields,hubs,lookup}={
+ "roles": {
+  "商城": [
+   "个人用户",
+   "软装商城",
+   0
+  ],
+  "详情": [
+   "个人用户",
+   "商品详情",
+   0
+  ],
+  "我的": [
+   "个人用户",
+   "我的订单",
+   0
+  ],
+  "租": [
+   "个人用户",
+   "软装租赁",
+   0
+  ],
+  "自设": [
+   "个人用户",
+   "AI自助设计",
+   0
+  ],
+  "需求": [
+   "个人用户",
+   "我的需求",
+   0
+  ],
+  "接单": [
+   "设计师",
+   "设计线索池",
+   1
+  ],
+  "工作": [
+   "设计师",
+   "AI工作台",
+   1
+  ],
+  "找料": [
+   "设计师",
+   "找物料",
+   1
+  ],
+  "清单": [
+   "设计师",
+   "材料清单",
+   1
+  ],
+  "价格": [
+   "设计师",
+   "价格与分成",
+   1
+  ],
+  "展示": [
+   "设计师",
+   "甲方展示",
+   1
+  ],
+  "材料": [
+   "设计师",
+   "材料需求",
+   1
+  ],
+  "画布": [
+   "设计师",
+   "AI工具集",
+   1
+  ],
+  "商机": [
+   "设计师",
+   "商品线索",
+   1
+  ],
+  "设购": [
+   "设计师",
+   "软装商城",
+   1
+  ],
+  "设单": [
+   "设计师",
+   "我的订单",
+   1
+  ],
+  "分佣": [
+   "设计师",
+   "我的分佣",
+   1
+  ],
+  "给料": [
+   "采购方",
+   "给料",
+   0
+  ],
+  "选材": [
+   "采购方",
+   "选材",
+   0
+  ],
+  "定量": [
+   "采购方",
+   "报价清单",
+   0
+  ],
+  "出单": [
+   "采购方",
+   "物料书",
+   0
+  ],
+  "记录": [
+   "采购方",
+   "历史报价",
+   0
+  ],
+  "采需": [
+   "采购方",
+   "物料需求",
+   0
+  ],
+  "微信": [
+   "采购方",
+   "微信沟通",
+   0
+  ],
+  "供单": [
+   "供应商",
+   "订单管理",
+   3
+  ],
+  "供品": [
+   "供应商",
+   "商品资料",
+   3
+  ],
+  "供需": [
+   "供应商",
+   "材料线索池",
+   3
+  ],
+  "模型": [
+   "供应商",
+   "AI产品服务",
+   3
+  ],
+  "出海": [
+   "供应商",
+   "出海申请",
+   3
+  ],
+  "仓": [
+   "仓配人员",
+   "仓库与配送",
+   3
+  ],
+  "访": [
+   "游客",
+   "首页",
+   0
+  ],
+  "登录": [
+   "登录用户",
+   "角色首页",
+   0
+  ],
+  "发起": [
+   "原需求方",
+   "材料需求",
+   0
+  ],
+  "收货": [
+   "买方",
+   "订单验收",
+   0
+  ],
+  "外部": [
+   "外部平台",
+   "Transfusion",
+   3
+  ],
+  "账号": [
+   "系统",
+   "账号权限",
+   2
+  ],
+  "订单": [
+   "系统",
+   "交易订单",
+   2
+  ],
+  "项目": [
+   "系统",
+   "设计项目",
+   2
+  ],
+  "租务": [
+   "系统",
+   "租赁管理",
+   2
+  ],
+  "智能": [
+   "系统",
+   "AI任务",
+   2
+  ],
+  "报价": [
+   "系统",
+   "报价管理",
+   2
+  ],
+  "物流": [
+   "系统",
+   "物流跟踪",
+   2
+  ],
+  "采办": [
+   "系统",
+   "寻源与采购",
+   2
+  ],
+  "商品": [
+   "商品运营",
+   "商品档案",
+   2
+  ],
+  "审核": [
+   "商品运营",
+   "商品档案",
+   2
+  ],
+  "内容": [
+   "内容运营",
+   "内容管理",
+   2
+  ],
+  "营销": [
+   "内容运营",
+   "营销活动",
+   2
+  ],
+  "资金": [
+   "财务人员",
+   "收款与退款",
+   2
+  ],
+  "结算": [
+   "财务人员",
+   "对账与结算",
+   2
+  ],
+  "客服": [
+   "客服人员",
+   "客服协同",
+   4
+  ],
+  "售后": [
+   "客服人员",
+   "售后工单",
+   4
+  ],
+  "销售": [
+   "销售人员",
+   "销售跟进",
+   4
+  ],
+  "商务": [
+   "销售人员",
+   "销售跟进",
+   4
+  ],
+  "采购": [
+   "供应链人员",
+   "寻源与采购",
+   4
+  ],
+  "协调": [
+   "供应链人员",
+   "寻源与采购",
+   4
+  ],
+  "寻源": [
+   "供应链人员",
+   "寻源与采购",
+   4
+  ],
+  "线索": [
+   "设计运营",
+   "设计线索",
+   4
+  ],
+  "招商": [
+   "招商人员",
+   "供应商招商",
+   4
+  ],
+  "运营": [
+   "出海运营",
+   "出海服务",
+   4
+  ],
+  "海外": [
+   "出海运营",
+   "出海服务",
+   4
+  ],
+  "核价": [
+   "销售人员",
+   "报价管理",
+   4
+  ],
+  "查件": [
+   "客服人员",
+   "物流跟踪",
+   4
+  ],
+  "租调": [
+   "供应链人员",
+   "租赁管理",
+   4
+  ],
+  "租仓": [
+   "仓配人员",
+   "租赁履约",
+   3
+  ],
+  "仓验": [
+   "仓配人员",
+   "退回验收",
+   3
+  ],
+  "租运": [
+   "供应链人员",
+   "租赁管理",
+   4
+  ],
+  "承运": [
+   "承运商",
+   "物流配送",
+   3
+  ],
+  "维保": [
+   "服务商",
+   "维修服务",
+   3
+  ],
+  "询价": [
+   "供应商",
+   "供货询价",
+   3
+  ],
+  "采签": [
+   "采购方",
+   "集采确认",
+   0
+  ],
+  "授审": [
+   "平台运营",
+   "账号权限",
+   4
+  ],
+  "实名": [
+   "用户",
+   "登录与认证",
+   0
+  ],
+  "在线": [
+   "设计师",
+   "Transfusion",
+   1
+  ],
+  "客需": [
+   "客服人员",
+   "售后工单",
+   4
+  ]
+ },
+ "flows": [
+  {
+   "id": "buy",
+   "title": "购买软装",
+   "group": "个人用户",
+   "sub": "以购买一张沙发为例，跟踪下单、拆单、备货、发运和签收。",
+   "links": [
+    "bundle",
+    "ship",
+    "return"
+   ],
+   "num": 1,
+   "steps": [
+    [
+     "商城",
+     "选款并提交订单",
+     "确认规格、数量、地址和优惠",
+     "H"
+    ],
+    [
+     "商品",
+     "校验可售库存",
+     "按商品编码核价并预占库存",
+     "A"
+    ],
+    [
+     "订单",
+     "创建待支付主单",
+     "保存成交价与收货信息快照",
+     "A"
+    ],
+    [
+     "资金",
+     "确认支付并自动核账",
+     "用户支付，系统按流水核对到账",
+     "C",
+     "个人用户",
+     "个人用户确认订单金额并完成支付",
+     "收款与退款模块收到支付回执后校验金额与流水，防止重复入账，到账后才允许拆单"
+    ],
+    [
+     "订单",
+     "拆分供应商子单",
+     "按供货方拆单，主单转为待发货",
+     "A"
+    ],
+    [
+     "采购",
+     "发送备货任务",
+     "仅向已匹配的供货方发送子单",
+     "A"
+    ],
+    [
+     "供单",
+     "确认并发货",
+     "按子单备货，回填承运商和运单号",
+     "H"
+    ],
+    [
+     "物流",
+     "同步配送进度",
+     "关联包裹与子单，通知用户查收",
+     "A"
+    ],
+    [
+     "我的",
+     "确认收货并自动更新",
+     "逐包确认，系统汇总签收状态",
+     "C",
+     "个人用户",
+     "用户确认本次包裹与实物无误",
+     "交易订单模块更新子单签收进度，全部签收后开放对应售后入口"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 2,
+     "t": "库存不足",
+     "steps": [
+      [
+       "商品",
+       "释放预占并标记缺货",
+       "",
+       "A"
+      ],
+      [
+       "商城",
+       "调整数量或更换款式",
+       "",
+       "H"
+      ],
+      [
+       "商品",
+       "重新校验库存与价格",
+       "",
+       "A"
+      ]
+     ],
+     "b": 3,
+     "note": "",
+     "handoffs": [
+      "缺货款",
+      "新款信息"
+     ]
+    },
+    {
+     "a": 6,
+     "t": "缺货后同意调整",
+     "steps": [
+      [
+       "采购",
+       "核查替代货源与交期",
+       "",
+       "H"
+      ],
+      [
+       "客服",
+       "取得买家对新方案的确认",
+       "",
+       "H"
+      ],
+      [
+       "订单",
+       "按确认结果更新子单",
+       "换供货方时撤回原任务",
+       "A"
+      ]
+     ],
+     "b": 6,
+     "handoffs": [
+      "可选方案",
+      "确认结果"
+     ],
+     "note": "变更后重新派发任务，原供货方不得重复发货。"
+    },
+    {
+     "a": 6,
+     "t": "无法交付且选择取消",
+     "steps": [
+      [
+       "采购",
+       "核实缺货与停发范围",
+       "",
+       "H"
+      ],
+      [
+       "客服",
+       "向买家确认取消明细",
+       "",
+       "H"
+      ],
+      [
+       "售后",
+       "建立关联的撤单申请",
+       "保留未取消的其他明细",
+       "A"
+      ]
+     ],
+     "b": 0,
+     "handoffs": [
+      "缺货明细",
+      "取消授权"
+     ],
+     "note": "转至 06 核实履约状态并退款，不进入发货。"
+    },
+    {
+     "a": 4,
+     "t": "支付未成功",
+     "steps": [
+      [
+       "资金",
+       "核对支付回执",
+       "待确认时先查单，避免重复扣款",
+       "A"
+      ],
+      [
+       "订单",
+       "保留原业务状态",
+       "不下发备货任务",
+       "A"
+      ],
+      [
+       "我的",
+       "显示支付未完成",
+       "提示重新核价或申请后再支付",
+       "A"
+      ]
+     ],
+     "b": 0,
+     "handoffs": [
+      "未到账",
+      "状态结果"
+     ],
+     "note": "未到账不发货、不延长租期。支付超时后释放本次临时占用。"
+    }
+   ],
+   "labels": [
+    "购物明细",
+    "库存结果",
+    "支付单",
+    "到账回执",
+    "供货子单",
+    "备货单",
+    "运单",
+    "送达通知"
+   ],
+   "review": "正常购买由系统分单。无法交付时由供应链人员找替代货源，客服征得买家同意。取消与改期分开处理，未到账不发货。"
+  },
+  {
+   "id": "bundle",
+   "title": "从案例购买组合套装",
+   "group": "个人用户",
+   "sub": "从客厅奶油风等搭配案例进入套装，按组成商品履约。",
+   "links": [
+    "buy",
+    "rent",
+    "return"
+   ],
+   "num": 2,
+   "steps": [
+    [
+     "商城",
+     "浏览搭配案例",
+     "从文章查看方案所用商品",
+     "H"
+    ],
+    [
+     "内容",
+     "关联案例商品",
+     "返回套装编号和单品清单",
+     "A"
+    ],
+    [
+     "详情",
+     "查看套装与单品",
+     "旋转模型，核对尺寸和材质",
+     "H"
+    ],
+    [
+     "商城",
+     "选定整套或单件",
+     "确认各款规格和件数",
+     "H"
+    ],
+    [
+     "商品",
+     "逐款核查库存",
+     "核实各组成商品均可交付",
+     "A"
+    ],
+    [
+     "营销",
+     "计算优惠分摊",
+     "保存各项实付金额，便于部分退款",
+     "A"
+    ],
+    [
+     "商城",
+     "核对套装并提交订单",
+     "确认到货安排及分摊后的总价",
+     "H"
+    ],
+    [
+     "订单",
+     "创建待支付套装单",
+     "保留套装编号与各组成商品明细",
+     "A"
+    ],
+    [
+     "我的",
+     "确认支付并核账",
+     "到账后衔接购买软装的拆单流程",
+     "C",
+     "个人用户",
+     "用户核对套装应付总额并付款",
+     "系统确认到账后转至 01 第 05 步，按供应商拆单，未到账不发货"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 5,
+     "t": "部分商品缺货",
+     "steps": [
+      [
+       "商品",
+       "标记缺货款和相似品",
+       "",
+       "A"
+      ],
+      [
+       "商城",
+       "选择替代款或移除缺货项",
+       "",
+       "H"
+      ],
+      [
+       "商品",
+       "更新选购明细",
+       "组合变动需要重算",
+       "A"
+      ]
+     ],
+     "b": 5,
+     "note": "调整款式后重查库存，再计算套装优惠。",
+     "handoffs": [
+      "可替款式",
+      "更换决定"
+     ]
+    }
+   ],
+   "labels": [
+    "案例编号",
+    "关联商品",
+    "选购意向",
+    "组合清单",
+    "可售明细",
+    "优惠金额",
+    "结算明细",
+    "支付单"
+   ],
+   "review": "套装选完先生成待支付订单，付款成功后才能拆单履约。更换缺货单品后重新校验整套库存和优惠。"
+  },
+  {
+   "id": "rent",
+   "title": "租赁软装",
+   "group": "个人用户",
+   "sub": "租用单品或整套软装，签收后开始管理租期。",
+   "links": [
+    "renew",
+    "back",
+    "fix",
+    "ship"
+   ],
+   "num": 3,
+   "steps": [
+    [
+     "租",
+     "选择商品和租期",
+     "选择单品或整套，核对月租",
+     "H"
+    ],
+    [
+     "租务",
+     "校验并临时锁定档期",
+     "按平台可租实物核对占用和调拨",
+     "A"
+    ],
+    [
+     "营销",
+     "核算租期优惠",
+     "按月租、件数和月数计算实付",
+     "A"
+    ],
+    [
+     "租",
+     "确认租赁订单",
+     "确认起租安排、送货地址和费用",
+     "H"
+    ],
+    [
+     "订单",
+     "生成租赁主单",
+     "关联实物编号、租期及预占记录",
+     "A"
+    ],
+    [
+     "资金",
+     "支付租金并自动派单",
+     "平台按已确认档期下发出库任务",
+     "C",
+     "个人用户",
+     "用户核对租期和金额后支付",
+     "核账成功后，租赁管理模块按实物编号将任务发至指定履约仓"
+    ],
+    [
+     "租仓",
+     "按任务配货并发运",
+     "核对实物编号，登记品相与运单",
+     "H"
+    ],
+    [
+     "我的",
+     "签收并核对品相",
+     "确认件数后同步验收记录",
+     "C",
+     "个人用户",
+     "用户核实件数、外观并确认签收",
+     "系统保存签收时间和验收记录，异常转至售后"
+    ],
+    [
+     "租务",
+     "激活租约",
+     "回写租赁中，展示续租和归还入口",
+     "A"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 2,
+     "t": "档期冲突",
+     "steps": [
+      [
+       "租务",
+       "给出最近可租时间",
+       "",
+       "A"
+      ],
+      [
+       "租",
+       "调整日期或选择同款替代",
+       "",
+       "H"
+      ],
+      [
+       "租务",
+       "重新锁定可租档期",
+       "",
+       "A"
+      ]
+     ],
+     "b": 3,
+     "note": "",
+     "handoffs": [
+      "可选档期",
+      "新租期"
+     ]
+    },
+    {
+     "a": 6,
+     "t": "支付未成功",
+     "steps": [
+      [
+       "资金",
+       "核对支付回执",
+       "待确认时先查单，避免重复扣款",
+       "A"
+      ],
+      [
+       "租务",
+       "保留原业务状态",
+       "不派发出库单，租约不生效",
+       "A"
+      ],
+      [
+       "我的",
+       "显示支付未完成",
+       "提示重新核价或申请后再支付",
+       "A"
+      ]
+     ],
+     "b": 0,
+     "handoffs": [
+      "未到账",
+      "状态结果"
+     ],
+     "note": "未到账不发货、不延长租期。支付超时后释放本次临时占用。"
+    }
+   ],
+   "labels": [
+    "租赁意向",
+    "可租档期",
+    "租金明细",
+    "租赁资料",
+    "支付单",
+    "出库任务",
+    "送达商品",
+    "签收记录"
+   ],
+   "review": "首租由平台锁定档期并下发履约任务，仓配核对实物、备货发出。实际由供应商代发时，代发方只执行指定任务。"
+  },
+  {
+   "id": "renew",
+   "title": "续租软装",
+   "group": "个人用户",
+   "sub": "用户续租正在使用的软装。平台供应链人员负责实物调拨和后续出租安排，供应商不参与续租审批。",
+   "links": [
+    "rent",
+    "back"
+   ],
+   "num": 4,
+   "steps": [
+    [
+     "我的",
+     "申请续租",
+     "选择原租单和续租月数",
+     "H"
+    ],
+    [
+     "租务",
+     "校验租赁状态",
+     "核实在租状态，关联原租单和实物编号",
+     "A"
+    ],
+    [
+     "租调",
+     "平台核定可续档期",
+     "按实物编号核对调拨计划与后续预订",
+     "H"
+    ],
+    [
+     "租务",
+     "计算新增租金",
+     "列出新增费用和新的归还日",
+     "A"
+    ],
+    [
+     "我的",
+     "确认续租并支付",
+     "提交后自动发起续租支付",
+     "C",
+     "个人用户",
+     "用户核对新期限和应付租金并确认支付",
+     "系统创建关联原租单的续租支付请求"
+    ],
+    [
+     "资金",
+     "确认续租款到账",
+     "核验实收流水，关联原租约",
+     "A"
+    ],
+    [
+     "租务",
+     "延长原租品占用期",
+     "更新平台档期，重设到期提醒",
+     "A"
+    ],
+    [
+     "订单",
+     "同步租约明细",
+     "保留原金额，另列续租费用",
+     "A"
+    ],
+    [
+     "我的",
+     "显示新到期日",
+     "更新租约日期，订单保持租赁中",
+     "A"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 3,
+     "t": "仅能续租部分时段",
+     "steps": [
+      [
+       "租务",
+       "计算最晚可续日期",
+       "依据平台核定的可用档期",
+       "A"
+      ],
+      [
+       "客服",
+       "沟通可续时长",
+       "说明可续截止日和原归还日",
+       "H"
+      ],
+      [
+       "我的",
+       "确认缩短后的租期",
+       "同意后按新时长重新计费",
+       "H"
+      ]
+     ],
+     "b": 4,
+     "note": "用户不同意缩短租期时，保留原租约，按原约归还。",
+     "handoffs": [
+      "可续期限",
+      "可选租期"
+     ]
+    },
+    {
+     "a": 3,
+     "t": "无可续档期",
+     "steps": [
+      [
+       "租务",
+       "保留原租约",
+       "不延长占用期，不发起续租扣款",
+       "A"
+      ],
+      [
+       "我的",
+       "收到无法续租通知",
+       "显示原定归还日期和预约入口",
+       "A"
+      ],
+      [
+       "我的",
+       "按原租约预约归还",
+       "核对取件时间和地址",
+       "H"
+      ]
+     ],
+     "b": 0,
+     "note": "转至「到期预约归还」流程。",
+     "handoffs": [
+      "原到期日",
+      "归还提示"
+     ]
+    },
+    {
+     "a": 6,
+     "t": "支付未成功",
+     "steps": [
+      [
+       "资金",
+       "核对支付回执",
+       "待确认时先查单，避免重复扣款",
+       "A"
+      ],
+      [
+       "租务",
+       "保留原业务状态",
+       "原租期和到期提醒不变",
+       "A"
+      ],
+      [
+       "我的",
+       "显示支付未完成",
+       "提示重新核价或申请后再支付",
+       "A"
+      ]
+     ],
+     "b": 0,
+     "handoffs": [
+      "未到账",
+      "状态结果"
+     ],
+     "note": "未到账不发货、不延长租期。支付超时后释放本次临时占用。"
+    }
+   ],
+   "labels": [
+    "续租申请",
+    "在租实物",
+    "可续期限",
+    "补款金额",
+    "支付指令",
+    "实收记录",
+    "新租期",
+    "变更记录"
+   ],
+   "review": "保留已确认的平台排期职责。只有核实续租款到账后才延长原租约。失败时保留原归还日，不占用后续档期。"
+  },
+  {
+   "id": "back",
+   "title": "到期预约归还",
+   "group": "个人用户",
+   "sub": "用户预约归还，平台协调取件与回仓。验收通过后结清租约，租品整备合格后才可再租。",
+   "links": [
+    "rent",
+    "renew",
+    "fix"
+   ],
+   "num": 5,
+   "steps": [
+    [
+     "我的",
+     "预约整单归还",
+     "选择时间、取件地址与联系人",
+     "H"
+    ],
+    [
+     "租务",
+     "登记回收申请",
+     "核对在租实物与回收清单",
+     "A"
+    ],
+    [
+     "租运",
+     "安排回收与接收仓",
+     "按平台调拨计划协调用户与仓配",
+     "H"
+    ],
+    [
+     "物流",
+     "创建回收运单",
+     "回传取件时段和运单信息",
+     "A"
+    ],
+    [
+     "承运",
+     "上门取件并送回",
+     "清点、拍照，按回收单送至指定仓",
+     "H"
+    ],
+    [
+     "租仓",
+     "核对实物并回传验收单",
+     "对照出库照片、实物编号和配件",
+     "H"
+    ],
+    [
+     "租务",
+     "结清原租约",
+     "验收通过才结清，租品转待整备",
+     "A"
+    ],
+    [
+     "我的",
+     "同步归还结果",
+     "归还结果独立于租品整备进度",
+     "A"
+    ],
+    [
+     "租仓",
+     "整备后回传可用状态",
+     "平台收到合格记录才恢复可租",
+     "C",
+     "仓配人员",
+     "仓配完成清洁检修并确认可用",
+     "租赁管理模块核对整备结果和后续调拨安排，合格后再开放可租档期"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 6,
+     "t": "回仓验收有争议",
+     "steps": [
+      [
+       "租仓",
+       "上传收发照片及差异记录",
+       "",
+       "H"
+      ],
+      [
+       "客服",
+       "联系用户并记录双方意见",
+       "",
+       "H"
+      ],
+      [
+       "租调",
+       "核准争议处理结果",
+       "",
+       "H"
+      ]
+     ],
+     "b": 7,
+     "handoffs": [
+      "差异证据",
+      "协商意见"
+     ],
+     "note": "仅在争议解决、验收通过后结清。未解决时暂停结清和复租。"
+    },
+    {
+     "a": 9,
+     "t": "检修不合格",
+     "steps": [
+      [
+       "租仓",
+       "隔离异常实物并报修",
+       "",
+       "H"
+      ],
+      [
+       "租务",
+       "冻结该实物的可租档期",
+       "",
+       "A"
+      ],
+      [
+       "租调",
+       "安排检修及受影响订单调配",
+       "",
+       "H"
+      ]
+     ],
+     "b": 0,
+     "handoffs": [
+      "异常记录",
+      "受影响订单"
+     ],
+     "note": "已验收的归还结果不变，复检合格后再恢复可租。"
+    }
+   ],
+   "labels": [
+    "归还申请",
+    "回收清单",
+    "预约时段",
+    "取件单",
+    "回收实物",
+    "验收单",
+    "归还结果",
+    "待整备"
+   ],
+   "review": "仓配验收实物，平台处理争议。结清租约与恢复可租分开，只有整备合格才能重开档期。"
+  },
+  {
+   "id": "cancel",
+   "title": "撤单与拦截退款",
+   "group": "个人用户",
+   "sub": "已支付的购买订单按包裹状态撤单。未出库先停发，已发出先核实拦截结果。",
+   "links": [
+    "buy",
+    "return",
+    "ship"
+   ],
+   "num": 6,
+   "steps": [
+    [
+     "我的",
+     "发起取消申请",
+     "选择订单和原因，核对待退金额",
+     "H"
+    ],
+    [
+     "售后",
+     "核对发货状态",
+     "按子单区分未发货与运输中",
+     "A"
+    ],
+    [
+     "采购",
+     "冻结未发货任务",
+     "通知实际发货方停止出库",
+     "A"
+    ],
+    [
+     "仓",
+     "复核出库状态",
+     "履约仓或代发仓确认停发明细",
+     "H"
+    ],
+    [
+     "订单",
+     "注销已确认取消的明细",
+     "保留其他子单，记录停发或回仓凭据",
+     "A"
+    ],
+    [
+     "商品",
+     "按履约结果更新库存",
+     "未发货释放预占，回仓按验收分级",
+     "A"
+    ],
+    [
+     "资金",
+     "发起原路退款",
+     "按核定可退金额发起，不视作到账",
+     "A"
+    ],
+    [
+     "资金",
+     "核验退款结果",
+     "收到渠道成功回执再标记已退款",
+     "A"
+    ],
+    [
+     "我的",
+     "同步退款进度",
+     "更新已取消或已退款状态",
+     "A"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 2,
+     "t": "已发货且拦截成功",
+     "steps": [
+      [
+       "查件",
+       "联系承运商申请拦截",
+       "",
+       "H"
+      ],
+      [
+       "仓验",
+       "确认实物退回并验收",
+       "",
+       "H"
+      ],
+      [
+       "售后",
+       "审核回仓明细及退款资格",
+       "",
+       "H"
+      ]
+     ],
+     "b": 5,
+     "handoffs": [
+      "回仓包裹",
+      "验收凭证"
+     ],
+     "note": "回仓及审核通过后才能撤销对应履约明细。"
+    },
+    {
+     "a": 2,
+     "t": "承运商未能拦截",
+     "steps": [
+      [
+       "查件",
+       "核查包裹实际位置",
+       "",
+       "H"
+      ],
+      [
+       "客服",
+       "告知买家无法拦截",
+       "",
+       "H"
+      ],
+      [
+       "售后",
+       "保留履约状态，暂停退款",
+       "",
+       "A"
+      ]
+     ],
+     "b": 0,
+     "handoffs": [
+      "包裹状态",
+      "拦截结果"
+     ],
+     "note": "如买家仍需退货，签收后进入 07。"
+    }
+   ],
+   "labels": [
+    "取消申请",
+    "履约状态",
+    "停发通知",
+    "取消回执",
+    "取消明细",
+    "退款依据",
+    "退款请求",
+    "处理结果"
+   ],
+   "review": "按原履约任务找实际发货方。未出库和在途拦截分开处理，拦截失败不退款，回仓未验收不恢复可售。"
+  },
+  {
+   "id": "return",
+   "title": "签收后退货退款",
+   "group": "个人用户",
+   "sub": "按商品和件数发起退货，处理验收、部分退款与履约回写。",
+   "links": [
+    "fix",
+    "cancel",
+    "commission"
+   ],
+   "num": 7,
+   "steps": [
+    [
+     "我的",
+     "选择退货商品",
+     "填数量、原因和凭证，关联原单",
+     "H"
+    ],
+    [
+     "售后",
+     "生成售后单",
+     "校验可退件数与优惠分摊",
+     "A"
+    ],
+    [
+     "售后",
+     "审核并指定退回仓",
+     "核对凭证，必要时请供货方协查",
+     "H"
+    ],
+    [
+     "我的",
+     "交还商品",
+     "预约上门取件或填写寄回单号",
+     "H"
+    ],
+    [
+     "物流",
+     "跟踪逆向包裹",
+     "关联售后单并通知收货仓",
+     "A"
+    ],
+    [
+     "仓验",
+     "核对退回实物",
+     "回传验收凭证，区分可售与异常品",
+     "H"
+    ],
+    [
+     "售后",
+     "核定退款明细",
+     "仅按确认的数量和分摊金额退款",
+     "C",
+     "客服人员",
+     "客服依据实际验收凭证核对退款资格和数量，争议未解决时暂停退款",
+     "系统按验收结果分级入库、核算可退额，异常件隔离处理"
+    ],
+    [
+     "资金",
+     "发起退款并核验回执",
+     "以退款回执为准，同步分成调整",
+     "A"
+    ],
+    [
+     "我的",
+     "同步售后结果",
+     "未到账时保留处理中状态",
+     "A"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 6,
+     "t": "实物与申请不符",
+     "steps": [
+      [
+       "仓验",
+       "上传验收照片和差异说明",
+       "",
+       "H"
+      ],
+      [
+       "客服",
+       "联系双方复核可退数量",
+       "",
+       "H"
+      ],
+      [
+       "售后",
+       "记录协商后的处理结果",
+       "",
+       "H"
+      ]
+     ],
+     "b": 7,
+     "note": "复核通过才进入退款，未解决则继续保留争议工单。",
+     "handoffs": [
+      "照片凭证",
+      "复核结论"
+     ]
+    },
+    {
+     "a": 3,
+     "t": "申请凭证不足",
+     "steps": [
+      [
+       "售后",
+       "指出缺少的证明材料",
+       "",
+       "H"
+      ],
+      [
+       "我的",
+       "补充退款原因和凭证",
+       "",
+       "H"
+      ],
+      [
+       "售后",
+       "重新提交原工单待审",
+       "",
+       "A"
+      ]
+     ],
+     "b": 3,
+     "handoffs": [
+      "补件要求",
+      "补充凭证"
+     ],
+     "note": "补件期间不通知寄回，也不触发退款。"
+    }
+   ],
+   "labels": [
+    "退货申请",
+    "审核任务",
+    "寄回信息",
+    "寄回单号",
+    "回仓实物",
+    "验收结果",
+    "退款依据",
+    "退款流水"
+   ],
+   "review": "平台客服审核退货条件，收货仓验实物。退款按审核金额发起，到账以渠道回执为准。"
+  },
+  {
+   "id": "fix",
+   "title": "换货、维修与补寄",
+   "group": "个人用户",
+   "sub": "客服按订单类型分派。购买换货由供货方配合，在租商品调换由平台安排，维修由服务方执行。",
+   "links": [
+    "rent",
+    "return",
+    "ship"
+   ],
+   "num": 8,
+   "steps": [
+    [
+     "我的",
+     "选择售后类型",
+     "关联商品，上传问题照片",
+     "H"
+    ],
+    [
+     "售后",
+     "建立服务工单",
+     "识别订单类型、实物和服务诉求",
+     "A"
+    ],
+    [
+     "客服",
+     "核实诉求并分派",
+     "按购买或在租状态交给对应负责人",
+     "H"
+    ],
+    [
+     "供单",
+     "确认购买商品换货方案",
+     "核实同款库存与可换货时间",
+     "H"
+    ],
+    [
+     "我的",
+     "确认换货安排",
+     "选择寄回或上门取件",
+     "H"
+    ],
+    [
+     "物流",
+     "跟踪退回商品",
+     "回传退回运单与签收时间",
+     "A"
+    ],
+    [
+     "仓验",
+     "验收原件并发出换货件",
+     "按换货任务回传新件编号和运单",
+     "H"
+    ],
+    [
+     "我的",
+     "确认问题已解决",
+     "系统同步用户验收结果",
+     "C",
+     "个人用户",
+     "用户检查替换件或维修结果并确认",
+     "系统记录验收结论并通知售后工单模块"
+    ],
+    [
+     "售后",
+     "关闭工单",
+     "保留维修凭证或租约变更记录",
+     "A"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 3,
+     "t": "在租商品换货",
+     "steps": [
+      [
+       "租调",
+       "核定替换实物和交接时间",
+       "",
+       "H"
+      ],
+      [
+       "租仓",
+       "核对旧件并交付替换件",
+       "",
+       "H"
+      ],
+      [
+       "租务",
+       "更新租约绑定的实物编号",
+       "保留原租期，旧件转待检",
+       "A"
+      ]
+     ],
+     "b": 8,
+     "handoffs": [
+      "调换任务",
+      "交接凭证"
+     ],
+     "note": "新旧件分别记账，不另开租约；原件检修后才能再次出租。"
+    },
+    {
+     "a": 3,
+     "t": "缺少配件",
+     "steps": [
+      [
+       "供单",
+       "确认配件型号与件数",
+       "",
+       "H"
+      ],
+      [
+       "仓",
+       "单独寄出缺失配件",
+       "",
+       "H"
+      ],
+      [
+       "物流",
+       "同步补寄运单",
+       "",
+       "A"
+      ]
+     ],
+     "b": 8,
+     "note": "",
+     "handoffs": [
+      "配件清单",
+      "寄件记录"
+     ]
+    },
+    {
+     "a": 3,
+     "t": "维修或租赁报修",
+     "steps": [
+      [
+       "客服",
+       "协调上门或寄修时间",
+       "",
+       "H"
+      ],
+      [
+       "维保",
+       "完成维修并回传记录",
+       "",
+       "H"
+      ],
+      [
+       "客服",
+       "回访并确认服务结果",
+       "",
+       "H"
+      ]
+     ],
+     "b": 8,
+     "handoffs": [
+      "服务预约",
+      "维修记录"
+     ],
+     "note": "涉及在租实物调换时，由平台供应链人员安排。"
+    },
+    {
+     "a": 8,
+     "t": "用户反馈未解决",
+     "steps": [
+      [
+       "我的",
+       "补充未解决的问题",
+       "",
+       "H"
+      ],
+      [
+       "客服",
+       "复核原处理记录",
+       "",
+       "H"
+      ],
+      [
+       "售后",
+       "保留工单并重新派发",
+       "",
+       "A"
+      ]
+     ],
+     "b": 3,
+     "handoffs": [
+      "用户反馈",
+      "复核意见"
+     ],
+     "note": "不可自动关闭未解决的工单。"
+    }
+   ],
+   "labels": [
+    "服务申请",
+    "待核工单",
+    "处理要求",
+    "处理方案",
+    "取件信息",
+    "验收任务",
+    "换货包裹",
+    "确认结果"
+   ],
+   "review": "买断商品由原履约方配合换货，在租实物由平台调配。客服协调，维修方负责维修，租赁管理模块维护原租约和替换件编号。"
+  },
+  {
+   "id": "ai",
+   "title": "户型图生成设计方案",
+   "group": "个人用户",
+   "sub": "从户型识别到选择房间、生成实景效果图，再进入商品报价。",
+   "links": [
+    "place",
+    "photo",
+    "buy"
+   ],
+   "num": 9,
+   "steps": [
+    [
+     "自设",
+     "上传户型图",
+     "提交户型图片，保留原始文件",
+     "H"
+    ],
+    [
+     "智能",
+     "识别房间与轮廓",
+     "形成待核对的空间列表",
+     "A"
+    ],
+    [
+     "自设",
+     "选择目标房间",
+     "确认客厅、卧室或厨房的范围",
+     "H"
+    ],
+    [
+     "自设",
+     "设置相机和风格",
+     "可沿用默认角度，补充提示词与参考图",
+     "H"
+    ],
+    [
+     "智能",
+     "生成实景效果图",
+     "记录输入参数、任务状态和方案版本",
+     "A"
+    ],
+    [
+     "自设",
+     "调整并确认效果",
+     "替换或调整后可重新出图再确认",
+     "H"
+    ],
+    [
+     "商品",
+     "匹配可购商品",
+     "标注同款与相似款，核对可售规格",
+     "A"
+    ],
+    [
+     "报价",
+     "汇总方案清单",
+     "按商品、数量与单价生成报价",
+     "A"
+    ],
+    [
+     "自设",
+     "选定商品去购买",
+     "自行选定同款或相似款后去结算",
+     "H"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 2,
+     "t": "无法识别户型",
+     "steps": [
+      [
+       "智能",
+       "标记不确定的边界",
+       "",
+       "A"
+      ],
+      [
+       "自设",
+       "重新上传或手动补齐房间",
+       "",
+       "H"
+      ],
+      [
+       "智能",
+       "重新输出可用空间",
+       "",
+       "A"
+      ]
+     ],
+     "b": 3,
+     "note": "",
+     "handoffs": [
+      "疑似区域",
+      "修订图"
+     ]
+    }
+   ],
+   "labels": [
+    "户型原图",
+    "房间列表",
+    "房间范围",
+    "生成参数",
+    "候选图",
+    "修改方案",
+    "对应商品",
+    "方案报价"
+   ],
+   "review": "用户确认修改后的方案才生成报价，AI 推荐的相似款不直接进入购买订单。"
+  },
+  {
+   "id": "photo",
+   "title": "拍照改造与局部替换",
+   "group": "个人用户",
+   "sub": "保留用户实拍空间，框选局部换款，效果图和报价同步更新。",
+   "links": [
+    "ai",
+    "place",
+    "buy"
+   ],
+   "num": 10,
+   "steps": [
+    [
+     "自设",
+     "拍摄或上传空间",
+     "标记房间类型和需要保留的部分",
+     "H"
+    ],
+    [
+     "智能",
+     "校验照片",
+     "检查清晰度与可用范围",
+     "A"
+    ],
+    [
+     "自设",
+     "框选替换区域",
+     "指定旧沙发等需要更换的对象",
+     "H"
+    ],
+    [
+     "商品",
+     "返回适配单品",
+     "按品类、规格与参考风格筛选",
+     "A"
+    ],
+    [
+     "自设",
+     "选择商品与提示词",
+     "确定目标款式、材质和颜色",
+     "H"
+    ],
+    [
+     "智能",
+     "生成局部改造图",
+     "保留未选择区域，记录新版本",
+     "A"
+    ],
+    [
+     "自设",
+     "比较并采纳改造图",
+     "确认采用本次选定的新款",
+     "H"
+    ],
+    [
+     "报价",
+     "更新商品明细",
+     "移除旧款，替换为本次选中的规格",
+     "A"
+    ],
+    [
+     "自设",
+     "展示新总价",
+     "显示新总价，用户可编辑或下单",
+     "A"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 4,
+     "t": "没有同款",
+     "steps": [
+      [
+       "商品",
+       "查找同类可售款",
+       "",
+       "A"
+      ],
+      [
+       "自设",
+       "查看差异并调整尺寸条件",
+       "",
+       "H"
+      ],
+      [
+       "商品",
+       "返回相似款并标明差异",
+       "",
+       "A"
+      ]
+     ],
+     "b": 5,
+     "note": "",
+     "handoffs": [
+      "备选品",
+      "调整条件"
+     ]
+    },
+    {
+     "a": 7,
+     "t": "不采纳改造图",
+     "steps": [
+      [
+       "自设",
+       "选择保留原方案",
+       "",
+       "H"
+      ],
+      [
+       "项目",
+       "恢复原布局和商品版本",
+       "",
+       "A"
+      ],
+      [
+       "报价",
+       "保留原清单与价格",
+       "",
+       "A"
+      ]
+     ],
+     "b": 0,
+     "handoffs": [
+      "回退请求",
+      "原版本"
+     ],
+     "note": "如需再改，可重新框选。"
+    }
+   ],
+   "labels": [
+    "实拍图片",
+    "可用照片",
+    "替换范围",
+    "候选款",
+    "生成参数",
+    "改造图",
+    "采纳结果",
+    "新清单"
+   ],
+   "review": "只有用户采纳的改造版本才更新报价。放弃替换时保留原清单和价格。"
+  },
+  {
+   "id": "place",
+   "title": "个人 3D 摆放",
+   "group": "个人用户",
+   "sub": "在简化工作台中左选商品、右侧摆放，生成实景图和清单。",
+   "links": [
+    "ai",
+    "photo",
+    "buy"
+   ],
+   "num": 11,
+   "steps": [
+    [
+     "自设",
+     "打开一个房间",
+     "从方案或示例进入简化摆放页",
+     "H"
+    ],
+    [
+     "项目",
+     "加载房间结构",
+     "恢复当前尺寸、朝向与已有家具",
+     "A"
+    ],
+    [
+     "商品",
+     "提供商品与模型",
+     "按场景筛选商品编码和缩略图",
+     "A"
+    ],
+    [
+     "自设",
+     "拖入家具",
+     "在平面或三维空间移动、旋转、复制",
+     "H"
+    ],
+    [
+     "项目",
+     "校验摆放位置",
+     "保存坐标、方向、数量和商品关联",
+     "A"
+    ],
+    [
+     "自设",
+     "选取相机视角",
+     "输入关键词或选择风格参考",
+     "H"
+    ],
+    [
+     "智能",
+     "生成实景预览",
+     "使用当前布局生成效果图版本",
+     "A"
+    ],
+    [
+     "报价",
+     "重算软装价格",
+     "同款合并计数，删除商品同步扣减",
+     "A"
+    ],
+    [
+     "自设",
+     "确认并保存方案",
+     "确认后系统存档本版布局",
+     "C",
+     "个人用户",
+     "用户确认布局与商品明细",
+     "系统保存方案版本和关联清单，购买仍需另行提交"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 5,
+     "t": "家具超出范围",
+     "steps": [
+      [
+       "项目",
+       "标注超界物品",
+       "",
+       "A"
+      ],
+      [
+       "自设",
+       "调整方向或更换小尺寸款",
+       "",
+       "H"
+      ],
+      [
+       "项目",
+       "重新校验并保存位置",
+       "",
+       "A"
+      ]
+     ],
+     "b": 6,
+     "note": "",
+     "handoffs": [
+      "越界提示",
+      "调整位置"
+     ]
+    }
+   ],
+   "labels": [
+    "空间编号",
+    "房间数据",
+    "模型资源",
+    "摆放坐标",
+    "布置版本",
+    "取景信息",
+    "预览方案",
+    "最新清单"
+   ]
+  },
+  {
+   "id": "pro",
+   "title": "申请专业设计师",
+   "group": "个人用户",
+   "sub": "用户发布设计需求，设计师主动接取，系统锁定归属并关联项目。",
+   "links": [
+    "lead",
+    "deliver",
+    "ai"
+   ],
+   "num": 12,
+   "steps": [
+    [
+     "需求",
+     "填写并发布设计需求",
+     "登记城市、面积、预算、风格与期望",
+     "H"
+    ],
+    [
+     "线索",
+     "创建需求记录",
+     "生成需求编号，等待资料校验",
+     "A"
+    ],
+    [
+     "线索",
+     "校验需求资料",
+     "检查必填项和附件，缺失时退回",
+     "A"
+    ],
+    [
+     "线索",
+     "发布至设计线索池",
+     "校验通过转待接单，仅公开摘要",
+     "A"
+    ],
+    [
+     "接单",
+     "筛选并接取",
+     "按城市、预算与档期评估",
+     "H"
+    ],
+    [
+     "线索",
+     "锁定接取归属",
+     "仅首个接取成功者成为负责人",
+     "A"
+    ],
+    [
+     "项目",
+     "创建关联项目",
+     "绑定需求编号、设计师和沟通记录",
+     "A"
+    ],
+    [
+     "需求",
+     "与设计师沟通",
+     "在我的需求查看进度并补充资料",
+     "H"
+    ],
+    [
+     "接单",
+     "开始设计",
+     "确认范围和交付内容后进入工作台",
+     "H"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 5,
+     "t": "暂无人接取",
+     "steps": [
+      [
+       "客服",
+       "联系用户确认可调整条件",
+       "",
+       "H"
+      ],
+      [
+       "线索",
+       "按新条件推荐设计师",
+       "",
+       "A"
+      ],
+      [
+       "接单",
+       "受邀设计师主动接取",
+       "",
+       "H"
+      ]
+     ],
+     "b": 6,
+     "note": "",
+     "handoffs": [
+      "调整意向",
+      "邀请记录"
+     ]
+    },
+    {
+     "a": 4,
+     "t": "发布后撤回",
+     "steps": [
+      [
+       "需求",
+       "在待接单时撤回",
+       "",
+       "H"
+      ],
+      [
+       "线索",
+       "校验尚未被接取并下架",
+       "",
+       "A"
+      ],
+      [
+       "需求",
+       "我的需求显示已撤回",
+       "",
+       "A"
+      ]
+     ],
+     "b": 0,
+     "note": "",
+     "handoffs": [
+      "撤回请求",
+      "关闭结果"
+     ]
+    },
+    {
+     "a": 3,
+     "t": "资料不完整",
+     "steps": [
+      [
+       "线索",
+       "标出缺失信息",
+       "",
+       "A"
+      ],
+      [
+       "需求",
+       "补充资料并重新提交",
+       "",
+       "H"
+      ],
+      [
+       "线索",
+       "更新原需求版本",
+       "",
+       "A"
+      ]
+     ],
+     "b": 3,
+     "handoffs": [
+      "缺失清单",
+      "新资料"
+     ],
+     "note": ""
+    }
+   ],
+   "labels": [
+    "设计需求",
+    "需求编号",
+    "核实结果",
+    "公开摘要",
+    "接单请求",
+    "接取结果",
+    "项目入口",
+    "设计约定"
+   ],
+   "review": "常规设计需求通过系统校验后入池。资料不全由用户补齐；无人接取时客服协助，不能替设计师接单。"
+  },
+  {
+   "id": "lead",
+   "title": "接取设计线索",
+   "group": "设计师",
+   "sub": "从设计线索池接取 C 端项目，确认归属并开展沟通。",
+   "links": [
+    "pro",
+    "studio",
+    "deliver"
+   ],
+   "num": 13,
+   "steps": [
+    [
+     "接单",
+     "浏览待接需求",
+     "按区域、空间类型、面积和预算筛选",
+     "H"
+    ],
+    [
+     "线索",
+     "返回可接摘要",
+     "核验状态，隐藏未授权个人信息",
+     "A"
+    ],
+    [
+     "接单",
+     "查看要求并接取",
+     "确认服务范围与当前档期",
+     "H"
+    ],
+    [
+     "线索",
+     "锁定需求归属",
+     "再次校验是否已接取或撤回",
+     "A"
+    ],
+    [
+     "项目",
+     "关联新项目",
+     "仅带入授权资料，按需求号复用项目",
+     "A"
+    ],
+    [
+     "需求",
+     "推送接单通知",
+     "向用户展示负责人和沟通入口",
+     "A"
+    ],
+    [
+     "接单",
+     "沟通设计任务",
+     "在原需求记录问题与约定",
+     "H"
+    ],
+    [
+     "需求",
+     "补充项目资料",
+     "确认尺寸、风格和设计范围",
+     "H"
+    ],
+    [
+     "工作",
+     "打开关联工作台",
+     "从户型上传开始建立方案",
+     "H"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 4,
+     "t": "已被其他人接取",
+     "steps": [
+      [
+       "线索",
+       "取消本次接取请求",
+       "",
+       "A"
+      ],
+      [
+       "接单",
+       "提示状态已变更",
+       "",
+       "A"
+      ],
+      [
+       "线索",
+       "刷新待接需求列表",
+       "",
+       "A"
+      ]
+     ],
+     "b": 1,
+     "note": "",
+     "handoffs": [
+      "接取失败",
+      "刷新请求"
+     ]
+    }
+   ],
+   "labels": [
+    "筛选条件",
+    "线索摘要",
+    "接单请求",
+    "归属结果",
+    "项目编号",
+    "沟通入口",
+    "沟通记录",
+    "设计范围"
+   ],
+   "review": "接单先校验归属，用户收到消息后才由双方沟通。通知传递的是项目入口，不自动交出个人资料。"
+  },
+  {
+   "id": "find",
+   "title": "找物料、看案例与推荐",
+   "group": "设计师",
+   "sub": "从物料搜索、案例文章或新材推荐进入项目选材。",
+   "links": [
+    "studio",
+    "seek",
+    "list"
+   ],
+   "num": 14,
+   "steps": [
+    [
+     "找料",
+     "搜索或浏览推荐",
+     "输入关键词，也可从案例文章进入",
+     "H"
+    ],
+    [
+     "内容",
+     "解析案例用材",
+     "关联商品编号、场景与推荐理由",
+     "A"
+    ],
+    [
+     "商品",
+     "查询物料房",
+     "返回规格、品牌、材质和可用模型",
+     "A"
+    ],
+    [
+     "找料",
+     "核对商品详情",
+     "比较应用效果、尺寸与型号",
+     "H"
+    ],
+    [
+     "工作",
+     "指定项目和区域",
+     "选择目标房间或分区",
+     "H"
+    ],
+    [
+     "项目",
+     "保存选材关联",
+     "先写入待布置列表，保留来源",
+     "A"
+    ],
+    [
+     "商品",
+     "校验商品状态",
+     "区分平台商品与项目私有候选",
+     "A"
+    ],
+    [
+     "工作",
+     "布置选定物料",
+     "确认应用位置与实际用量",
+     "H"
+    ],
+    [
+     "清单",
+     "查看区域清单",
+     "按房间、分区和商品汇总",
+     "H"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 3,
+     "t": "找不到匹配物料",
+     "steps": [
+      [
+       "材料",
+       "发布需求并指定项目",
+       "",
+       "H"
+      ],
+      [
+       "供需",
+       "接取并提供候选资料",
+       "",
+       "H"
+      ],
+      [
+       "材料",
+       "比较并采纳候选商品",
+       "",
+       "H"
+      ]
+     ],
+     "b": 5,
+     "handoffs": [
+      "脱敏需求",
+      "供货回复"
+     ],
+     "note": "详见 21；未上架候选仅用于原项目。"
+    }
+   ],
+   "labels": [
+    "检索条件",
+    "商品索引",
+    "匹配结果",
+    "选定款",
+    "区域信息",
+    "待布置项",
+    "可用规格",
+    "布置记录"
+   ],
+   "review": "发现缺料后由设计师发布、供应商提交候选、设计师采纳，补上供货方回复这一环。"
+  },
+  {
+   "id": "studio",
+   "title": "建项目与空间改造",
+   "group": "设计师",
+   "sub": "上传户型或使用示例，进入全屋 2D 平面，再做硬装、软装与 3D 预览。",
+   "links": [
+    "render",
+    "list",
+    "tools"
+   ],
+   "num": 15,
+   "steps": [
+    [
+     "工作",
+     "新建或选择项目",
+     "上传户型图，也可使用三室两厅示例",
+     "H"
+    ],
+    [
+     "项目",
+     "保存户型版本",
+     "原图、空间轮廓与项目编号关联",
+     "A"
+    ],
+    [
+     "工作",
+     "框选并校准尺寸",
+     "确认房间名称、宽度与平面比例",
+     "H"
+    ],
+    [
+     "工作",
+     "编辑全屋平面",
+     "选中房间，标注新增墙体与拟拆墙体",
+     "H"
+    ],
+    [
+     "项目",
+     "校验空间边界",
+     "保护承重及未确认墙体，保留修改记录",
+     "A"
+    ],
+    [
+     "工作",
+     "设置硬装面材",
+     "为墙、地、顶分别选择用材",
+     "H"
+    ],
+    [
+     "商品",
+     "提供商品模型与参数",
+     "返回尺寸、计量单位和可选饰面",
+     "A"
+    ],
+    [
+     "工作",
+     "切换 3D 摆放软装",
+     "按房间调整家具、灯具和软装位置",
+     "H"
+    ],
+    [
+     "项目",
+     "保存项目版本",
+     "同步平面、三维布局与材料清单",
+     "A"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 1,
+     "t": "使用示例户型",
+     "steps": [
+      [
+       "项目",
+       "读取独立示例副本",
+       "",
+       "A"
+      ],
+      [
+       "工作",
+       "保留原家具与地板",
+       "",
+       "A"
+      ],
+      [
+       "工作",
+       "跳过框选并打开全屋 2D",
+       "",
+       "A"
+      ]
+     ],
+     "b": 4,
+     "note": "",
+     "handoffs": [
+      "示例数据",
+      "初始布置"
+     ]
+    },
+    {
+     "a": 5,
+     "t": "墙体属性不明",
+     "steps": [
+      [
+       "项目",
+       "拦截拆除操作",
+       "",
+       "A"
+      ],
+      [
+       "工作",
+       "保留原墙并标记待核实",
+       "",
+       "H"
+      ],
+      [
+       "项目",
+       "记录待专业复核事项",
+       "",
+       "A"
+      ]
+     ],
+     "b": 6,
+     "note": "编辑仅用于方案表达，不能用作拆改依据",
+     "handoffs": [
+      "拦截结果",
+      "核实请求"
+     ]
+    }
+   ],
+   "labels": [
+    "户型文件",
+    "原始版本",
+    "空间边界",
+    "改造方案",
+    "校验结果",
+    "饰面要求",
+    "商品数据",
+    "布置方案"
+   ]
+  },
+  {
+   "id": "render",
+   "title": "取景并生成实景图",
+   "group": "设计师",
+   "sub": "从已布置的 3D 空间选角度，生成可用于甲方展示的实景方案。",
+   "links": [
+    "studio",
+    "tools",
+    "deliver"
+   ],
+   "num": 16,
+   "steps": [
+    [
+     "工作",
+     "选定房间与布局",
+     "切换至 3D 并检查可见物品",
+     "H"
+    ],
+    [
+     "工作",
+     "调整相机并拍照",
+     "设定角度、构图和光线",
+     "H"
+    ],
+    [
+     "项目",
+     "保存取景信息",
+     "绑定房间编号、相机与布局版本",
+     "A"
+    ],
+    [
+     "工作",
+     "补充生成条件",
+     "填写关键词或选参考风格",
+     "H"
+    ],
+    [
+     "智能",
+     "建立效果图任务",
+     "记录参考图、提示词和生成状态",
+     "A"
+    ],
+    [
+     "智能",
+     "返回实景候选图",
+     "与原模型画面分开存放",
+     "A"
+    ],
+    [
+     "工作",
+     "对比并选用",
+     "核实空间关系和用材偏差",
+     "H"
+    ],
+    [
+     "项目",
+     "保存到项目相册",
+     "保留可回到原机位的参数",
+     "A"
+    ],
+    [
+     "展示",
+     "加入甲方展示",
+     "选取对应版本的效果图与清单",
+     "H"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 7,
+     "t": "需要调整角度",
+     "steps": [
+      [
+       "工作",
+       "恢复原取景相机",
+       "",
+       "H"
+      ],
+      [
+       "工作",
+       "微调构图和可见范围",
+       "",
+       "H"
+      ],
+      [
+       "项目",
+       "保存新的取景版本",
+       "",
+       "A"
+      ]
+     ],
+     "b": 4,
+     "note": "",
+     "handoffs": [
+      "取景参数",
+      "新视角"
+     ]
+    }
+   ],
+   "labels": [
+    "房间视图",
+    "摄像参数",
+    "取景记录",
+    "生成条件",
+    "任务编号",
+    "生成结果",
+    "选用图片",
+    "相册版本"
+   ]
+  },
+  {
+   "id": "tools",
+   "title": "AI 工具集画布",
+   "group": "设计师",
+   "sub": "从项目打开 Transfusion，本地示例与在线画布分开处理。",
+   "links": [
+    "render",
+    "deliver"
+   ],
+   "num": 17,
+   "steps": [
+    [
+     "工作",
+     "进入 AI 工具集",
+     "保留当前项目和房间上下文",
+     "H"
+    ],
+    [
+     "项目",
+     "准备可用素材",
+     "列出当前效果图与授权参考图",
+     "A"
+    ],
+    [
+     "画布",
+     "加载本地示例",
+     "查看示例节点、连线和参考素材",
+     "A"
+    ],
+    [
+     "画布",
+     "编辑节点与提示词",
+     "替换图片、调整连线与构图",
+     "H"
+    ],
+    [
+     "画布",
+     "选择在线版",
+     "需要在线生成时进入 Transfusion",
+     "H"
+    ],
+    [
+     "在线",
+     "登录并提交在线任务",
+     "自行选择授权素材，确认任务参数",
+     "H"
+    ],
+    [
+     "外部",
+     "执行画布任务",
+     "在线产品校验权限后生成并返回",
+     "A"
+    ],
+    [
+     "画布",
+     "检查并手动导入成果",
+     "由设计师检查并手动导入项目",
+     "H"
+    ],
+    [
+     "项目",
+     "归档成果版本",
+     "标注来源，用于后续展示",
+     "A"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 5,
+     "t": "仅做本地演示",
+     "steps": [
+      [
+       "画布",
+       "编辑示例素材",
+       "",
+       "H"
+      ],
+      [
+       "画布",
+       "检查节点关系",
+       "",
+       "H"
+      ],
+      [
+       "工作",
+       "返回空间选材",
+       "",
+       "H"
+      ]
+     ],
+     "b": 0,
+     "note": "不创建在线任务，不假定跨系统自动同步",
+     "handoffs": [
+      "演示素材",
+      "操作结果"
+     ]
+    }
+   ],
+   "labels": [
+    "项目上下文",
+    "素材范围",
+    "示例画布",
+    "节点关系",
+    "在线请求",
+    "任务请求",
+    "生成成果",
+    "导入文件"
+   ],
+   "review": "本地画布不自动发起在线生成。设计师自行登录、提交任务并导入成果，在线产品仅处理已授权请求。"
+  },
+  {
+   "id": "list",
+   "title": "区域材料清单",
+   "group": "设计师",
+   "sub": "从房间进一步分区，按客厅 A、B、C 或厨房 E、G、F 核对材料。",
+   "links": [
+    "price",
+    "deliver",
+    "studio"
+   ],
+   "num": 18,
+   "steps": [
+    [
+     "工作",
+     "划分房间区域",
+     "指定客厅 A、B、C 等项目分区",
+     "H"
+    ],
+    [
+     "工作",
+     "指定商品与区域",
+     "选择房间和分区，确认是否计入",
+     "H"
+    ],
+    [
+     "项目",
+     "保存实例归属",
+     "逐项绑定房间、分区、商品实例",
+     "A"
+    ],
+    [
+     "商品",
+     "补全物料信息",
+     "同步编码、规格与计量单位",
+     "A"
+    ],
+    [
+     "项目",
+     "计算工程用量",
+     "软装按件，硬装按适用面积或长度",
+     "A"
+    ],
+    [
+     "清单",
+     "按区域核对明细",
+     "同款分区展示，总表合并时避免重复",
+     "H"
+    ],
+    [
+     "报价",
+     "汇总数量与金额",
+     "区分已计价、未计价与自购商品",
+     "A"
+    ],
+    [
+     "清单",
+     "确认清单版本",
+     "确认后系统生成清单快照",
+     "C",
+     "设计师",
+     "设计师复核房间、区域和总价并确认",
+     "设计项目模块锁定本版明细，供报价和展示引用"
+    ],
+    [
+     "项目",
+     "归档用于报价的版本",
+     "关联价格设置、物料书与甲方展示",
+     "A"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 6,
+     "t": "物料未归属区域",
+     "steps": [
+      [
+       "清单",
+       "查看未分配项",
+       "",
+       "H"
+      ],
+      [
+       "工作",
+       "补选房间与分区",
+       "",
+       "H"
+      ],
+      [
+       "项目",
+       "更新实例归属并重新计量",
+       "",
+       "A"
+      ]
+     ],
+     "b": 6,
+     "note": "",
+     "handoffs": [
+      "缺失归属",
+      "区域选择"
+     ]
+    }
+   ],
+   "labels": [
+    "分区边界",
+    "区域选择",
+    "实例明细",
+    "规格单位",
+    "用量明细",
+    "已核清单",
+    "计价结果",
+    "选定版本"
+   ],
+   "review": "设计师先指定商品归属和是否计入，系统再建立区域关联、核算工程量。"
+  },
+  {
+   "id": "price",
+   "title": "价格与分成设置",
+   "group": "设计师",
+   "sub": "设计师核对平台商品、自有商品、对客报价与预计分成。",
+   "links": [
+    "commission",
+    "deliver",
+    "source"
+   ],
+   "num": 19,
+   "steps": [
+    [
+     "清单",
+     "选定材料清单版本",
+     "确认区域、数量和商品来源",
+     "H"
+    ],
+    [
+     "商品",
+     "区分商品归属",
+     "平台商品与自有商品分开标记",
+     "A"
+    ],
+    [
+     "报价",
+     "读取有效价格",
+     "标记缺价、停用或过期的商品",
+     "A"
+    ],
+    [
+     "价格",
+     "设置对客报价",
+     "核对计价项与甲方自购项",
+     "H"
+    ],
+    [
+     "结算",
+     "识别可分成明细",
+     "仅纳入符合规则的平台商品",
+     "A"
+    ],
+    [
+     "价格",
+     "核对并确认本次定价",
+     "分栏核对个人收益和对客价格",
+     "H"
+    ],
+    [
+     "报价",
+     "保存报价版本",
+     "记录价格、数量、来源和时间",
+     "A"
+    ],
+    [
+     "展示",
+     "检查对客内容",
+     "核查展示内容，不手工复制内部表",
+     "H"
+    ],
+    [
+     "项目",
+     "关联展示版本",
+     "可追溯客户看到的清单和金额",
+     "A"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 3,
+     "t": "缺少有效价格",
+     "steps": [
+      [
+       "价格",
+       "标记待询价明细",
+       "",
+       "H"
+      ],
+      [
+       "销售",
+       "联系供货方确认价格",
+       "",
+       "H"
+      ],
+      [
+       "核价",
+       "补录报价依据与有效期",
+       "",
+       "H"
+      ]
+     ],
+     "b": 4,
+     "note": "",
+     "handoffs": [
+      "询价明细",
+      "核价依据"
+     ]
+    }
+   ],
+   "labels": [
+    "清单版本",
+    "商品归属",
+    "价格依据",
+    "计价范围",
+    "预估收益",
+    "定价选项",
+    "报价版本",
+    "对客内容"
+   ],
+   "review": "商品报价与分成分开。设计师确认对客内容，系统保存报价版本，内部收益不进入客户展示。"
+  },
+  {
+   "id": "deliver",
+   "title": "甲方展示与交付",
+   "group": "设计师",
+   "sub": "设计师提交效果图和物料清单，个人用户在我的需求中确认或退回。",
+   "links": [
+    "lead",
+    "price",
+    "designerbuy"
+   ],
+   "num": 20,
+   "steps": [
+    [
+     "展示",
+     "选择交付内容",
+     "组合实景图、区域清单和对客价格",
+     "H"
+    ],
+    [
+     "项目",
+     "生成展示版本",
+     "冻结展示范围，排除内部佣金",
+     "A"
+    ],
+    [
+     "接单",
+     "提交方案",
+     "绑定客户需求，注明版本与修改记录",
+     "H"
+    ],
+    [
+     "线索",
+     "更新为待确认",
+     "向原申请人发送方案通知",
+     "A"
+    ],
+    [
+     "需求",
+     "查看图文与报价",
+     "逐房间核对布局、材料和金额",
+     "H"
+    ],
+    [
+     "需求",
+     "确认设计成果",
+     "确认后系统关联交付版本",
+     "C",
+     "个人用户",
+     "用户验收本次交付并确认版本",
+     "设计项目模块锁定验收版本、意见和确认时间"
+    ],
+    [
+     "项目",
+     "保存验收记录",
+     "归档文件、确认人和时间",
+     "A"
+    ],
+    [
+     "线索",
+     "完成设计需求",
+     "同步更新双方任务状态",
+     "A"
+    ],
+    [
+     "接单",
+     "通知交付结果",
+     "后续采买需要单独确认订单",
+     "A"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 6,
+     "t": "甲方要求修改",
+     "steps": [
+      [
+       "需求",
+       "提交具体房间和修改意见",
+       "",
+       "H"
+      ],
+      [
+       "线索",
+       "退回设计中并通知设计师",
+       "",
+       "A"
+      ],
+      [
+       "工作",
+       "修改方案并保存新版本",
+       "",
+       "H"
+      ]
+     ],
+     "b": 1,
+     "note": "",
+     "handoffs": [
+      "修改意见",
+      "返工通知"
+     ]
+    }
+   ],
+   "labels": [
+    "展示材料",
+    "对客版本",
+    "交付请求",
+    "确认通知",
+    "核对结果",
+    "确认记录",
+    "验收结果",
+    "完成通知"
+   ]
+  },
+  {
+   "id": "seek",
+   "title": "发布材料需求",
+   "group": "设计师",
+   "sub": "设计师没找到指定材料时，供应商主动响应或由平台协助寻源。",
+   "links": [
+    "respond",
+    "admit",
+    "list"
+   ],
+   "num": 21,
+   "steps": [
+    [
+     "材料",
+     "填写并提交材料需求",
+     "指定项目和房间，确认可公开资料",
+     "H"
+    ],
+    [
+     "项目",
+     "关联项目与房间",
+     "项目与客户身份仅在内部关联",
+     "A"
+    ],
+    [
+     "寻源",
+     "发布脱敏需求",
+     "仅展示规格、用量、交付城市和交期",
+     "A"
+    ],
+    [
+     "供需",
+     "接取材料线索",
+     "确认可供范围和交付能力",
+     "H"
+    ],
+    [
+     "供需",
+     "提交产品与报价",
+     "上传图片、品牌、规格和供货条件",
+     "H"
+    ],
+    [
+     "寻源",
+     "关联候选回复",
+     "按原需求号通知设计师查看",
+     "A"
+    ],
+    [
+     "材料",
+     "对比并采纳",
+     "检查样品、价格和规格差异",
+     "H"
+    ],
+    [
+     "项目",
+     "加入原项目",
+     "作为候选材料，不直接公开上架",
+     "A"
+    ],
+    [
+     "清单",
+     "回查材料清单",
+     "核实用量，继续布置与报价",
+     "H"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 4,
+     "t": "暂无供应商响应",
+     "steps": [
+      [
+       "寻源",
+       "筛选匹配供应商",
+       "",
+       "A"
+      ],
+      [
+       "协调",
+       "联系并邀请供货方",
+       "",
+       "H"
+      ],
+      [
+       "供需",
+       "从原需求接取",
+       "",
+       "H"
+      ]
+     ],
+     "b": 5,
+     "note": "",
+     "handoffs": [
+      "邀请名单",
+      "原始需求"
+     ]
+    }
+   ],
+   "labels": [
+    "材料要求",
+    "项目标识",
+    "脱敏需求",
+    "接取记录",
+    "候选资料",
+    "回复通知",
+    "采纳结果",
+    "项目明细"
+   ],
+   "review": "供应商只对已发布的脱敏需求作答。采纳结果归原项目，不能自动变成全平台商品。"
+  },
+  {
+   "id": "source",
+   "title": "提交自有商品线索",
+   "group": "设计师",
+   "sub": "把项目里的自有产品推荐给招商，跟踪核验、入库和积分。",
+   "links": [
+    "admit",
+    "commission",
+    "seek"
+   ],
+   "num": 22,
+   "steps": [
+    [
+     "工作",
+     "添加自有商品",
+     "先用于方案，不计为平台商品",
+     "H"
+    ],
+    [
+     "商机",
+     "提交供应商线索",
+     "选择商品，填写品牌和授权联系方式",
+     "H"
+    ],
+    [
+     "招商",
+     "建立线索档案",
+     "按品牌、供货方和型号查重",
+     "A"
+    ],
+    [
+     "招商",
+     "核实合作意愿",
+     "核验联系人与可供商品信息",
+     "H"
+    ],
+    [
+     "供品",
+     "补交商品资料",
+     "提供图片授权、规格、价格和模型",
+     "H"
+    ],
+    [
+     "商品",
+     "核验入库与商品编码",
+     "衔接 32 商品审核与发布确认",
+     "C",
+     "商品运营",
+     "商品运营按 32 核实授权和规格，确认平台商品及发布范围",
+     "系统回填对应商品编码和入库状态，不因推荐而重复建档"
+    ],
+    [
+     "招商",
+     "回写入库进展",
+     "仅在入库确认后更新推荐人进度",
+     "A"
+    ],
+    [
+     "结算",
+     "根据规则核验积分",
+     "记录积分依据，与订单分成分开",
+     "A"
+    ],
+    [
+     "商机",
+     "同步核验与积分",
+     "是否替换项目原商品由设计师确认",
+     "A"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 3,
+     "t": "疑似重复商品",
+     "steps": [
+      [
+       "招商",
+       "核实线索来源与历史记录",
+       "",
+       "H"
+      ],
+      [
+       "商品",
+       "核实型号并确认重复",
+       "",
+       "H"
+      ],
+      [
+       "商机",
+       "查看结果并决定是否选用",
+       "",
+       "H"
+      ]
+     ],
+     "b": 0,
+     "handoffs": [
+      "疑似重复",
+      "核验结论"
+     ],
+     "note": "确认重复后复用原编码。不同规格继续原审核，不由推荐人自行判定奖励。"
+    }
+   ],
+   "labels": [
+    "自有商品",
+    "推荐信息",
+    "待核线索",
+    "补件请求",
+    "商品资料",
+    "商品编码",
+    "入库结果",
+    "积分记录"
+   ],
+   "review": "推荐人负责提供线索，招商核验来源，商品运营决定是否入库。疑似重复不能由推荐人自行裁定积分。"
+  },
+  {
+   "id": "designerbuy",
+   "title": "设计师购买软装",
+   "group": "设计师",
+   "sub": "设计师从商城购买软装，可记录关联项目，订单归属于设计师。",
+   "links": [
+    "buy",
+    "ship",
+    "return"
+   ],
+   "num": 23,
+   "steps": [
+    [
+     "设购",
+     "选购单品或套装",
+     "查看详情、案例与 3D 预览",
+     "H"
+    ],
+    [
+     "商品",
+     "核对在售规格",
+     "校验库存和可用优惠",
+     "A"
+    ],
+    [
+     "设购",
+     "填写购买信息",
+     "确认地址，可填写关联项目名称",
+     "H"
+    ],
+    [
+     "订单",
+     "创建设计师订单",
+     "记录购买人身份，区分项目与付款人",
+     "A"
+    ],
+    [
+     "资金",
+     "确认支付并自动核账",
+     "设计师付款，系统核对到账",
+     "C",
+     "设计师",
+     "设计师作为本单购买人确认支付",
+     "收款与退款模块核验实际金额和流水，成功后再拆单"
+    ],
+    [
+     "采购",
+     "分配子单",
+     "按供货方下发备货任务",
+     "A"
+    ],
+    [
+     "供单",
+     "确认交期并发运",
+     "上传物流单号与发货明细",
+     "H"
+    ],
+    [
+     "物流",
+     "同步配送进度",
+     "按包裹回写设计师订单",
+     "A"
+    ],
+    [
+     "设单",
+     "签收并自动留档",
+     "签收后同步履约状态和项目备注",
+     "C",
+     "设计师",
+     "设计师核对实物并签收",
+     "交易订单模块更新签收结果并保留项目备注"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 2,
+     "t": "原规格停售",
+     "steps": [
+      [
+       "商品",
+       "提供可用替代规格",
+       "",
+       "A"
+      ],
+      [
+       "设购",
+       "核对尺寸与金额差异",
+       "",
+       "H"
+      ],
+      [
+       "商品",
+       "重新校验选中商品",
+       "",
+       "A"
+      ]
+     ],
+     "b": 3,
+     "note": "",
+     "handoffs": [
+      "替代规格",
+      "新款选择"
+     ]
+    },
+    {
+     "a": 5,
+     "t": "支付未成功",
+     "steps": [
+      [
+       "资金",
+       "核对支付回执",
+       "待确认时先查单，避免重复扣款",
+       "A"
+      ],
+      [
+       "订单",
+       "保留原业务状态",
+       "保留订单状态，暂停备货派发",
+       "A"
+      ],
+      [
+       "设单",
+       "显示支付未完成",
+       "提示重新核价或申请后再支付",
+       "A"
+      ]
+     ],
+     "b": 0,
+     "handoffs": [
+      "未到账",
+      "状态结果"
+     ],
+     "note": "未到账不发货、不延长租期。支付超时后释放本次临时占用。"
+    }
+   ],
+   "labels": [
+    "选购明细",
+    "核价结果",
+    "下单资料",
+    "支付请求",
+    "到账记录",
+    "备货任务",
+    "发运记录",
+    "配送通知"
+   ],
+   "review": "设计师订单只在本人确认付款且系统核账成功后派发，关联项目不等于甲方付款。"
+  },
+  {
+   "id": "commission",
+   "title": "查看与核对分佣",
+   "group": "设计师",
+   "sub": "按平台商品的真实成交与退款情况核对分成，预计收入和已结算分开。",
+   "links": [
+    "price",
+    "return",
+    "source"
+   ],
+   "num": 24,
+   "steps": [
+    [
+     "订单",
+     "识别已成交的订单行",
+     "核对成交状态及平台商品编码",
+     "A"
+    ],
+    [
+     "项目",
+     "读取原选材归属",
+     "追溯设计师、项目与商品关系",
+     "A"
+    ],
+    [
+     "结算",
+     "匹配符合规则的明细",
+     "排除自有商品和无有效归属项",
+     "A"
+    ],
+    [
+     "资金",
+     "核对实际收款",
+     "按实际入账净额核对，不重复扣减",
+     "A"
+    ],
+    [
+     "结算",
+     "生成待核对记录",
+     "按有效规则计算预计可结金额",
+     "A"
+    ],
+    [
+     "售后",
+     "检查未结售后",
+     "争议项暂停结算，等待结案结果",
+     "A"
+    ],
+    [
+     "结算",
+     "复核并确认结算",
+     "核准后系统生成结算指令",
+     "C",
+     "财务人员",
+     "财务复核归属、可结金额与调整依据",
+     "系统生成对应结算批次和指令，实际出款按审批规则办理"
+    ],
+    [
+     "资金",
+     "登记结算结果",
+     "仅在收到出款回执后登记实际结果",
+     "A"
+    ],
+    [
+     "分佣",
+     "展示分成明细",
+     "区分预估、待结算、已结算及调整项",
+     "A"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 6,
+     "t": "已发生退款",
+     "steps": [
+      [
+       "资金",
+       "返回实际退款金额",
+       "",
+       "A"
+      ],
+      [
+       "结算",
+       "重算关联订单行分成",
+       "按退款流水去重，不重复冲减",
+       "A"
+      ],
+      [
+       "分佣",
+       "显示调整依据",
+       "",
+       "A"
+      ]
+     ],
+     "b": 7,
+     "note": "结算比例、周期与冲回规则待确认",
+     "handoffs": [
+      "退款流水",
+      "修正金额"
+     ]
+    },
+    {
+     "a": 6,
+     "t": "仍有售后争议",
+     "steps": [
+      [
+       "结算",
+       "暂停受影响明细",
+       "",
+       "A"
+      ],
+      [
+       "客服",
+       "核实并跟进售后处理",
+       "",
+       "H"
+      ],
+      [
+       "售后",
+       "结案后回传实际处理结果",
+       "",
+       "A"
+      ]
+     ],
+     "b": 4,
+     "handoffs": [
+      "争议明细",
+      "结案结果"
+     ],
+     "note": "未结案不放行，结案后从实收金额重新核算。"
+    }
+   ],
+   "labels": [
+    "成交记录",
+    "归属信息",
+    "可计明细",
+    "实收金额",
+    "预估分成",
+    "售后结果",
+    "结算指令",
+    "结算记录"
+   ],
+   "review": "设计师查看收益不触发结算。系统从有效归属订单开始核算，存在争议时暂停对应明细，财务复核后才能放行。"
+  },
+  {
+   "id": "input",
+   "title": "给料与 AI 匹配",
+   "group": "采购方",
+   "sub": "采购方上传清单、现场图或输入文字，逐组核验匹配结果。",
+   "links": [
+    "quote",
+    "missing",
+    "sales"
+   ],
+   "num": 25,
+   "steps": [
+    [
+     "给料",
+     "提交采购资料",
+     "支持表格、图片或自然语言描述",
+     "H"
+    ],
+    [
+     "采办",
+     "建立采购任务",
+     "保存原文件和采购任务编号",
+     "A"
+    ],
+    [
+     "智能",
+     "拆分物料组",
+     "解析原文、规格、数量和模糊条件",
+     "A"
+    ],
+    [
+     "商品",
+     "检索候选商品",
+     "按品牌、品类、材质与规格匹配",
+     "A"
+    ],
+    [
+     "智能",
+     "标记匹配差异",
+     "区分自动配好与待确认的分组",
+     "A"
+    ],
+    [
+     "选材",
+     "逐组核对",
+     "对照原文查看建议商品和备选",
+     "H"
+    ],
+    [
+     "选材",
+     "核对详情并确认选材",
+     "查看差异后确认或标为待寻源",
+     "H"
+    ],
+    [
+     "采办",
+     "保存选材结果",
+     "每组关联原文、选中编码与替代原因",
+     "A"
+    ],
+    [
+     "定量",
+     "进入定量",
+     "保留未匹配组及需要补充的数量",
+     "H"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 6,
+     "t": "推荐商品不合适",
+     "steps": [
+      [
+       "选材",
+       "进入全库查找",
+       "",
+       "H"
+      ],
+      [
+       "商品",
+       "返回同品类可选商品",
+       "",
+       "A"
+      ],
+      [
+       "选材",
+       "手动选择合适规格",
+       "",
+       "H"
+      ]
+     ],
+     "b": 8,
+     "note": "全库无匹配则新建物料需求",
+     "handoffs": [
+      "检索条件",
+      "可选商品"
+     ]
+    },
+    {
+     "a": 3,
+     "t": "原文识别有误",
+     "steps": [
+      [
+       "给料",
+       "检查原文件对应行",
+       "",
+       "H"
+      ],
+      [
+       "选材",
+       "修改条件或补充分组",
+       "",
+       "H"
+      ],
+      [
+       "智能",
+       "重新解析指定分组",
+       "",
+       "A"
+      ]
+     ],
+     "b": 4,
+     "note": "",
+     "handoffs": [
+      "原始行",
+      "修订条件"
+     ]
+    }
+   ],
+   "labels": [
+    "原始资料",
+    "任务编号",
+    "识别条件",
+    "候选款",
+    "分组建议",
+    "待核商品",
+    "选择记录",
+    "定量清单"
+   ],
+   "review": "打开详情仅供查看，采购方确认候选后才写入选材结果。未匹配项不自动计价。"
+  },
+  {
+   "id": "quote",
+   "title": "定量、报价与出单",
+   "group": "采购方",
+   "sub": "从已选物料生成可核对的物料书，零售价与集采价分开呈现。",
+   "links": [
+    "input",
+    "sales",
+    "history"
+   ],
+   "num": 26,
+   "steps": [
+    [
+     "定量",
+     "核对数量与单位",
+     "调整换算关系，标记甲方自购项",
+     "H"
+    ],
+    [
+     "采办",
+     "校验计量依据",
+     "检查缺量、单位冲突和重复明细",
+     "A"
+    ],
+    [
+     "商品",
+     "读取零售价",
+     "按当前编码返回单价与适用单位",
+     "A"
+    ],
+    [
+     "报价",
+     "计算可计价小计",
+     "仅累计有效数量与零售价",
+     "A"
+    ],
+    [
+     "定量",
+     "核对报价清单",
+     "查看未计价项、税费与合计",
+     "H"
+    ],
+    [
+     "报价",
+     "生成物料书快照",
+     "记录品牌、型号、数量、价格及日期",
+     "A"
+    ],
+    [
+     "出单",
+     "查看零售价与集采入口",
+     "集采价显示联系销售，不覆盖零售价",
+     "H"
+    ],
+    [
+     "出单",
+     "确认保存历史报价",
+     "保存本版物料书与时间快照",
+     "H"
+    ],
+    [
+     "记录",
+     "显示已保存版本",
+     "按保存记录展示，报价不等于订单",
+     "A"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 2,
+     "t": "数量或单位不完整",
+     "steps": [
+      [
+       "定量",
+       "补填用量与换算关系",
+       "",
+       "H"
+      ],
+      [
+       "采办",
+       "复核数量和单位",
+       "",
+       "A"
+      ],
+      [
+       "定量",
+       "标记未计价项",
+       "",
+       "A"
+      ]
+     ],
+     "b": 3,
+     "note": "",
+     "handoffs": [
+      "补充用量",
+      "校验结果"
+     ]
+    },
+    {
+     "a": 7,
+     "t": "需要集采报价",
+     "steps": [
+      [
+       "出单",
+       "核对物料并复制询价内容",
+       "",
+       "H"
+      ],
+      [
+       "微信",
+       "主动把询价发给销售",
+       "",
+       "H"
+      ],
+      [
+       "销售",
+       "实际收到后登记询价",
+       "",
+       "H"
+      ]
+     ],
+     "b": 0,
+     "handoffs": [
+      "询价内容",
+      "微信消息"
+     ],
+     "note": "衔接 29 核价；原物料书仍按零售价计算。"
+    },
+    {
+     "a": 7,
+     "t": "仅导出物料书",
+     "steps": [
+      [
+       "出单",
+       "选择导出格式",
+       "",
+       "H"
+      ],
+      [
+       "报价",
+       "生成本次导出文件",
+       "",
+       "A"
+      ],
+      [
+       "出单",
+       "自行保存或发送文件",
+       "",
+       "H"
+      ]
+     ],
+     "b": 0,
+     "handoffs": [
+      "导出请求",
+      "导出文件"
+     ],
+     "note": "不新建历史报价，也不生成采购订单。"
+    }
+   ],
+   "labels": [
+    "用量明细",
+    "计量结果",
+    "零售价",
+    "清单小计",
+    "核对结果",
+    "物料书",
+    "确认版本",
+    "历史快照"
+   ],
+   "review": "联系销售需要用户主动发出询价。保存历史与仅导出分开，未保存不生成历史记录。"
+  },
+  {
+   "id": "history",
+   "title": "历史报价与重新报价",
+   "group": "采购方",
+   "sub": "保留历史快照，修改时从副本开始并检查价格变化。",
+   "links": [
+    "quote",
+    "input",
+    "sales"
+   ],
+   "num": 27,
+   "steps": [
+    [
+     "出单",
+     "输入报价名称",
+     "保存当前选材与定量状态",
+     "H"
+    ],
+    [
+     "报价",
+     "记录历史版本",
+     "保存项目、来源、明细和当时价格",
+     "A"
+    ],
+    [
+     "记录",
+     "搜索历史报价",
+     "按项目、名称或物料检索",
+     "H"
+    ],
+    [
+     "记录",
+     "查看当时的物料书",
+     "核对总额、来源与保存时间",
+     "H"
+    ],
+    [
+     "记录",
+     "选择继续编辑",
+     "基于旧版本创建新草稿",
+     "H"
+    ],
+    [
+     "商品",
+     "复查当前可售状态",
+     "识别改价、缺货和停用商品",
+     "A"
+    ],
+    [
+     "定量",
+     "确认差异并重算",
+     "确认换款与数量后自动计价",
+     "C",
+     "采购方",
+     "采购方核对换款、单价和数量变动",
+     "系统重新计算明细和汇总金额，不修改原报价"
+    ],
+    [
+     "报价",
+     "生成新版报价",
+     "保留来源版本，旧金额不改写",
+     "A"
+    ],
+    [
+     "记录",
+     "对照不同版本",
+     "查看新旧明细并按需要导出",
+     "H"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 4,
+     "t": "仅需归档或发送",
+     "steps": [
+      [
+       "记录",
+       "选择 PDF 或明细表",
+       "",
+       "H"
+      ],
+      [
+       "报价",
+       "按历史快照输出",
+       "",
+       "A"
+      ],
+      [
+       "记录",
+       "核对文件后自行发送",
+       "",
+       "H"
+      ]
+     ],
+     "b": 0,
+     "note": "本机历史链接不代表跨账号共享",
+     "handoffs": [
+      "导出选项",
+      "历史文件"
+     ]
+    }
+   ],
+   "labels": [
+    "保存请求",
+    "历史快照",
+    "命中版本",
+    "版本明细",
+    "新草稿",
+    "价格差异",
+    "修订结果",
+    "新版快照"
+   ]
+  },
+  {
+   "id": "missing",
+   "title": "库内缺货与物料需求",
+   "group": "采购方",
+   "sub": "从选材分组预填缺失物料，也可在物料需求页从空白开始。",
+   "links": [
+    "respond",
+    "input",
+    "quote"
+   ],
+   "num": 28,
+   "steps": [
+    [
+     "选材",
+     "确认库内无匹配",
+     "从当前类目或分组点击新建物料需求",
+     "H"
+    ],
+    [
+     "采办",
+     "复制已有信息",
+     "带入品名、规格、数量、来源组与图片",
+     "A"
+    ],
+    [
+     "采需",
+     "编辑并发布",
+     "补充预算、交付地和期望时间",
+     "H"
+    ],
+    [
+     "寻源",
+     "创建材料线索",
+     "保存来源组，向相关供应商开放",
+     "A"
+    ],
+    [
+     "供需",
+     "接取并回复",
+     "提供商品、图片、价格与交付条件",
+     "H"
+    ],
+    [
+     "寻源",
+     "通知采购方",
+     "将供应商回复挂回同一条需求",
+     "A"
+    ],
+    [
+     "采需",
+     "对比并采纳",
+     "核对规格差异、供货周期与报价",
+     "H"
+    ],
+    [
+     "采办",
+     "按来源关联候选",
+     "有来源时仅回填原组，等待确认",
+     "A"
+    ],
+    [
+     "选材",
+     "确认采用的物料",
+     "人工确认后继续定量，缺价待询",
+     "H"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 1,
+     "t": "从物料需求直接新建",
+     "steps": [
+      [
+       "采需",
+       "打开空白需求表单",
+       "",
+       "H"
+      ],
+      [
+       "采需",
+       "填写名称、规格和数量",
+       "",
+       "H"
+      ],
+      [
+       "采办",
+       "建立独立需求草稿",
+       "",
+       "A"
+      ]
+     ],
+     "b": 3,
+     "note": "",
+     "handoffs": [
+      "空白表单",
+      "需求明细"
+     ]
+    },
+    {
+     "a": 7,
+     "t": "报价不合适",
+     "steps": [
+      [
+       "采需",
+       "写明价格或规格差异",
+       "",
+       "H"
+      ],
+      [
+       "寻源",
+       "保留原回复并邀请补报",
+       "",
+       "A"
+      ],
+      [
+       "供需",
+       "补充新的供货条件",
+       "",
+       "H"
+      ]
+     ],
+     "b": 6,
+     "note": "",
+     "handoffs": [
+      "差异意见",
+      "补报邀请"
+     ]
+    },
+    {
+     "a": 8,
+     "t": "独立需求没有来源组",
+     "steps": [
+      [
+       "采需",
+       "查看已采纳的独立记录",
+       "",
+       "H"
+      ],
+      [
+       "采需",
+       "选择要关联的采购任务",
+       "",
+       "H"
+      ],
+      [
+       "采办",
+       "写入指定任务的候选清单",
+       "",
+       "A"
+      ]
+     ],
+     "b": 9,
+     "handoffs": [
+      "采纳记录",
+      "目标任务"
+     ],
+     "note": "没有合适任务时保留在物料需求页，不强制转入选材。"
+    }
+   ],
+   "labels": [
+    "来源组",
+    "预填草稿",
+    "发布请求",
+    "公开需求",
+    "回复资料",
+    "报价通知",
+    "采纳记录",
+    "回填结果"
+   ],
+   "review": "独立发布的材料需求没有原分组。采纳后由采购方选择是否关联任务，系统不自动创建采购订单。"
+  },
+  {
+   "id": "sales",
+   "title": "扫码联系销售与集采询价",
+   "group": "采购方",
+   "sub": "用户主动发送询价，销售收到微信后登记跟进。扫码本身不会自动提交。",
+   "links": [
+    "quote",
+    "history",
+    "deal"
+   ],
+   "num": 29,
+   "steps": [
+    [
+     "出单",
+     "打开联系销售",
+     "可从顶部、某条集采价或物料书进入",
+     "H"
+    ],
+    [
+     "出单",
+     "复制询价内容",
+     "选择单款或整单，核实型号和数量",
+     "H"
+    ],
+    [
+     "微信",
+     "扫码并主动发送",
+     "添加销售后手动粘贴询价信息",
+     "H"
+    ],
+    [
+     "销售",
+     "接收客户询价",
+     "核实收货城市、用量、交期与项目范围",
+     "H"
+    ],
+    [
+     "商务",
+     "登记销售跟进",
+     "关联联系人、询价范围和可用报价编号",
+     "H"
+    ],
+    [
+     "采购",
+     "向供应商核价",
+     "询问阶梯价格、库存与交货条件",
+     "H"
+    ],
+    [
+     "询价",
+     "回复供货条件",
+     "仅报供货条件、数量门槛和有效期",
+     "H"
+    ],
+    [
+     "销售",
+     "向客户反馈集采价",
+     "明确适用规格、税运口径和有效期",
+     "H"
+    ],
+    [
+     "微信",
+     "确认或继续协商",
+     "接受后另行下单，未确认不产生订单",
+     "H"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 3,
+     "t": "只扫码未发送",
+     "steps": [
+      [
+       "微信",
+       "保留联系入口",
+       "",
+       "H"
+      ],
+      [
+       "出单",
+       "回到采购任务",
+       "",
+       "H"
+      ],
+      [
+       "采办",
+       "保留原材料清单",
+       "",
+       "A"
+      ]
+     ],
+     "b": 0,
+     "handoffs": [
+      "联系入口",
+      "原任务"
+     ],
+     "note": "不创建销售跟进记录；用户实际发送后再从第 04 步接续。"
+    }
+   ],
+   "labels": [
+    "联系入口",
+    "询价内容",
+    "微信消息",
+    "沟通结果",
+    "跟进记录",
+    "核价请求",
+    "供货报价",
+    "集采条件"
+   ],
+   "review": "采购方主动发消息后才有销售跟进。供应商在询价环节给出供货条件，报价阶段没有履约订单。"
+  },
+  {
+   "id": "deal",
+   "title": "集采报价转履约",
+   "group": "采购方",
+   "sub": "建议流程。双方另行确认集采价格与条款后，才生成正式订单。",
+   "links": [
+    "sales",
+    "ship",
+    "return"
+   ],
+   "num": 30,
+   "steps": [
+    [
+     "微信",
+     "确认集采意向",
+     "确认物料范围、配送计划与抬头",
+     "H"
+    ],
+    [
+     "销售",
+     "复核报价条件",
+     "检查有效期、运费、税费和供货承诺",
+     "H"
+    ],
+    [
+     "商务",
+     "确认并锁定商务版本",
+     "人工复核后系统保存确认凭据",
+     "C",
+     "销售人员",
+     "销售人员核验双方确认的商务条款",
+     "销售跟进模块归档固定版本及确认依据，待正式下单"
+    ],
+    [
+     "采签",
+     "正式提交并生成订单",
+     "采购方确认商务版本后系统建单",
+     "C",
+     "采购方",
+     "采购方确认条款和交货要求，正式提交订购",
+     "交易订单模块依据已确认版本创建待放行订单，不以询价消息代替下单"
+    ],
+    [
+     "资金",
+     "核对付款条件",
+     "按约定核验款项或信用审批结果",
+     "H"
+    ],
+    [
+     "采购",
+     "下达供货任务",
+     "按供应商、交付地点和批次拆分",
+     "H"
+    ],
+    [
+     "供单",
+     "确认供货并分批发货",
+     "按放行任务发运，回传批次与凭证",
+     "H"
+    ],
+    [
+     "收货",
+     "分批验收",
+     "按确认订单核对数量与质量",
+     "H"
+    ],
+    [
+     "结算",
+     "核对并归档",
+     "核对差异后系统归档对账结果",
+     "C",
+     "财务人员",
+     "财务匹配验收单、付款记录和差异处理意见",
+     "对账与结算模块记录对账结果并归档"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 2,
+     "t": "报价过期",
+     "steps": [
+      [
+       "采购",
+       "重新核价与确认库存",
+       "",
+       "H"
+      ],
+      [
+       "销售",
+       "发送更新后的商务条件",
+       "",
+       "H"
+      ],
+      [
+       "微信",
+       "采购方再次确认",
+       "",
+       "H"
+      ]
+     ],
+     "b": 3,
+     "note": "",
+     "handoffs": [
+      "新报价",
+      "更新条件"
+     ]
+    },
+    {
+     "a": 5,
+     "t": "不满足放行条件",
+     "steps": [
+      [
+       "资金",
+       "记录未满足的条件",
+       "",
+       "H"
+      ],
+      [
+       "销售",
+       "向采购方说明需要补充的资料",
+       "",
+       "H"
+      ],
+      [
+       "采签",
+       "补充付款或审批凭据",
+       "",
+       "H"
+      ]
+     ],
+     "b": 5,
+     "handoffs": [
+      "暂缓原因",
+      "补充要求"
+     ],
+     "note": "未核准前保持待放行，不派发供货任务。"
+    }
+   ],
+   "labels": [
+    "确认意向",
+    "商务条款",
+    "成交依据",
+    "订单信息",
+    "放行结果",
+    "采购任务",
+    "交付批次",
+    "验收结果"
+   ],
+   "review": "集采意向与正式订单分开。采购方明确提交后才建单，付款或授信未通过不能发货。"
+  },
+  {
+   "id": "respond",
+   "title": "接取材料线索并报价",
+   "group": "供应链",
+   "sub": "设计师与采购方的材料需求共用线索池，按来源分别返回。",
+   "links": [
+    "seek",
+    "missing",
+    "admit"
+   ],
+   "num": 31,
+   "steps": [
+    [
+     "供需",
+     "查看可接线索",
+     "按品类、区域、交期筛选",
+     "H"
+    ],
+    [
+     "寻源",
+     "校验需求开放状态",
+     "区分设计师和采购方来源",
+     "A"
+    ],
+    [
+     "供需",
+     "接取可供需求",
+     "登记接取方与计划回复时间",
+     "H"
+    ],
+    [
+     "供品",
+     "选择已有产品或上传",
+     "填写品牌、规格，上传授权图片",
+     "H"
+    ],
+    [
+     "供需",
+     "提交价格和供期",
+     "说明替代差异、单位和供货条件",
+     "H"
+    ],
+    [
+     "寻源",
+     "核对回复完整性",
+     "关联需求编号与候选商品",
+     "A"
+    ],
+    [
+     "发起",
+     "比较后明确采纳",
+     "设计师看项目适配，采购方看报价条件",
+     "H"
+    ],
+    [
+     "寻源",
+     "记录采纳结果",
+     "通知原发起人并保留采纳记录",
+     "A"
+    ],
+    [
+     "供需",
+     "跟进采纳进展",
+     "采纳不等同于公开入库或已成交",
+     "H"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 7,
+     "t": "要求补充资料",
+     "steps": [
+      [
+       "发起",
+       "提出规格或样品问题",
+       "",
+       "H"
+      ],
+      [
+       "供需",
+       "补充资料与修订价格",
+       "",
+       "H"
+      ],
+      [
+       "寻源",
+       "保留前后两次回复",
+       "",
+       "A"
+      ]
+     ],
+     "b": 7,
+     "note": "",
+     "handoffs": [
+      "补充要求",
+      "修订资料"
+     ]
+    },
+    {
+     "a": 7,
+     "t": "暂不采纳",
+     "steps": [
+      [
+       "发起",
+       "记录不匹配的条件",
+       "",
+       "H"
+      ],
+      [
+       "寻源",
+       "保留需求并登记反馈",
+       "",
+       "A"
+      ],
+      [
+       "供需",
+       "查看未采纳原因",
+       "",
+       "H"
+      ]
+     ],
+     "b": 0,
+     "handoffs": [
+      "评估反馈",
+      "未采纳结果"
+     ],
+     "note": "不写入项目或采购组；需求仍开放时可继续寻源。"
+    }
+   ],
+   "labels": [
+    "线索编号",
+    "可接状态",
+    "接取结果",
+    "商品资料",
+    "供货报价",
+    "候选回复",
+    "评估意见",
+    "采纳结果"
+   ],
+   "review": "平台只校验回复完整性。原需求方决定是否采纳，拒绝或未确认不会自动写入项目或采购任务。"
+  },
+  {
+   "id": "admit",
+   "title": "商品审核与物料房入库",
+   "group": "供应链",
+   "sub": "平台统一维护商品主档，区分只在项目可用的候选品和公开商品。",
+   "links": [
+    "source",
+    "model",
+    "find"
+   ],
+   "num": 32,
+   "steps": [
+    [
+     "供品",
+     "提交商品资料",
+     "上传品牌、规格、图片与授权依据",
+     "H"
+    ],
+    [
+     "招商",
+     "确认供应商身份",
+     "核实供货关系及可公开范围",
+     "H"
+    ],
+    [
+     "商品",
+     "校验商品主档",
+     "按品牌、型号、规格查重",
+     "A"
+    ],
+    [
+     "协调",
+     "核对供货条件",
+     "核实计价单位、库存、交期与售后",
+     "H"
+    ],
+    [
+     "审核",
+     "审核展示素材",
+     "核查图片授权、模型与规格一致性",
+     "H"
+    ],
+    [
+     "商品",
+     "建立平台商品编码",
+     "关联来源供应商与可选规格",
+     "A"
+    ],
+    [
+     "商品",
+     "确认发布到物料房",
+     "确认后同步商城与采购检索",
+     "C",
+     "商品运营",
+     "商品运营确认可见范围与上架状态",
+     "商品档案模块自动同步物料房、商城、工作台和采购检索"
+    ],
+    [
+     "招商",
+     "回写原线索结果",
+     "通知提供方和推荐设计师",
+     "A"
+    ],
+    [
+     "供品",
+     "同步上架状态",
+     "推送商品编码及审核结果",
+     "A"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 5,
+     "t": "素材或授权不完整",
+     "steps": [
+      [
+       "审核",
+       "标记不通过原因",
+       "",
+       "H"
+      ],
+      [
+       "供品",
+       "补齐授权与展示资料",
+       "",
+       "H"
+      ],
+      [
+       "审核",
+       "复核本次修改",
+       "",
+       "H"
+      ]
+     ],
+     "b": 6,
+     "note": "",
+     "handoffs": [
+      "退回原因",
+      "追加资料"
+     ]
+    },
+    {
+     "a": 3,
+     "t": "存在相同型号",
+     "steps": [
+      [
+       "审核",
+       "核实是否同一商品规格",
+       "",
+       "H"
+      ],
+      [
+       "协调",
+       "核实新供货方与供货范围",
+       "",
+       "H"
+      ],
+      [
+       "商品",
+       "复用商品编码并关联供货关系",
+       "",
+       "A"
+      ]
+     ],
+     "b": 8,
+     "handoffs": [
+      "已有编码",
+      "供货条件"
+     ],
+     "note": "仅限已核准的同款供货关系。不同规格继续审核，不直接复用。"
+    }
+   ],
+   "labels": [
+    "提交资料",
+    "资质记录",
+    "校验结果",
+    "供货条款",
+    "审核结果",
+    "商品主档",
+    "发布结果",
+    "状态通知"
+   ],
+   "review": "系统负责匹配疑似重复项，商品运营确认是否同款及是否公开，供应商无法自行上架。"
+  },
+  {
+   "id": "ship",
+   "title": "供应商接单与发货",
+   "group": "供应链",
+   "sub": "从供应商子单到仓库发运和签收，支持分批及异常处理。",
+   "links": [
+    "buy",
+    "designerbuy",
+    "deal"
+   ],
+   "num": 33,
+   "steps": [
+    [
+     "订单",
+     "生成待发货明细",
+     "按供货方和交付地关联主单",
+     "A"
+    ],
+    [
+     "采购",
+     "校验后推送任务",
+     "仅向已放行的供货任务派发明细",
+     "A"
+    ],
+    [
+     "供单",
+     "接收并确认订单",
+     "核实可供库存和预计出库时间",
+     "H"
+    ],
+    [
+     "仓",
+     "拣货与复核",
+     "核对商品条码、件数和包装",
+     "H"
+    ],
+    [
+     "供单",
+     "登记发货",
+     "填入承运商、单号与包裹明细",
+     "H"
+    ],
+    [
+     "物流",
+     "更新配送轨迹",
+     "按运单同步揽收、运输和送达",
+     "A"
+    ],
+    [
+     "收货",
+     "签收并核对明细",
+     "确认后系统回写签收信息",
+     "C",
+     "买方",
+     "买方核实到货数量及包装情况并签收",
+     "系统记录签收结果，按运单关联到对应子单"
+    ],
+    [
+     "订单",
+     "汇总子单状态",
+     "全部交付才结束主单履约",
+     "A"
+    ],
+    [
+     "结算",
+     "生成对账依据",
+     "按签收、退货及差异记录核算",
+     "A"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 6,
+     "t": "配送异常需重新投递",
+     "steps": [
+      [
+       "查件",
+       "联系承运商核实运单",
+       "",
+       "H"
+      ],
+      [
+       "承运",
+       "核实包裹并提出重派时间",
+       "",
+       "H"
+      ],
+      [
+       "客服",
+       "和买方确认重派安排",
+       "",
+       "H"
+      ]
+     ],
+     "b": 6,
+     "handoffs": [
+      "查件请求",
+      "重派方案"
+     ],
+     "note": "原包裹继续配送，回到物流跟踪，不重复出库。"
+    },
+    {
+     "a": 3,
+     "t": "只能分批发货",
+     "steps": [
+      [
+       "协调",
+       "协调各批交货计划",
+       "",
+       "H"
+      ],
+      [
+       "客服",
+       "联系买家确认时间",
+       "",
+       "H"
+      ],
+      [
+       "采购",
+       "按批次拆分待发明细",
+       "",
+       "H"
+      ]
+     ],
+     "b": 4,
+     "note": "",
+     "handoffs": [
+      "批次提议",
+      "同意记录"
+     ]
+    },
+    {
+     "a": 6,
+     "t": "丢件需补发",
+     "steps": [
+      [
+       "承运",
+       "回传查件与丢件结果",
+       "",
+       "H"
+      ],
+      [
+       "客服",
+       "确认买方意愿和补发方案",
+       "",
+       "H"
+      ],
+      [
+       "采购",
+       "向供货方下达补发任务",
+       "",
+       "H"
+      ]
+     ],
+     "b": 4,
+     "handoffs": [
+      "查件结果",
+      "补发授权"
+     ],
+     "note": "原包裹标记异常，补发关联原单，不重复计费。"
+    }
+   ],
+   "labels": [
+    "供货子单",
+    "交付要求",
+    "备货安排",
+    "出库明细",
+    "运单号",
+    "配送记录",
+    "签收单",
+    "履约明细"
+   ],
+   "review": "常规供货任务由系统校验并派发。缺货、改期和分批才由平台协调；物流异常由承运商核查，补发须确认。"
+  },
+  {
+   "id": "model",
+   "title": "图片转 3D 模型",
+   "group": "供应链",
+   "sub": "供应商提交建模申请，产物验收后绑定商品并供设计使用。",
+   "links": [
+    "admit",
+    "studio"
+   ],
+   "num": 34,
+   "steps": [
+    [
+     "模型",
+     "选择待建模商品",
+     "提交授权图片、规格和实物尺寸",
+     "H"
+    ],
+    [
+     "商品",
+     "关联商品与尺寸",
+     "校验必填字段并关联商品编号",
+     "A"
+    ],
+    [
+     "智能",
+     "创建建模任务",
+     "登记输入素材版本与任务编号",
+     "A"
+    ],
+    [
+     "模型",
+     "核对并确认建模资料",
+     "确认版本与素材授权，缺项先补齐",
+     "H"
+    ],
+    [
+     "智能",
+     "处理并返回模型",
+     "记录生成结果与预览文件",
+     "A"
+    ],
+    [
+     "审核",
+     "人工核对比例与材质",
+     "比对实测尺寸、材质及模型方向",
+     "H"
+    ],
+    [
+     "供品",
+     "确认模型效果",
+     "检查商品对应关系并反馈",
+     "H"
+    ],
+    [
+     "商品",
+     "绑定可用模型",
+     "仅对已批准的商品版本开放",
+     "A"
+    ],
+    [
+     "找料",
+     "调用模型",
+     "详情页可旋转查看，工作台可摆放",
+     "H"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 6,
+     "t": "模型尺寸偏差",
+     "steps": [
+      [
+       "审核",
+       "记录问题和实测尺寸",
+       "",
+       "H"
+      ],
+      [
+       "模型",
+       "补充正侧面照片与尺寸",
+       "",
+       "H"
+      ],
+      [
+       "商品",
+       "更新输入资料版本",
+       "",
+       "A"
+      ]
+     ],
+     "b": 3,
+     "note": "现有原型仅演示任务登记",
+     "handoffs": [
+      "偏差记录",
+      "补充资料"
+     ]
+    }
+   ],
+   "labels": [
+    "建模素材",
+    "商品参数",
+    "任务编号",
+    "确认资料",
+    "产物版本",
+    "审核意见",
+    "确认结果",
+    "可用模型"
+   ],
+   "review": "系统登记任务、检查格式，供应商补齐授权与尺寸。模型比例和材质由商品运营人工复核后才允许绑定。"
+  },
+  {
+   "id": "overseas",
+   "title": "申请出海服务",
+   "group": "供应链",
+   "sub": "供应商登记目标市场，由运营承接资料本地化、渠道对接或样品展示。",
+   "links": [
+    "admit",
+    "model"
+   ],
+   "num": 35,
+   "steps": [
+    [
+     "出海",
+     "提交申请",
+     "填写品类、目标市场与服务类型",
+     "H"
+    ],
+    [
+     "海外",
+     "登记服务需求",
+     "按市场和服务类型分配负责人",
+     "A"
+    ],
+    [
+     "运营",
+     "核实需求范围",
+     "确认产品、资料语言与期望成果",
+     "H"
+    ],
+    [
+     "供品",
+     "补充商品资料",
+     "提供授权范围、参数和可用图片",
+     "H"
+    ],
+    [
+     "海外",
+     "制定服务计划",
+     "区分本地化、渠道或样品展示",
+     "H"
+    ],
+    [
+     "运营",
+     "协调执行",
+     "交付本地化资料或记录渠道反馈",
+     "H"
+    ],
+    [
+     "出海",
+     "核对并确认服务结果",
+     "核对成果与待改事项",
+     "H"
+    ],
+    [
+     "海外",
+     "归档本次申请",
+     "收到供应商确认后归档交付版本",
+     "A"
+    ],
+    [
+     "出海",
+     "更新申请记录",
+     "展示交付进度和后续对接人",
+     "A"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 5,
+     "t": "选择样品展示",
+     "steps": [
+      [
+       "运营",
+       "确认展示地点与样品清单",
+       "",
+       "H"
+      ],
+      [
+       "出海",
+       "发出样品并登记物流",
+       "",
+       "H"
+      ],
+      [
+       "海外",
+       "记录签收和展示反馈",
+       "",
+       "H"
+      ]
+     ],
+     "b": 7,
+     "note": "",
+     "handoffs": [
+      "展示计划",
+      "发运凭证"
+     ]
+    },
+    {
+     "a": 7,
+     "t": "成果需调整",
+     "steps": [
+      [
+       "出海",
+       "说明交付差异",
+       "",
+       "H"
+      ],
+      [
+       "运营",
+       "核实修改范围与交付安排",
+       "",
+       "H"
+      ],
+      [
+       "运营",
+       "重新提交修订成果",
+       "",
+       "H"
+      ]
+     ],
+     "b": 7,
+     "handoffs": [
+      "反馈",
+      "意见确认"
+     ],
+     "note": "确认前不关闭申请。"
+    }
+   ],
+   "labels": [
+    "服务申请",
+    "分派记录",
+    "资料要求",
+    "商品资料",
+    "执行计划",
+    "交付成果",
+    "验收意见",
+    "服务记录"
+   ],
+   "review": "出海服务由平台运营交付，供应商确认后才归档。寄样由供应商配合，记录在服务申请中。"
+  },
+  {
+   "id": "guest",
+   "title": "浏览服务与选择身份",
+   "group": "游客",
+   "sub": "四个服务模块展示不同价值，进入对应身份后继续原来的任务。",
+   "links": [
+    "buy",
+    "studio",
+    "input",
+    "respond"
+   ],
+   "num": 36,
+   "steps": [
+    [
+     "访",
+     "访问首页",
+     "浏览横幅与四种身份的服务入口",
+     "H"
+    ],
+    [
+     "内容",
+     "提供服务介绍",
+     "按身份展示说明、视频与场景示例",
+     "A"
+    ],
+    [
+     "访",
+     "选定目标身份",
+     "个人用户、设计师、采购方或供应链",
+     "H"
+    ],
+    [
+     "访",
+     "选择具体服务",
+     "记住目标页面与原始来源",
+     "H"
+    ],
+    [
+     "账号",
+     "确认登录状态",
+     "已有有效会话时直接核对身份",
+     "A"
+    ],
+    [
+     "账号",
+     "核对身份权限",
+     "检查目标角色与当前授权是否相符",
+     "A"
+    ],
+    [
+     "账号",
+     "加载对应菜单",
+     "按身份隔离订单、项目和线索",
+     "A"
+    ],
+    [
+     "登录",
+     "跳转至目标工作区",
+     "打开所选服务，保留原始意图",
+     "A"
+    ],
+    [
+     "登录",
+     "开始办理业务",
+     "可从身份菜单切换其他已授权角色",
+     "H"
+    ]
+   ],
+   "alts": [
+    {
+     "a": 6,
+     "t": "身份需申请审核",
+     "steps": [
+      [
+       "实名",
+       "提交角色申请及必要资料",
+       "",
+       "H"
+      ],
+      [
+       "授审",
+       "核实资料并作出审批决定",
+       "",
+       "H"
+      ],
+      [
+       "账号",
+       "按通过的范围更新权限",
+       "",
+       "A"
+      ]
+     ],
+     "b": 6,
+     "handoffs": [
+      "申请资料",
+      "审核结果"
+     ],
+     "note": "未通过时保留原权限；用户可补件或改选已有身份。"
+    },
+    {
+     "a": 5,
+     "t": "没有有效登录会话",
+     "steps": [
+      [
+       "实名",
+       "选择登录方式并完成验证",
+       "",
+       "H"
+      ],
+      [
+       "账号",
+       "核验登录凭据",
+       "",
+       "A"
+      ],
+      [
+       "账号",
+       "验证通过后建立会话",
+       "",
+       "A"
+      ]
+     ],
+     "b": 6,
+     "handoffs": [
+      "验证请求",
+      "验证结果"
+     ],
+     "note": "登录失败时留在登录页，不进入工作区。"
+    }
+   ],
+   "labels": [
+    "访问请求",
+    "角色介绍",
+    "目标身份",
+    "目标服务",
+    "登录结果",
+    "权限结果",
+    "工作菜单",
+    "服务入口"
+   ],
+   "review": "系统检查登录态，用户本人完成登录。需资质的身份由平台审核后授权，切换身份不能绕过审批。"
+  }
+ ],
+ "fields": {
+  "账号权限": [
+   "账号、可用身份、目标页面、权限范围",
+   "管理登录身份与访问权限"
+  ],
+  "交易订单": [
+   "主单号、子单号、商品明细、实付金额、订单状态",
+   "接收订单，关联拆单与履约状态"
+  ],
+  "商品档案": [
+   "商品编码、供应商、规格、计价单位、可售库存、素材版本",
+   "维护物料房主档、库存与公开范围"
+  ],
+  "寻源与采购": [
+   "采购任务号、需求号、原分组、数量、交期、供应商",
+   "平台供应链人员协调寻源与交付，系统关联需求、报价和履约任务"
+  ],
+  "客服协同": [
+   "客服工单号、关联业务单、用户诉求、协商记录、处理结果",
+   "承接咨询、异常协调与回访"
+  ],
+  "售后工单": [
+   "售后单号、原订单行、类型、数量、凭证、处理阶段",
+   "客服受理与复核，履约方提供处理凭证，系统按已确认结论更新状态"
+  ],
+  "销售跟进": [
+   "客户意向、询价范围、跟进人、有效期、报价版本",
+   "跟进集采询价，记录双方确认的条件"
+  ],
+  "收款与退款": [
+   "原支付单号、业务单号、币种、实收或退款金额、渠道流水",
+   "核对实收、退款及结算流水"
+  ],
+  "对账与结算": [
+   "结算单号、归属方、有效金额、调整依据、批次",
+   "供应商对账、设计师分成与激励核算"
+  ],
+  "物流跟踪": [
+   "运单号、包裹明细、承运商、轨迹、签收凭证",
+   "按包裹追踪正向配送和逆向取件"
+  ],
+  "租赁管理": [
+   "租约号、实物编号、在租人、租期、调拨计划、后续预订、验收与整备结果",
+   "平台供应链人员统筹调拨与后续出租，仓配回传实物状态，系统维护租约和档期"
+  ],
+  "设计项目": [
+   "项目编号、需求号、方案版本、房间与分区、商品实例",
+   "保存空间版本、选材关系和交付结果"
+  ],
+  "设计线索": [
+   "设计需求编号、服务范围、接取人、接取状态、关联项目",
+   "分派设计需求并记录接取归属"
+  ],
+  "报价管理": [
+   "报价编号、版本、来源清单、计价范围、价格快照",
+   "负责清单核算、报价版本与导出"
+  ],
+  "AI任务": [
+   "任务编号、素材引用、输入参数、任务状态、结果版本",
+   "管理识别、生成和建模任务"
+  ],
+  "内容管理": [
+   "内容编号、适用身份、文章版本、关联商品",
+   "组织案例、推荐与服务内容"
+  ],
+  "营销活动": [
+   "优惠规则、命中条件、适用商品、分摊金额",
+   "核算单品、套装与租期活动优惠"
+  ],
+  "供应商招商": [
+   "商品线索号、来源项目、推荐人、供应商、核验结果",
+   "承接自有商品推荐与供应商引入"
+  ],
+  "出海服务": [
+   "服务申请号、品类、目标市场、服务类型、交付记录",
+   "分派海外服务需求与归档结果"
+  ]
+ },
+ "hubs": {
+  "订单中心": [
+   "统一管理订单履约、租赁档期、配送和售后。",
+   {
+    "订单中心": "交易订单",
+    "租赁中心": "租赁管理",
+    "物流中心": "物流跟踪",
+    "售后中心": "售后工单"
+   }
+  ],
+  "采购中心": [
+   "把材料需求、供货协调和报价版本放在同一入口。",
+   {
+    "采购中心": "寻源与采购",
+    "报价中心": "报价管理"
+   }
+  ],
+  "商品中心": [
+   "从供应商引入到物料房商品审核、编码和上架。",
+   {
+    "商品中心": "商品档案",
+    "招商中心": "供应商招商"
+   }
+  ],
+  "客户中心": [
+   "接收设计需求、客户咨询和销售询价，跟踪负责人。",
+   {
+    "线索中心": "设计线索",
+    "客服中心": "客服协同",
+    "销售中心": "销售跟进"
+   }
+  ],
+  "设计中心": [
+   "管理设计项目、空间版本，以及设计和建模共用的 AI 任务。",
+   {
+    "项目中心": "设计项目",
+    "AI任务中心": "AI任务"
+   }
+  ],
+  "财务中心": [
+   "处理交易收退款、供应商对账与设计师分佣。",
+   {
+    "支付中心": "收款与退款",
+    "结算中心": "对账与结算"
+   }
+  ],
+  "运营中心": [
+   "维护平台账号、内容、活动及出海服务申请。",
+   {
+    "账号中心": "账号权限",
+    "内容中心": "内容管理",
+    "营销中心": "营销活动",
+    "出海中心": "出海服务"
+   }
+  ]
+ },
+ "lookup": {
+  "交易订单": "订单中心",
+  "租赁管理": "订单中心",
+  "物流跟踪": "订单中心",
+  "售后工单": "订单中心",
+  "寻源与采购": "采购中心",
+  "报价管理": "采购中心",
+  "商品档案": "商品中心",
+  "供应商招商": "商品中心",
+  "设计线索": "客户中心",
+  "客服协同": "客户中心",
+  "销售跟进": "客户中心",
+  "设计项目": "设计中心",
+  "AI任务": "设计中心",
+  "收款与退款": "财务中心",
+  "对账与结算": "财务中心",
+  "账号权限": "运营中心",
+  "内容管理": "运营中心",
+  "营销活动": "运营中心",
+  "出海服务": "运营中心"
+ }
+};
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0'),uniq=a=>[...new Set(a)],get=id=>flows.find(f=>f.id===id),layout=$('#body'),nav=$('#nav'),dlg=$('#dlg');
+const paths={search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',menu:'M3 5h18M3 12h18M3 19h18',print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z',play:'M6 4l13 8-13 8z',save:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',right:'M9 5l7 7-7 7',left:'M15 5l-7 7 7 7',down:'M5 9l7 7 7-7',tree:'M4 3h6v5H4zM7 8v11h6M7 12h6M14 10h6v4h-6zM14 17h6v4h-6z',fork:'M6 3v12q0 4 4 4h10m-4-4 4 4-4 4M6 13q0-6 7-6h7m-4-4 4 4-4 4',x:'M5 5l14 14M5 19 19 5',info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6M12 7v.5',fit:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',user:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0',box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'};
+const icon=(k,n=16)=>'<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
+document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));
+const pal=[['#146850','#e2f3ea','用户与买方'],['#704d9b','#f1ebfa','设计师'],['#305e9f','#e5eefc','后台中心'],['#945518','#fcefda','供应商与外部'],['#046b79','#dff2f5','平台人员']];
+const kinds={H:['人工操作','#90400d','#ffecd9'],C:['确认后自动','#6a3e99','#f0e7fd'],A:['系统自动','#1c568d','#e2f0ff'],E:['结束标记','#53605b','#eef2f0']};
+let focusKind='';
+function executor(n){
+ const [who,center,group]=roles[n[0]];
+ if(n[3]==='E')return ['流程','结束标记',2];
+ if(n[3]==='A')return ['系统',center,2];
+ if(n[4])return [n[4],center,group];
+ return [who,center,group]
+}
+const requires=n=>n[3]==='H'||n[3]==='C', internal=n=>requires(n)&&['财务人员','销售人员','客服人员','供应链人员','商品运营','内容运营','设计运营','招商人员','出海运营','平台运营'].includes(executor(n)[0]);
+const accepts=(n,key)=>!key||(key==='human'?requires(n):key==='staff'?internal(n):n[3]===key);
+const num=(a,key)=>a.filter(n=>accepts(n,key)&&n[3]!=='E').length;
+const modeLabel=n=>kinds[n[3]][0];
+function badge(n){const [t,c,b]=kinds[n[3]];return '<span class="kind33" style="color:'+c+';background:'+b+'">'+t+'</span>'}
+function countRow(list){
+ return '<span class="sum33">需人工 '+num(list,'human')+' 步　·　其中平台人员 '+num(list,'staff')+' 步　　'+['H','C','A'].map(k=>'<b style="color:'+kinds[k][1]+'">'+kinds[k][0]+' '+num(list,k)+'</b>').join('　')+'</span>';
+}
+function controls(){
+ const a=sceneNodes;
+ const tabs=[['','全部'],['human','需人工'],['staff','平台人工'],['H','人工操作'],['C','确认后自动'],['A','系统自动']];
+ return tabs.map(([key,name])=>'<button class="mode33" style="--ink:'+(kinds[key]?.[1]||'#154e40')+';--tint:'+(kinds[key]?.[2]||'#e7f2ec')+'" aria-pressed="'+(focusKind===key)+'" '+(num(a,key)?'':'disabled')+' onclick="focusExecution(\''+key+'\')">'+name+' <b>'+num(a,key)+'</b></button>').join('');
+}
+function focusExecution(key){
+ if(step>=0)talk();
+ focusKind=key;draw()
+}
+function explain(n){
+ if(n[3]==='E')return '分支到此结束，不计为处理步骤。';
+ if(n[3]==='C')return '<b>人工确认</b>　'+n[5]+'。<br><b>自动执行</b>　'+n[6]+'。';
+ if(n[3]==='A')return '触发条件满足后自动执行「'+n[1]+'」，本步骤无需人工确认。';
+ return '<b>'+actor(n)[0]+'</b>需亲自完成「'+n[1]+'」。'+(internal(n)?'这是平台人员的处理任务。':'这是参与方的操作，不计入平台人工。')
+}
+const guide33='人工操作由人判断、沟通或实际办理。确认后自动需要先由人批准、签收或确认支付，再由系统处理结果。系统自动在条件满足后执行，无需人再次确认。';
+const ref33='需人工包含人工操作和确认后自动。平台人工只统计内部人员，不含用户、设计师、采购方、供应商和外部仓配。';
+function overviewSummary(){
+ let a=flows.flatMap(f=>f.steps),b=flows.flatMap(f=>f.alts.flatMap(v=>v.steps));
+ return '<div class="brief summary33"><h3>执行方式</h3><p>'+guide33+'</p><p>主流程　'+countRow(a)+'</p><p>分支新增　'+countRow(b)+'</p><p class="tiny">'+ref33+' 分支新增仅统计独立处理步骤，不重复计算起点与返回点。以上是节点数，不代表工时或发生频次。</p></div>'
+}
+function status33(){
+ if(!focusKind)return '需人工包含人工操作和确认后自动。平台人工仅指内部岗位。点击标签可高亮相关节点。';
+ const nodes=sceneNodes.filter(n=>accepts(n,focusKind)), by=uniq(nodes.map(n=>actor(n)[0]));
+ return '已高亮 '+nodes.length+' 步　·　'+by.join('、')+'　　'+(focusKind==='C'?'点击节点查看人工确认事项和系统后续动作。':'选择“全部”恢复完整显示。')
+}
+const groups=uniq(flows.map(f=>f.group)),all=f=>[...f.steps,...f.alts.flatMap(a=>a.steps)],people=uniq(flows.flatMap(all).filter(requires).map(n=>executor(n)[0])),names=Object.keys(hubs);
+let mode=0,cur,branch=-1,closed=new Set(groups.slice(1)),hit='',step=-1,zoom=0,scope='',sceneNodes=[],edges=[],isMap=false;
+const actor=executor,full=n=>actor(n)[0]+' · '+nodePlace(n),tag=n=>actor(n)[2],back=n=>!!fields[actor(n)[1]],matching=(f,k)=>all(f).some(n=>associatedWith(n,k)),entries=k=>flows.filter(f=>matching(f,k)),search=f=>[f.group,f.title,f.sub,pad(f.num),...f.labels,...f.alts.map(a=>a.t),...all(f).map(n=>full(n)+modeLabel(n)+n.join(''))].join(' ').toLowerCase();
+const title=f=>'<i>'+pad(f.num)+'</i>'+f.title;
+function buildNav(){
+ const q=$('#q').value.trim().toLowerCase();
+ document.querySelectorAll('.modes button').forEach((b,i)=>b.classList.toggle('on',i===mode));
+ let h='<button class="'+(onArch?'active':'')+'" onclick="architecture()">'+icon('grid')+'整体产品架构图</button><button class="'+(isMap?'active':'')+'" onclick="overview()">'+icon('tree')+'场景总览<em>'+flows.length+'</em></button>';
+ h+='<button class="reviewlink" onclick="audits()">'+icon('info',15)+'逐场复查清单</button>';
+ if(mode===1&&!q)h+='<button class="reviewlink" onclick="hubPage()">'+icon('grid',15)+'后台目录<em>7</em></button>';
+ if(mode&&!q){
+ const arr=mode===1?names:people;
+ h+=arr.map(k=>'<button class="'+(hit===k?'active':'')+'" onclick="indexView(\''+k+'\')">'+icon(mode===1?'grid':'user',15)+k+'<em>'+entries(k).length+'</em></button>').join('')
+ }else{
+ let n=0;
+ for(let g of groups){
+ const a=flows.filter(f=>f.group===g&&(!q||search(f).includes(q)));if(!a.length)continue;n+=a.length;
+ const hide=closed.has(g)&&!q;
+ h+='<button class="fold" aria-expanded="'+!hide+'" onclick="fold(\''+g+'\')">'+icon(hide?'right':'down',14)+g+'<em>'+a.length+'</em></button>';
+ if(!hide)h+=a.map(f=>'<button class="'+(cur===f?'active':'')+'" onclick="go(\''+f.id+'\')">'+title(f)+'</button>').join('');
+ }
+ if(!n)h+='<p style="padding:14px">没有匹配的流程，请换个关键词。</p>';
+ }
+ nav.innerHTML=h;
+}
+function fold(g){if(closed.has(g))closed.delete(g);else closed.add(g);buildNav()}
+function closeNav(){document.body.classList.remove('showNav')}
+function toggleNav(){document.body.classList.toggle(innerWidth<=940?'showNav':'hideNav');fit()}
+function indexMode(i){if(i===1){hubPage();return}mode=i;$('#q').value='';buildNav();nav.scrollTop=0}
+$('#q').oninput=()=>{buildNav();nav.scrollTop=0};
+function reset(crumb){onArch=false;
+ dlg.close();closeNav();step=-1;zoom=0;isMap=false;hit='';cur=null;branch=-1;scope='';$('#crumb').textContent=crumb;$('main').scrollTop=0;
+ $('#saveBtn').hidden=$('#playBtn').hidden=true;
+}
+function route(str){if(location.hash.slice(1)!==str)history.replaceState(null,'','#'+str)}
+function overview(){
+ reset('全局总览');mode=0;isMap=true;$('#q').value='';buildNav();route('all');
+ layout.innerHTML='<div class="title"><h1>从用户操作到后台处理</h1><span class="serial">V1.3</span></div><p class="sub">5 类入口　/　'+flows.length+' 张主流程图　/　'+flows.reduce((s,f)=>s+f.alts.length,0)+' 条分支　/　'+names.length+' 个后台中心　/　19 个模块</p>'+overviewSummary()+'<button class="btn solid" onclick="go(\'buy\')">'+icon('play')+' 从个人用户购买软装开始</button><div class="tree">'+groups.map(g=>'<div class="brief"><h3>'+g+'</h3><div class="chips">'+flows.filter(f=>f.group===g).map(f=>link(f)).join('')+'</div></div>').join('')+'</div><div class="brief"><h3>共用后台中心</h3>'+hubsPanel()+'</div><div class="brief"><h3>按岗位查看交接</h3><div class="chips">'+people.map(k=>indexLink(k)).join('')+'</div></div>'+note;
+}
+const note='<div class="note">依据 RoomMade V2.8.3 交互原型整理。后台中心、岗位分工及系统回写为建议流程，不代表已上线能力。<button onclick="about()">查看范围与待确认项 ↗</button></div>';
+const link=f=>'<button class="chip" onclick="go(\''+f.id+'\')">'+pad(f.num)+'　'+f.title+' ↗</button>';
+const indexLink=k=>'<button class="chip" onclick="indexView(\''+k+'\')">'+k+' ↗</button>';
+const hubFor=n=>lookup[actor(n)[1]]||'',associatedWith=(n,k)=>actor(n).slice(0,2).includes(k)||hubFor(n)===k;
+const nodePlace=n=>hubFor(n)?hubFor(n)+' / '+actor(n)[1]:actor(n)[1];
+const auditNotes={11:'用户控制摆放，系统校验边界与算价，保存方案不等于成交。',15:'工作台只表达方案，墙体不明先保留，拆改需另行专业复核。',16:'设计师确认取景与最终选图，系统生成和保存候选版本。',20:'客户确认才算完成设计交付，修改回到原项目，不自动触发购物。',27:'历史版本只读，修改生成新报价，导出与保存分开。'};
+function hubsPanel(){
+ return '<div class="hubs35">'+names.map(k=>'<button onclick="indexView(\''+k+'\')"><b>'+k+' ↗</b><span>'+Object.values(hubs[k][1]).join('　·　')+'</span></button>').join('')+'</div>'
+}
+function audits(){
+ reset('逐场复查');mode=0;$('#q').value='';buildNav();route('review');
+ layout.innerHTML='<div class="title"><h1>逐场复查</h1><span class="serial">V1.3</span></div><p class="sub">覆盖 36 个场景。修订说明针对交接与分支，所有场景均已套用新的后台目录。</p><div class="brief"><h3>后台目录　·　7 个中心，19 个模块</h3>'+hubsPanel()+'</div><div class="stack">'+flows.map(f=>'<button class="entry" onclick="go(\''+f.id+'\')"><div class="line"><strong>'+pad(f.num)+'　'+f.title+'</strong><span class="serial">'+(f.review?'已修订':'保留流程')+'</span></div><p>'+(f.review||auditNotes[f.num])+'</p></button>').join('')+'</div>'+note;
+}
+function flowReview(f){
+ return '<div class="review35"><div class="row"><button '+(f.num===1?'disabled':'')+' onclick="go(flows['+(f.num-2)+'].id)">← 上一场景</button><button onclick="audits()">复查清单 · '+pad(f.num)+' / 36</button><button '+(f.num===36?'disabled':'')+' onclick="go(flows['+f.num+'].id)">下一场景 →</button></div><p><b>'+(f.review?'本次修订':'复查说明')+'</b>　'+(f.review||auditNotes[f.num])+'</p></div>'
+}
+function hubPage(){
+ reset('后台目录');mode=1;$('#q').value='';buildNav();route('centers');
+ layout.innerHTML='<div class="title"><h1>后台目录</h1><span class="serial">7 个中心</span></div><p class="sub">36 张场景图共用 7 个一级入口。选择中心可按二级模块查看处理岗位和相关流程。</p>'+hubsPanel()+'<div class="brief"><h3>岗位与处理权限</h3><p>中心是功能入口。合并菜单后，审批、付款、供货与售后仍按岗位授权。</p><p>平台供应链人员在订单中心安排租赁实物，在采购中心协调供货。外部供应商只接收自己的询价与履约任务。</p></div>'+note;
+}
+function indexView(k){
+ const parent=lookup[k]||(hubs[k]?k:''),is=!!parent;
+ reset(is?parent+' / '+(lookup[k]?k:'全部模块'):'岗位分工');mode=is?1:2;hit=parent||k;$('#q').value='';buildNav();route('index-'+encodeURIComponent(k));
+ const fs=entries(k),test=n=>associatedWith(n,k),associated=uniq(fs.flatMap(f=>all(f).filter(test).map(n=>actor(n)[is?0:1])));
+ const block=is?'<div class="chips mod35">'+[parent,...Object.values(hubs[parent][1])].map(x=>'<button class="chip '+(k===x?'sel35':'')+'" onclick="indexView(\''+x+'\')">'+(x===parent?'全部模块':x)+' · '+entries(x).length+'</button>').join('')+'</div>':'';
+ function row(f,ns,b){
+ let match=ns.filter(test);if(!match.length)return '';
+ return '<button class="entry" onclick="go(\''+f.id+'\','+b+',\''+k+'\')"><div class="line"><strong>'+pad(f.num)+'　'+f.title+(b<0?'':'　·　'+f.alts[b].t)+'</strong><span class="count">'+f.group+'　↗</span></div><p>'+match.map(n=>badge(n)+(is?actor(n)[0]+' · '+actor(n)[1]:nodePlace(n))+'　'+n[1]).join('　→　')+'</p></button>'
+ }
+ layout.innerHTML='<div class="title"><h1>'+k+'</h1><span class="serial">'+fs.length+' 个场景</span></div><p class="sub">'+(is?(fields[k]?.[1]||hubs[parent][0]):'仅展示本岗位实际参与的处理步骤。')+'</p>'+block+'<div class="brief"><h3>'+(is?'参与处理':'涉及模块与页面')+'</h3><div class="chips">'+associated.map(x=>people.includes(x)||lookup[x]?indexLink(x):'<span class="chip">'+x+'</span>').join('')+'</div>'+(fields[k]?'<p style="margin-top:12px">建议记录　'+fields[k][0]+'</p>':'')+'</div><div class="stack">'+fs.map(f=>row(f,f.steps,-1)+f.alts.map((a,j)=>row(f,a.steps,j)).join('')).join('')+'</div>'+note;
+}
+function data(f,b){
+ if(b<0)return [f.steps,f.labels];let a=f.alts[b];
+ return [[f.steps[a.a-1],...a.steps,a.b?f.steps[a.b-1]:[a.steps[2][0],'本分支结束','保留处理结果，不再继续主流程','E']],['触发分支',...a.handoffs,a.b?'回到 '+pad(a.b):'结束']];
+}
+function svg(f,b=-1,selected=-1,filter='',exported=false,kind=''){
+ const [nodes,texts]=data(f,b),alt=b<0?null:f.alts[b],w=1064,h=alt?358:520,off=exported?87:0;
+ const pos=i=>{let row=Math.floor(i/3);return [20+(row%2?2-i%3:i%3)*366,22+row*176]};
+ const arrow=alt?'#b67b36':'#71978a';
+ const tx=(x,y,s,c='#254138',size=14,bold=400,middle=false)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-weight="'+bold+'" '+(middle?'text-anchor="middle"':'')+'>'+s+'</text>';
+ let out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+(h+off+(exported?84:0))+'" font-family="Microsoft YaHei, PingFang SC, sans-serif" role="group" aria-label="'+f.title+'"><defs><marker id="ar'+f.id+(exported?'out':'')+'" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="'+arrow+'"/></marker></defs>';
+ if(exported)out+='<rect width="100%" height="100%" fill="#fafcfb"/>'+tx(22,30,'RoomMade　 /　'+f.group+'　 /　'+pad(f.num),'#467e6b',14,600)+tx(22,68,f.title+(alt?'　·　'+alt.t:''),'#164436',25,700);
+ out+='<g transform="translate(0 '+off+')">';
+ nodes.forEach((n,i)=>{
+ const [x,y]=pos(i),[person,center,type]=actor(n),[color,fill]=pal[type],flag=selected===i||filter&&associatedWith(n,filter),fade=selected>=0?i!==selected:kind&&!accepts(n,kind);
+ const source=alt?i===0?'源 '+pad(alt.a):i===4?(alt.b?'回 '+pad(alt.b):'结束'):'分支 '+i:pad(i+1);
+ const tips=n[2]||(i===3&&alt?.note&&alt.note.length<21?alt.note:i<4?'交至'+(actor(nodes[i+1])[0]==='系统'?'系统':actor(nodes[i+1])[0])+' · '+actor(nodes[i+1])[1]:'');
+ const label=n[3]==='E'?'分支结果':person==='系统'?(hubFor(n)?hubFor(n)+' · ':'')+center:person+(n[3]==='C'&&hubFor(n)&&!internal(n)?' → ':' · ')+(hubFor(n)||center);
+ out+='<g transform="translate('+x+' '+y+')" class="step" role="button" tabindex="0" aria-label="'+source+' '+label+' '+modeLabel(n)+' '+n[1]+'" data-i="'+i+'" opacity="'+(fade?(selected>=0?.55:.31):1)+'">';
+ out+='<rect x="0" y="3" width="292" height="124" rx="13" fill="#173c2b" opacity=".045"/><rect class="bg" width="292" height="124" rx="13" fill="'+(flag?fill:'#fff')+'" stroke="'+(flag?color:'#ccdcd5')+'" stroke-width="'+(flag?2.4:1.2)+'"/>';
+ const [mt,ink,bg]=kinds[n[3]];
+ const badgeWidth=mt.length===5?81:72;
+ out+='<rect x="13" y="12" width="'+badgeWidth+'" height="28" rx="7" fill="'+bg+'"/>'+tx(13+badgeWidth/2,31,mt,ink,13.5,650,true);
+ const start=badgeWidth+20;
+ out+=tx(start,31,label,'#425e56',label.length>12?11.7:12.5,550)+tx(265,31,source,alt?'#895119':'#667d73',alt?11.5:13.5,600,true);
+ out+=tx(17,69,n[1],'#182f28',n[1].length>13?17:19,650)+tx(17,100,tips,'#526860',tips.length>18?12.8:14);
+ if(!alt&&f.alts.some(a=>a.a===i+1))out+='<path d="M267 52l8 8-8 8-8-8Z" fill="#f6cc83" stroke="#bd7f29"/>';
+ out+='</g>';
+ if(i<nodes.length-1){
+ let [u,v]=pos(i+1),d=u===x?0:u>x?1:-1;
+ let path=d===0?'M'+(x+146)+' '+(y+127)+'v44':'M'+(x+(d>0?295:-3))+' '+(y+70)+'h'+(d*65);
+ out+='<path d="'+path+'" stroke="'+arrow+'" stroke-width="1.9" fill="none" marker-end="url(#ar'+f.id+(exported?'out':'')+')" '+(alt?'stroke-dasharray="5 3"':'')+'/>';
+ out+=tx(d?x+146+183*d:x+161,d?y+57:y+155,texts[i],alt?'#905b25':'#526e62',texts[i].length>4?12:13,500,!!d);
+ }
+ });
+ if(alt)out+=tx(25,229,'分支处理','#a26726',16,600)+tx(25,257,alt.t,'#614726',18,600)+tx(25,287,alt.b?'处理后回到主流程第 '+pad(alt.b)+' 步':'此路径独立结束','#7e6a51',14);
+ out+='</g>';
+ if(exported)out+=tx(661,32,'需人工 '+num(nodes,'human')+' 步（含平台人工 '+num(nodes,'staff')+' 步）　系统自动 '+num(nodes,'A')+' 步','#32594c',15,600)+tx(22,h+off+17,alt?alt.note||'分支　'+alt.t:'分支　'+f.alts.map(a=>pad(a.a)+' '+a.t).join('　/　'),'#925717',15)+tx(22,h+off+54,'需人工包含人工操作和确认后自动。平台人工仅指内部岗位。　·　RoomMade V2.8.3 建议流程','#61716b',13);
+ return out+'</svg>';
+}
+function go(id,b=-1,k=''){
+ const f=get(id)||flows[0];reset(f.group);cur=f;focusKind='';branch=f.alts[b]?b:-1;scope=k;hit=lookup[k]||k;
+ if(!k)mode=0;closed.delete(f.group);buildNav();route(f.id+(branch<0?'':'-'+(branch+1)));
+ const sel=nav.querySelector('.active');if(sel)sel.scrollIntoView({block:'nearest'});
+ $('#saveBtn').hidden=$('#playBtn').hidden=false;
+ const a=f.alts[branch];[sceneNodes,edges]=data(f,branch);
+ const jump=i=>'go(\''+f.id+'\','+i+',\''+scope+'\')';
+ layout.innerHTML='<div class="title"><span class="serial">'+pad(f.num)+' / '+flows.length+'</span><h1>'+f.title+'</h1>'+(scope?indexLink(scope):'')+'</div><p class="sub">'+f.sub+'</p>'+
+ '<div id="help33"></div><div class="bar"><div id="kindbar33"></div><div class="tools"><button class="ico" title="缩小" onclick="scale(-.15)">−</button><div class="percent"></div><button class="ico" title="放大" onclick="scale(.15)">＋</button><button onclick="zoom=0;fit()">'+icon('fit',14)+' 适应画布</button></div></div><div id="viewport"></div><div id="mobile"></div><div class="forkbox"><strong>'+icon('fork',17)+'条件分支</strong>'+(a?'<button onclick="'+jump(-1)+'">← 返回主流程</button>':'')+f.alts.map((v,i)=>'<button class="'+(i===branch?'on':'')+'" onclick="'+jump(i)+'">'+pad(v.a)+'　'+v.t+icon('right',13)+'</button>').join('')+(a&&a.note?'<p>'+a.note+'</p>':'')+'</div><div id="talk" hidden></div>'+flowReview(f)+'<div class="related"><b>关联流程</b>'+f.links.map(x=>link(get(x))).join('')+'</div><p class="tiny">点击节点查看负责人、上下游和交接资料。金色菱形表示有条件分支。</p>'+note;
+ draw();const vp=$('#viewport');let drag=null;
+ vp.onpointerdown=e=>{if(e.pointerType!=='mouse'||e.target.closest('.step'))return;drag=[e.clientX+vp.scrollLeft,e.clientY+vp.scrollTop];vp.setPointerCapture(e.pointerId)};
+ vp.onpointermove=e=>{if(drag){vp.scrollLeft=drag[0]-e.clientX;vp.scrollTop=drag[1]-e.clientY}};
+ vp.onlostpointercapture=vp.onpointerup=()=>drag=null;
+ vp.onclick=e=>{let g=e.target.closest('.step');if(g)detail(+g.dataset.i)};
+ vp.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.i!==undefined){e.preventDefault();detail(+e.target.dataset.i)}};
+}
+function draw(){
+ $('#kindbar33').innerHTML=controls();
+ $('#help33').innerHTML=status33()+'<button onclick="about()">执行方式说明</button>';
+ $('#viewport').innerHTML=svg(cur,branch,step,scope,false,focusKind);fit();
+ $('#mobile').innerHTML=sceneNodes.map((n,i)=>'<button class="mini '+(i===step?'focus':!accepts(n,focusKind)?'dim33':'')+'" onclick="detail('+i+')"><small style="color:'+pal[tag(n)][0]+'">'+badge(n)+pad(i+1)+'　'+full(n)+'</small><strong>'+n[1]+'</strong><p>'+n[2]+'</p></button>'+(edges[i]?'<div class="down">↓　'+edges[i]+'</div>':'')).join('');
+}
+function fit(){
+ let v=$('#viewport');if(!v)return;let width=v.clientWidth||1064;
+ let ratio=zoom||Math.min(width/1064,1.25,Math.max(470,innerHeight*.68)/520);
+ v.querySelector('svg').style.width=ratio*1064+'px';$('.percent').textContent=Math.round(ratio*100)+'%';
+}
+function scale(n){const v=$('#viewport');zoom=Math.min(2.2,Math.max(.55,(zoom||v.firstChild.getBoundingClientRect().width/1064)+n));fit()}
+window.addEventListener('resize',fit);
+function pop(t,h){
+ dlg.innerHTML='<div class="row"><strong>'+t+'</strong><button class="btn ico" onclick="dlg.close()" aria-label="关闭">'+icon('x')+'</button></div>'+h;
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+}
+dlg.onclick=e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}};
+function detail(i){
+ const n=sceneNodes[i],[p,c]=actor(n),prev=sceneNodes[i-1],next=sceneNodes[i+1],a=cur.alts[branch];
+ const mid=back(n),who=p==='系统'?(c==='Transfusion'?'外部系统':'系统自动处理'):p;
+ const entry=prev?full(prev)+'　→　'+edges[i-1]:a?'主流程第 '+pad(a.a)+' 步发生「'+a.t+'」':cur.group+'发起此场景';
+ const exit=next?edges[i]+'　→　'+full(next)+' · '+next[1]:a?(a.b?'返回第 '+pad(a.b)+' 步继续主流程':'分支结束'):'本场景结束，可查看下方关联流程。';
+ let forks=branch<0?cur.alts.map((alt,j)=>alt.a===i+1?'<button class="chip" onclick="go(\''+cur.id+'\','+j+')">'+alt.t+' ↗</button>':'').join(''):'';
+ pop(cur.title+'　/　'+pad(i+1),'<h2>'+badge(n)+n[1]+'</h2><p>'+n[2]+'</p><div class="kindtext33">'+explain(n)+'</div><div class="hand"><b>'+who+(n[3]==='C'&&hubFor(n)&&!internal(n)?' → ':'　·　')+nodePlace(n)+'</b><p>'+(mid?'建议后台处理　'+fields[c][1]:'参与端　'+c)+'</p></div><h3>上游输入</h3><p>'+entry+'</p><h3>下游交接</h3><p>'+exit+'</p>'+(mid?'<h3>建议核对的业务字段</h3><p>'+fields[c][0]+'</p>':'')+(forks?'<h3>条件分支</h3>'+forks:'')+(mid||people.includes(p)?'<h3>反查参与场景</h3>':'')+(mid?indexLink(hubFor(n))+indexLink(c):'')+(people.includes(p)?indexLink(p):'')+'<div class="row stepnav"><button class="btn" onclick="detail('+(i-1)+')" '+(!prev?'disabled':'')+'>← 上一步</button><button class="btn solid" onclick="'+(next?'detail('+(i+1)+')':'dlg.close()')+'">'+(next?'下一步 →':'完成')+'</button></div>');
+}
+function talk(){focusKind='';step=step<0?0:-1;updateTalk()}
+function move(n){step=Math.min(sceneNodes.length-1,Math.max(0,step+n));updateTalk()}
+function updateTalk(){
+ draw();let t=$('#talk');t.hidden=step<0;
+ if(step<0)return;
+ const n=sceneNodes[step];t.innerHTML='<button aria-label="上一步" onclick="move(-1)" '+(!step?'disabled':'')+'>'+icon('left',21)+'</button><div><b>'+pad(step+1)+' / '+sceneNodes.length+'　'+badge(n)+n[1]+'</b><p>'+full(n)+'　'+(n[3]==='C'?n[5]+' → '+n[6]:n[2])+(edges[step]?'　→　'+edges[step]:'')+'</p></div><button aria-label="下一步" onclick="move(1)" '+(step===sceneNodes.length-1?'disabled':'')+'>'+icon('right',21)+'</button><button aria-label="结束讲解" onclick="talk()">'+icon('x',19)+'</button>';
+ const v=$('#viewport');let g=v.querySelectorAll('.step')[step];
+ if(innerWidth<=710){$('#mobile .focus').scrollIntoView({block:'center'})}
+ else{let r=g.getBoundingClientRect(),vr=v.getBoundingClientRect();v.scrollLeft+=r.left-vr.left-(vr.width-r.width)/2;v.scrollTop+=r.top-vr.top-(vr.height-r.height)/2;t.scrollIntoView({block:'nearest'})}
+}
+window.addEventListener('keydown',e=>{if(dlg.open||e.target.tagName==='INPUT')return;if(e.key==='Escape'){closeNav();if(step>=0)talk()}if(step>=0&&['ArrowLeft','ArrowRight'].includes(e.key)){move(e.key==='ArrowRight'?1:-1);e.preventDefault()}});
+function saveSvg(){if(onArch){archExport();return}
+ let a=document.createElement('a'),url=URL.createObjectURL(new Blob([svg(cur,branch,-1,'',true)],{type:'image/svg+xml;charset=utf-8'}));a.href=url;a.download='RoomMade-'+pad(cur.num)+'-'+cur.title+(branch>=0?'-'+cur.alts[branch].t:'')+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+function about(){
+ pop('流程说明与待确认事项','<h2>业务评审稿 V1.3</h2><p>根据 RoomMade V2.8.3 原型和《IDEAFUSION 多角色网站产品方案》整理。前台页面能演示操作，后台中心、岗位归属与业务状态按建议方案绘制，不能据此认定已接入真实系统。</p><h3>执行方式</h3><p>'+guide33+'</p><p>'+ref33+'</p><p>当前图按屏幕展示的处理节点统计。分支图包含引用的主流程步骤，结束标记不计入。自动流转表示建议按规则执行，缺资料、规则冲突和处理失败仍可能转人工。</p><h3>如何读图</h3><p>按节点序号沿箭头查看。箭头旁标明下一方收到的单据或结果。可选条件分支看改道与返回位置。讲解模式可用键盘左右键推进。</p><h3>系统边界</h3><p>物料房以商品编码关联设计、采购与订单。设计需求、材料需求和商品线索是三类不同记录。供应商属于外部供货方，供应链人员属于平台采购团队。后台共 7 个一级中心和 19 个二级模块。模块合并不改变审批权限。</p><h3>待业务确认</h3><p>① 收款主体、供应商拆单、缺货取消和退款权限。<br>② 租期起算、押金、验收损耗和争议标准。<br>③ 设计接单保护、资料可见范围与分佣结算口径。<br>④ 询价转正式订单的授权、合同、税运与付款条件。<br>⑤ AI 识别、实景出图、建模、跨产品素材传递与海外服务的真实交付能力。</p><h3>演示边界</h3><p>原型中的支付、物流、部分 AI 任务和售后为模拟操作。工作台的户型和报价历史包含本地记录。微信沟通由用户主动发起，不默认同步聊天内容。</p>');
+}
+let archZoom=1;
+function architectureGraphic(live=false){
+ const w=1460,h=1010,left=182,wide=1250;
+ const ink='#163e35',mid='#49625b',edge='#d3e3dd';
+ const rect=(x,y,w,h,bg,c='none',r=12,more='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+bg+'" stroke="'+c+'" stroke-width="1.3" rx="'+r+'" '+more+'/>';
+ const text=(x,y,str,size=17,c=ink,weight=500,anchor='start')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" font-weight="'+weight+'" text-anchor="'+anchor+'">'+str+'</text>';
+ const center=(x,y,str,size,c,weight)=>text(x,y,str,size,c,weight,'middle');
+ const item=(key,label,content)=>live?'<g class="jump35" data-target="'+key+'" tabindex="0" role="button" aria-label="'+label+'">'+content+'</g>':content;
+ let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" font-family="Microsoft YaHei,PingFang SC,Arial,sans-serif" role="group" aria-label="RoomMade 整体产品架构图">'+rect(0,0,w,h,'#ffffff','none',0);
+ s+='<path transform="translate(28 29) scale(1.23)" d="M1 8 14.8 1v15.6L1 23.5ZM17.2 1 31 8v15.5l-5.3-2.7V11l-3.4-1.7v9.8l-5.1-2.5ZM2.8 25.3 16 18.7l13.2 6.6L16 32Z" fill="#155643"/>';
+ s+=text(77,61,'RoomMade',35,ink,700)+text(302,60,'整体产品架构图',31,ink,700)+text(1350,57,'7 个业务中心　·　19 个模块　·　36 个场景',18,mid,550,'end')+rect(1365,32,67,35,'#e2f1ea','none',8)+center(1398,56,'V1.3',17,ink,700);
+ function layer(number,label,caption,y,ht,bg='#e5f1ec',fg='#1d614a'){
+   const m=y+ht/2;
+   s+=rect(28,y,140,ht,bg,'none',13)+center(98,m-23,number,16,fg,650)+center(98,m+7,label,22,fg,700)+center(98,m+33,caption,15,fg);
+ }
+ function transition(y,txt){
+   s+='<path d="M182 '+y+'h504m242 0h504" stroke="#c4d8cf" stroke-width="1.4"/><path d="M707 '+(y-7)+'v14m-5-5 5 5 5-5M905 '+(y+7)+'v-14m-5 5 5-5 5 5" fill="none" stroke="#527c6c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'+center(806,y+5,txt,15,'#486e5c',550)
+ }
+ layer('01','应用层','用户与工作入口',93,151);
+ s+=rect(left,93,796,151,'#f6faf8',edge)+rect(992,93,440,151,'#f6faf8',edge);
+ const client=(x,title,sub,c,status)=>rect(x,106,378,70,'white',edge,9)+text(x+16,133,title,20,ink,700)+text(x+16,160,sub,16,mid)+text(x+358,132,status,15,c,550,'end');
+ s+=client(195,'Web 端','多角色网站、设计工作台与智能采购','#1e744e','现有原型')+client(587,'App 端','移动选购、拍照上传、进度与消息','#9c601d','规划');
+ const groups35=[['游客','guest'],['个人用户','buy'],['设计师','studio'],['采购方','input'],['供应商','respond']];
+ groups35.forEach(([name,id],i)=>{const x=195+i*156;s+=item(id,name,rect(x,188,146,41,'#e3efe8','none',7)+center(x+73,215,name,18,ink,600))});
+ s+=text(1012,132,'管理后台 · Web',21,ink,700)+text(1412,132,'规划',15,'#9c601d',550,'end')+text(1012,166,'供应链人员、客服、销售、财务',18,mid)+text(1012,195,'商品运营、招商、设计运营、平台运营',18,mid)+text(1012,224,'内部岗位按职责授权，与供应商端分开',16,'#2b725b');
+ transition(263,'身份校验与角色授权');
+ layer('02','功能层','后台业务模块',282,221,'#154d3d','#ffffff');
+ names.forEach((k,i)=>{
+  const x=left+i*180;
+  s+=rect(x,282,170,221,'#f2f8f5',edge,11);
+  s+=item(k,k,rect(x,282,170,52,'#196149','none',9)+center(x+85,315,k,22,'white',700));
+  const mods=Object.values(hubs[k][1]);
+  const mh=Math.min(57,(149-(mods.length-1)*5)/mods.length),start=343+(149-mods.length*mh-(mods.length-1)*5)/2;
+  mods.forEach((m,j)=>{let y=start+j*(mh+5);s+=item(m,m,rect(x+9,y,152,mh,'#fff','#d7e7df',6)+center(x+85,y+mh/2+6,m,18,ink,550))});
+ });
+ transition(522,'业务请求与状态回写');
+ layer('03','后端服务层','共用业务能力',541,139,'#e6effb','#2c5684');
+ const services=[
+ ['身份与访问','认证、组织、数据权限'],
+ ['订单与履约','库存预占、租期、物流'],
+ ['流程与通知','接单、审批、工单、消息'],
+ ['计价与资金','优惠、报价、收退款、分佣'],
+ ['AI 与素材处理','识图、建模、生成任务']
+ ];
+ services.forEach(([title,desc],i)=>{const x=left+i*252;s+=rect(x,541,242,83,'#f3f7fd','#d8e3f3')+center(x+121,574,title,20,'#284f7c',650)+center(x+121,604,desc,16,'#516983')});
+ s+=rect(left,633,wide,47,'#fbfcff','#c0d1e7',9,'stroke-dasharray="6 4"')+text(199,663,'外部协作',17,'#335f8a',700)+text(321,663,'支付渠道　 /　 物流承运商　 /　 Transfusion 在线画布　 /　 微信联系销售（用户主动发送，不自动同步会话）',17,'#415e7b');
+ transition(699,'业务编号关联与读写');
+ layer('04','数据层','共享业务数据',718,122,'#efecfa','#624890');
+ const data=[
+ ['账号与客户','用户、组织、角色','授权、需求、线索'],
+ ['物料房商品库','供应商、商品编码','规格、库存、模型'],
+ ['设计与内容','项目、房间、分区','方案版本、案例、素材'],
+ ['采购与报价','采购任务、候选回复','报价版本、计价明细'],
+ ['交易与租赁','订单、实物号、租约','档期、包裹、售后单'],
+ ['资金与结算','支付流水、退款记录','对账单、分佣明细']
+ ];
+ data.forEach(([title,a,b],i)=>{let x=left+i*210;s+=rect(x,718,200,122,'#f8f7fd','#dfd9f1')+center(x+100,752,title,20,'#553e85',650)+center(x+100,786,a,16,'#615579')+center(x+100,814,b,16,'#615579')});
+ transition(859,'数据持久化与运行保障');
+ layer('05','基础设施层','存储与运行',878,92,'#eaf0f1','#42606a');
+ const infra=[['业务数据库','交易与主数据'],['对象存储','图片、模型与文件'],['检索与缓存','商品查询与匹配'],['消息队列','异步任务与重试'],['运行保障','日志、审计与备份']];
+ infra.forEach(([title,desc],i)=>{let x=left+i*252;s+=rect(x,878,242,92,'#f4f7f8','#dce4e6')+center(x+121,915,title,19,'#344e56',650)+center(x+121,945,desc,16,'#577078')});
+ s+=text(28,997,'依据 RoomMade Web V2.8.3 整理。App、后台及服务为建议架构；模块按业务职责划分，不代表独立部署。'.replace('；','，'),15,'#5d746c');
+ return s+'</svg>'
+}
+let onArch=false;
+function archSize(r){archZoom=Math.min(2.6,Math.max(1,r));let svg=$('#archview svg');svg.style.width=(archZoom*100)+'%';$('#pct35').textContent=Math.round(archZoom*100)+'%'}
+function architecture(){
+ reset('产品架构');onArch=true;mode=0;$('#q').value='';buildNav();nav.scrollTop=0;route('architecture');
+ $('#saveBtn').hidden=false;
+ layout.innerHTML='<div class="bar archbar"><span>点击业务中心或二级模块，查看负责岗位与关联流程。</span><div class="tools"><button onclick="archSize(archZoom-.25)">−</button><span id="pct35"></span><button onclick="archSize(archZoom+.25)">＋</button><button onclick="archSize(1)">适应画布</button><button onclick="toggleNav()">'+icon('fit')+' 切换目录</button></div></div><div id="archview">'+architectureGraphic(true)+'</div><div class="brief examples35"><h3>沿架构查看业务场景</h3>'+[
+ ['buy','个人购买软装','商品库存 → 订单与付款 → 供货任务 → 物流签收'],
+ ['renew','在租沙发续租','实物档期 → 平台确认 → 支付核账 → 原租约更新'],
+ ['missing','采购方找不到材料','分组预填 → 供应商报价 → 采购方采纳 → 候选回填'],
+ ['lead','设计师接取客户线索','目标需求 → 接取归属 → 设计项目 → 授权沟通']
+ ].map(([id,t,r])=>'<button onclick="go(\''+id+'\')"><strong>'+t+'</strong><span>'+r+'</span> ↗</button>').join('')+'</div>';
+ const v=$('#archview');
+ function activate(e){const target=e.target.closest('[data-target]');if(!target)return;const k=target.dataset.target;if(get(k))go(k);else indexView(k)}
+ v.onclick=activate;v.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(e)}};
+ archSize(1);
+}
+function architectureSheet(){return '<section class="sheet archSheet">'+architectureGraphic(false)+'</section>'}
+function archExport(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([architectureGraphic(false)],{type:'image/svg+xml;charset=utf-8'}));a.download='RoomMade-整体产品架构图-V1.3.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function printMenu(){pop('打印与保存 PDF','<h2>选择打印范围</h2><p>保留原场景页码 01–36。整册最后一页是整体产品架构图。</p><div class="related">'+(cur?'<button class="chip" onclick="printing(false)">当前流程</button>':'')+'<button class="chip" onclick="printing(2)">产品架构图</button><button class="chip" onclick="printing(true)">整册 37 页</button></div>')}
+function sheets(list){
+ $('#paper').innerHTML=list.map(f=>{let b=list.length===1?branch:-1;return '<section class="sheet"><h2>RoomMade　 /　'+pad(f.num)+'　'+f.group+' · '+f.title+'</h2><p>'+f.sub+'</p>'+countRow(data(f,b)[0])+svg(f,b,-1,'',false).replaceAll('ar'+f.id,'paperar'+f.id)+f.alts.map(a=>'<p class="branch">'+pad(a.a)+' '+a.t+'　→　'+a.steps.map(n=>'<span style="color:'+kinds[n[3]][1]+';font-weight:600">〔'+modeLabel(n)+'〕</span>'+(n[3]==='A'?actor(n)[1]:actor(n)[0])+' · '+n[1]).join('　→　')+'　→　'+(a.b?'返回 '+pad(a.b):'结束')+(a.note?'。'+a.note:'')+'</p>').join('')+'<p>V1.3　·　需人工包含人工操作和确认后自动。平台人工仅统计内部岗位。执行方式及后台分工为建议方案，依据 RoomMade V2.8.3。</p></section>'}).join('')
+ if(list.length===flows.length)$('#paper').insertAdjacentHTML('beforeend',architectureSheet());
+}
+function printing(all){dlg.close();if(all===2)$('#paper').innerHTML=architectureSheet();else sheets(all?flows:[cur]);window.print()}
+window.onbeforeprint=()=>{if(!$('#paper').children.length){if(onArch)$('#paper').innerHTML=architectureSheet();else sheets(cur?[cur]:flows)}};
+window.onafterprint=()=>$('#paper').replaceChildren();
+function boot(){const r=decodeURIComponent(location.hash.slice(1));if(!r||r==='architecture')architecture();else if(r==='review')audits();else if(r==='centers')hubPage();else if(r==='all')overview();else if(r.startsWith('index-')&&[...names,...Object.keys(lookup),...people].includes(r.slice(6)))indexView(r.slice(6));else{const [id,n]=r.split('-');go(id,n?+n-1:-1)}}
+window.onhashchange=boot;boot();
+</script></body></html>
